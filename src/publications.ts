@@ -118,7 +118,7 @@ export const publications: Publication[] = [
   {
     title: 'Does a Speech Depression Model Respond to the Voice or to the Words? Evidence from Controlled Audio Manipulations',
     authors: 'Hsiang-Chen Yeh, Shreeram Suresh Chandra, and Berrak Sisman',
-    venue: 'In preparation',
+    venue: 'In preparation; target: ACL 2027',
     kind: 'preparation',
   },
   {
