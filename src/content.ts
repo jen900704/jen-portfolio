@@ -131,22 +131,22 @@ export const education = [
     degree: 'M.S., Computer Science',
     gpa: '3.93 / 4.0',
     date: '2024 – 2026',
-    detail: 'Introduction to Deep Learning; Regression and Classification; Trees, SVM and Unsupervised Learning; Advanced Data Structures, RSA and Quantum Algorithms; Computing, Ethics, and Society Foundations.',
+    detail: 'Introduction to Deep Learning; Regression and Classification; Resampling, Selection and Splines; Trees, SVM and Unsupervised Learning; Computing, Ethics, and Society Foundations.',
   },
   {
     school: 'Fu Jen Catholic University',
     degree: 'B.F.A., Applied Arts',
     gpa: '4.0 / 4.0 · Rank 1 / 62',
     date: '2020 – 2024',
-    detail: 'Valedictorian; six Outstanding Academic Awards. 42 credits of psychology coursework, including experimental, abnormal, developmental, and social psychology, personality, psychological assessment, and clinical psychology.',
+    detail: 'Valedictorian; six Outstanding Academic Awards. 41 credits of psychology coursework, including experimental, abnormal, developmental, and social psychology, personality, psychological assessment, clinical psychology, and family therapy theory.',
   },
 ];
 
 export const skills = [
-  { group: 'Psychology & behavioral methods', items: ['Psychological measurement', 'Experimental design', 'Survey design'] },
-  { group: 'Quantitative & computational', items: ['Reliability & construct validation', 'Multilevel & robust regression', 'Equivalence testing', 'Speech / NLP representation learning', 'Multimodal modeling', 'Participant-level validation'] },
-  { group: 'Software & tools', items: ['Python', 'R', 'PyTorch', 'Hugging Face', 'scikit-learn', 'LIWC', 'Linux / Slurm', 'Git'] },
-  { group: 'Languages', items: ['Mandarin', 'English', 'Japanese (JLPT N1)'] },
+  { group: 'Programming', items: ['Python', 'R', 'Git', 'Linux / Slurm'] },
+  { group: 'Speech & ML tools', items: ['PyTorch', 'Hugging Face', 'scikit-learn', 'openSMILE', 'LIWC', 'wav2vec 2.0', 'XLS-R', 'Whisper'] },
+  { group: 'Measurement', items: ['Generalizability theory', 'Construct validation', 'Multilevel regression', 'Equivalence testing', 'Survey design'] },
+  { group: 'Languages', items: ['Mandarin (native)', 'English (fluent)', 'Japanese (JLPT N1)'] },
 ];
 
 export const honors: { group: string; items: [string, string][] }[] = [
