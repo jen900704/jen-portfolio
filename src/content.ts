@@ -16,7 +16,7 @@ export const researchRoles = [
     adviser: 'H. Andrew Schwartz',
     date: 'Jun 2026 – Present',
     href: 'https://computing.vanderbilt.edu/person/h-andrew-schwartz/',
-    description: 'Developing and validating speech representations for PTSD and affective outcomes, including within-person measurement from daily speech diaries.',
+    description: 'Developing an open speech model that uses each spoken segment together with its transcript, evaluated on tracking daily PTSD symptoms from spoken diaries.',
     current: true,
   },
   {

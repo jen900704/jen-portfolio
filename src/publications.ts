@@ -122,9 +122,9 @@ export const publications: Publication[] = [
     kind: 'preparation',
   },
   {
-    title: 'WavLex: An Open Speech-and-Transcript Model for Within-Person Mental Health Measurement',
+    title: 'An Open Speech Model That Uses Each Spoken Segment with Its Transcript [working title]',
     authors: 'Hsiang-Chen Yeh and H. Andrew Schwartz',
-    venue: 'In preparation',
+    venue: 'In preparation; target: ACL 2027',
     kind: 'preparation',
   },
   {
