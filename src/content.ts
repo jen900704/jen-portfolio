@@ -85,7 +85,7 @@ export const researchRoles = [
     adviser: 'Tamar Rodney',
     date: 'Nov 2024 – Nov 2025',
     href: 'https://nursing.jhu.edu/faculty-research/faculty/directory/tamar-rodney/',
-    description: 'Synthesized linguistic markers of therapeutic change for an NIH R21 application.',
+    description: 'Initiated and co-wrote an NIH R21 application on linguistic markers of therapeutic change in PTSD and depression.',
   },
   {
     lab: 'Forensic Psychology and Language Analysis Lab',
