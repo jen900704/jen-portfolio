@@ -250,7 +250,10 @@ function Projects() {
     <PageTitle kicker="Projects" title="Things I have built" tone="green">Working tools and research code, built alongside my papers.</PageTitle>
     <article id="murmur" className="feature t-rose">
       <a className="feature-media" href="https://jen900704.github.io/murmur-voice-journal/" aria-label="Open the Murmur app">
-        <img src={`${base}murmur-cards.gif`} width="1000" height="236" loading="lazy" alt="Three cards drawn from what people wrote in Murmur" />
+        <picture>
+          <source media="(max-width: 640px)" srcSet={`${base}murmur-screens-narrow.webp`} width="900" height="900" />
+          <img src={`${base}murmur-screens.webp`} width="1600" height="840" loading="lazy" alt="Screens of the Murmur app on a phone: Today, with a small cloud character on green hills above nine areas to talk about; a question in the narrative approach; the summary with a keepsake card drawn from the answers; and the language mirror marking the counted words in a typed sentence" />
+        </picture>
       </a>
       <div className="feature-body">
         <p className="eyebrow-sm">Web app · 2026 · sole developer</p>
