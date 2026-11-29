@@ -1,42 +1,45 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { publications, type Publication } from './publications';
 import { researchRoles, clinical, education, skills, honors, peopleLinks, news } from './content';
-import { Waveform } from './Waveform';
 import { Icon } from './Icon';
 import { PortfolioFlipbook } from './PortfolioFlipbook';
 import './App.css';
+import './Site.css';
 
 const base = import.meta.env.BASE_URL;
 const EMAIL = 'hyeh10@jh.edu';
+const CV_PDF = `${base}Jen_CV_short.pdf`;
 
-type Page = 'about' | 'publications' | 'software' | 'cv' | 'beyond';
+type Page = 'about' | 'publications' | 'projects' | 'clinical' | 'cv' | 'art';
 const nav: { id: Page; label: string }[] = [
   { id: 'about', label: 'About' },
   { id: 'publications', label: 'Publications' },
-  { id: 'software', label: 'Software' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'clinical', label: 'Clinical' },
   { id: 'cv', label: 'CV' },
-  { id: 'beyond', label: 'Beyond' },
+  { id: 'art', label: 'Art' },
 ];
 const pageHref = (p: Page) => (p === 'about' ? '#/' : `#/${p}`);
-// Older one-page links (#research, #clinical, #art-portfolio, ...) open the page that now holds them.
+// Older links keep working.
 const legacy: Record<string, [Page, string?]> = {
   top: ['about'], research: ['about', 'research'], news: ['about', 'news'],
-  publications: ['publications'], software: ['software'], projects: ['software'], murmur: ['software', 'murmur'], bodymaps: ['software', 'bodymaps'],
-  experience: ['cv'], clinical: ['cv', 'clinical'], education: ['cv', 'education'],
-  beyond: ['beyond'], 'art-portfolio': ['beyond'], exhibitions: ['beyond'],
+  publications: ['publications'], software: ['projects'], projects: ['projects'], murmur: ['projects', 'murmur'], bodymaps: ['projects', 'bodymaps'],
+  experience: ['cv'], education: ['cv', 'education'], clinical: ['clinical'],
+  beyond: ['art'], 'art-portfolio': ['art', 'portfolio'], exhibitions: ['art'],
 };
+const routeAlias: Record<string, Page> = { software: 'projects', beyond: 'art' };
 function parseHash(h: string, current: Page = 'about'): [Page, string?] {
   const raw = h.replace(/^#/, '');
   if (!raw) return ['about'];
   if (raw.startsWith('/')) {
     const seg = raw.slice(1).split('/')[0];
-    const page = (nav.find(n => n.id === seg)?.id ?? 'about') as Page;
+    const page = (nav.find(n => n.id === seg)?.id ?? routeAlias[seg] ?? 'about') as Page;
     return [page];
   }
   return legacy[raw] ?? [current, raw];
 }
 
-/* ---------- small helpers ---------- */
+/* ---------- helpers ---------- */
 function LinkedPeople({ text }: { text: string }): ReactNode {
   const name = Object.keys(peopleLinks).find(person => text.includes(person));
   if (!name) return <>{text}</>;
@@ -46,34 +49,19 @@ function LinkedPeople({ text }: { text: string }): ReactNode {
 function AuthorNames({ text, coSecond }: { text: string; coSecond?: boolean }) {
   return <>{text.split('Hsiang-Chen Yeh').map((part, i) => <span key={i}>{i > 0 && <strong className="me">Hsiang-Chen Yeh{coSecond && <sup title="Co-second author">†</sup>}</strong>}{part}</span>)}</>;
 }
-function SectionHead({ index, kicker, title, children }: { index: string; kicker: string; title: string; children?: ReactNode }) {
-  return <header className="section-head" data-reveal>
-    <p className="kicker"><span className="kicker-index">{index}</span>{kicker}</p>
-    <h2>{title}</h2>
-    {children && <p className="section-lede">{children}</p>}
-  </header>;
+function Head({ title, tone, children }: { title: string; tone: string; children?: ReactNode }) {
+  return <div className="s-head">
+    <h2><span className={`s-dot t-${tone}`} aria-hidden="true" />{title}</h2>
+    {children && <p className="s-lede">{children}</p>}
+  </div>;
 }
-
-function PageHead({ kicker, title, children, actions }: { kicker: string; title: string; children?: ReactNode; actions?: ReactNode }) {
-  return <header className="page-head" data-reveal>
-    <p className="kicker">{kicker}</p>
+function PageTitle({ kicker, title, tone, children, actions }: { kicker: string; title: string; tone: string; children?: ReactNode; actions?: ReactNode }) {
+  return <header className={`p-title t-${tone}`}>
+    <p className="p-kicker">{kicker}</p>
     <h1>{title}</h1>
-    {children && <p className="section-lede">{children}</p>}
-    {actions && <div className="hero-actions">{actions}</div>}
+    {children && <p className="p-lede">{children}</p>}
+    {actions && <div className="row-actions">{actions}</div>}
   </header>;
-}
-
-/* ---------- reveal on scroll ---------- */
-function useReveal(dep: unknown) {
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)'));
-    if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [dep]);
 }
 
 /* ---------- theme ---------- */
@@ -97,7 +85,7 @@ function ThemeToggle() {
 }
 
 /* ---------- header ---------- */
-function SiteHeader({ active }: { active: string }) {
+function SiteHeader({ active }: { active: Page }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -112,10 +100,9 @@ function SiteHeader({ active }: { active: string }) {
         <span className="brand-name">Jen Yeh</span>
       </a>
       <nav aria-label="Main" id="main-nav">
-        {nav.map(n => <a key={n.id} href={pageHref(n.id)} aria-current={active === n.id ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</a>)}
+        {nav.map(n => <a key={n.id} href={pageHref(n.id)} className={`nav-${n.id}`} aria-current={active === n.id ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</a>)}
       </nav>
       <div className="header-actions">
-        <a className="cv-chip" href={`${base}Jen_CV_short.pdf`}>CV<Icon name="arrow" /></a>
         <ThemeToggle />
         <button type="button" className="icon-button menu-button" aria-expanded={open} aria-controls="main-nav" aria-label="Menu" onClick={() => setOpen(o => !o)}><Icon name={open ? 'close' : 'menu'} /></button>
       </div>
@@ -123,332 +110,328 @@ function SiteHeader({ active }: { active: string }) {
   </header>;
 }
 
-/* ---------- hero ---------- */
-function Hero() {
-  return <section className="hero" id="top" aria-labelledby="name">
-    <Waveform />
-    <div className="hero-grid">
-      <div className="hero-copy">
-        <p className="eyebrow" data-reveal>Speech · Language · Mental health</p>
-        <h1 id="name" data-reveal>Hsiang-Chen Yeh</h1>
-        <p className="thesis" data-reveal>I’m <span className="nick">Jen</span>. I study whether mental health models built on speech and language <em>measure what they claim to.</em></p>
-        <div className="bio" data-reveal>
-          <p>Informed by clinical training, I develop speech, language, and multimodal AI methods for mental health and psychological understanding. I am an M.S. student in Clinical Mental Health Counseling at Johns Hopkins University and hold an M.S. in Computer Science from the University of Colorado Boulder.</p>
-          <p><LinkedPeople text="I work with Berrak Sisman at JHU, and with H. Andrew Schwartz and Ryan L. Boyd at Vanderbilt." /></p>
-        </div>
-        <div className="hero-actions" data-reveal>
-          <a className="btn btn-primary" href={`${base}Jen_CV_short.pdf`}><Icon name="file" />Curriculum Vitae</a>
-          <a className="btn btn-ghost" href={`mailto:${EMAIL}`}><Icon name="mail" />Email</a>
-          <span className="social">
-            <a href="https://scholar.google.com/citations?user=D2c37nAAAAAJ" aria-label="Google Scholar" title="Google Scholar"><Icon name="scholar" /></a>
-            <a href="https://github.com/jen900704" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
-            <a href="https://www.linkedin.com/in/hsiang-chen-yeh-760bb02ba/" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a>
-          </span>
-        </div>
-        <p className="status-pill" data-reveal>Applying to PhD programs for Fall 2027</p>
-      </div>
-      <figure className="portrait-wrap" data-reveal>
-        <img className="portrait" src={`${base}portrait.webp`} alt="Portrait of Hsiang-Chen (Jen) Yeh" width="640" height="640" fetchPriority="high" />
-        <figcaption>
-          <span><strong>Johns Hopkins</strong> Speech &amp; ML Lab</span>
-          <span><strong>Vanderbilt</strong> HLAB · CSS Lab</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>;
+/* ---------- venue badges ---------- */
+const venueTone: Record<string, string> = {
+  'EMNLP 2026': 'blue', 'Interspeech 2026': 'teal', 'ICASSP 2027': 'violet', 'Trauma, Violence, & Abuse': 'rose',
+  'Journal of Counseling & Development': 'amber', 'CHI 2027': 'green', 'NSTC Final Research Report': 'slate', 'TACP 2023': 'slate', 'In preparation': 'gray',
+};
+const venueShort: Record<string, string> = {
+  'Trauma, Violence, & Abuse': 'TVA', 'Journal of Counseling & Development': 'JCD', 'NSTC Final Research Report': 'NSTC', 'In preparation': 'In prep',
+};
+function Badge({ venue }: { venue: string }) {
+  const tone = venueTone[venue] ?? 'gray';
+  const year = (venue.match(/20\d\d$/) ?? [''])[0];
+  return <span className={`badge t-${tone}`} title={venue}>{venueShort[venue] ?? venue.replace(/ 20\d\d$/, '')}{year && <span className="badge-year">{year}</span>}</span>;
 }
 
-/* ---------- research ---------- */
-function Bar({ label, value, display, tone }: { label: string; value: number; display: string; tone?: 'muted' }) {
-  return <div className={`bar${tone ? ' bar-muted' : ''}`}>
-    <div className="bar-top"><span>{label}</span><span className="bar-value">{display}</span></div>
-    <div className="bar-track"><div className="bar-fill" style={{ ['--v' as string]: `${value}%` }} /></div>
-  </div>;
-}
-const questions = [
-  { title: 'Is the model hearing symptoms, or the speaker?', body: 'Speaker-controlled evaluation, and edited audio (text-to-speech and voice conversion) that separates a person’s voice from their words.' },
-  { title: 'Do interpretable features add information?', body: 'Controlled tests of psychological word categories and word-level prosody, with reliability analysis before clinical claims.' },
-  { title: 'Can speech track change within one person?', body: 'Speech and transcript representations for day-to-day symptom measurement from daily speech diaries.' },
-  { title: 'How do people make sense of experience in language?', body: 'Everyday causal explanation at scale, and narratives about onset and diagnostic delay in borderline personality disorder.' },
-] as const;
-
-function Research() {
-  return <section id="research" className="section" aria-labelledby="research-title">
-    <SectionHead index="02" kicker="Research" title="What I work on">
-      Clinical training taught me that one label rarely captures a person. My research asks what speech and language models are actually responding to, and whether their scores hold up for people they have not seen.
-    </SectionHead>
-    <h3 id="research-title" className="sr-only">Research questions</h3>
-    <ol className="questions">
-      {questions.map((q, i) => <li key={q.title} data-reveal style={{ ['--d' as string]: `${i * 70}ms` }}>
-        <span className="q-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        <h3>{q.title}</h3>
-        <p>{q.body}</p>
-      </li>)}
-    </ol>
-
-    <h3 className="sub-head" data-reveal>Selected findings</h3>
-    <div className="findings">
-      <article className="finding" data-reveal>
-        <p className="finding-venue">Interspeech 2026</p>
-        <p className="finding-number">97.65% <span className="arrow" aria-hidden="true">→</span> 58.74%</p>
-        <p className="finding-claim">Same model, same test segments: accuracy depended on whether the test speakers had been heard in training.</p>
-        <div className="bars" role="img" aria-label="Accuracy 97.65 percent with speaker overlap, 58.74 percent on unseen speakers">
-          <Bar label="Test speakers heard in training" value={97.65} display="97.65%" />
-          <Bar label="Unseen speakers" value={58.74} display="58.74%" tone="muted" />
-        </div>
-        <p className="finding-foot">wav2vec 2.0 · training size held at 5,117 segments · same 714 test segments</p>
-      </article>
-      <article className="finding" data-reveal style={{ ['--d' as string]: '80ms' }}>
-        <p className="finding-venue">EMNLP 2026 · Main</p>
-        <p className="finding-number finding-words">Interpretive, not predictive</p>
-        <p className="finding-claim">LIWC was tested against controls that keep its numeric shape but break its meaning. Its predictive gains were inconsistent; its value is in describing language.</p>
-        <ul className="chips-grid" aria-label="Conditions compared">
-          <li className="chip-strong">Intact LIWC</li><li>PCA-rotated</li><li>Participant-shuffled</li><li>Random-marginal</li>
-        </ul>
-        <p className="finding-foot">Two English and three Chinese corpora</p>
-      </article>
-      <article className="finding" data-reveal style={{ ['--d' as string]: '160ms' }}>
-        <p className="finding-venue">ICASSP 2027 · under review</p>
-        <p className="finding-number">.997 <span className="vs">vs</span> .044</p>
-        <p className="finding-claim">Word-aligned prosody gives very stable speaker summaries, yet they barely track depression severity.</p>
-        <dl className="stats">
-          <div><dt>Consistency of speaker summaries</dt><dd>up to .997</dd></div>
-          <div><dt>|ρ| with PHQ-8 on DAIC-WOZ</dt><dd>at most .044</dd></div>
-        </dl>
-        <p className="finding-foot">Generalizability theory · four corpora</p>
-      </article>
+/* ---------- paper row ---------- */
+const stat: Record<string, ReactNode> = {
+  'Interspeech 2026': <span className="stat-chip t-teal"><b>97.65% → 58.74%</b> accuracy once test speakers are unseen</span>,
+  'EMNLP 2026': <span className="stat-chip t-blue"><b>Interpretive, not predictive</b> across five corpora in two languages</span>,
+  'ICASSP 2027': <span className="stat-chip t-violet"><b>.997 vs .044</b> speaker consistency vs |ρ| with PHQ-8</span>,
+};
+function PaperRow({ p, showStat = false }: { p: Publication; showStat?: boolean }) {
+  return <li className="pub">
+    <div className="pub-side">
+      <Badge venue={p.venue} />
+      {p.figure && <a className="pub-thumb" href={`${base}${p.figure.src}`} target="_blank" rel="noopener noreferrer" aria-label={`Open figure: ${p.figure.caption}`}>
+        <img src={`${base}${p.figure.src}`} alt={p.figure.alt} width={p.figure.width} height={p.figure.height} loading="lazy" />
+      </a>}
     </div>
-  </section>;
-}
-
-/* ---------- publications ---------- */
-function Paper({ paper, i }: { paper: Publication; i: number }) {
-  return <li className={`paper${paper.figure ? ' has-figure' : ''}`} data-reveal style={{ ['--d' as string]: `${Math.min(i, 4) * 50}ms` }}>
-    <div className="paper-meta">
-      <span className={`venue-tag kind-${paper.kind}`}>{paper.venue}</span>
-    </div>
-    <div className="paper-body">
-      <h4>{paper.title}</h4>
-      <p className="authors"><AuthorNames text={paper.authors} coSecond={paper.coSecond} /></p>
-      {paper.note && <p className="paper-note">{paper.note}</p>}
-      {paper.highlight && <p className="paper-highlight">{paper.highlight}</p>}
-      {paper.links && paper.links.length > 0 && <div className="paper-links" role="group" aria-label={`Links for ${paper.title}`}>
-        {paper.links.map(l => <a key={l.href} className="pill-link" href={l.href} aria-label={`${l.label}: ${paper.title}`}>{l.label}<Icon name="arrow" /></a>)}
+    <div className="pub-main">
+      <h3 className="pub-title">{p.title}</h3>
+      <p className="pub-authors"><AuthorNames text={p.authors} coSecond={p.coSecond} /></p>
+      {p.note && <p className="pub-note">{p.note}</p>}
+      {showStat && stat[p.venue] && <p className="pub-stat">{stat[p.venue]}</p>}
+      {p.highlight && <p className="pub-hl">{p.highlight}</p>}
+      {p.links && p.links.length > 0 && <div className="pub-links">
+        {p.links.map(l => <a key={l.href} className="btn-xs" href={l.href} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>)}
       </div>}
     </div>
-    {paper.figure && <figure className="paper-figure">
-      <a href={`${base}${paper.figure.src}`} target="_blank" rel="noopener noreferrer" aria-label={`Open figure: ${paper.figure.caption}`}>
-        <img src={`${base}${paper.figure.src}`} alt={paper.figure.alt} width={paper.figure.width} height={paper.figure.height} loading="lazy" />
-      </a>
-      <figcaption>{paper.figure.caption}</figcaption>
-    </figure>}
   </li>;
 }
-const pubGroups: { title: string; items: Publication[] }[] = [
-  { title: 'Publications', items: publications.filter(p => p.kind === 'published' && (p.type ?? 'paper') === 'paper') },
-  { title: 'Under review', items: publications.filter(p => p.kind === 'review') },
-  { title: 'In preparation', items: publications.filter(p => p.kind === 'preparation') },
-  { title: 'Report & poster', items: publications.filter(p => p.kind === 'published' && p.type && p.type !== 'paper') },
+
+/* ---------- ABOUT ---------- */
+const newsTone: Record<string, string> = { Paper: 'rose', Preprint: 'violet', Clinical: 'teal', Research: 'amber' };
+const questions = [
+  { tone: 'teal', title: 'Is the model hearing symptoms, or the speaker?', body: 'Speaker-controlled evaluation, and edited audio that separates a person’s voice from their words.' },
+  { tone: 'blue', title: 'Do interpretable features add information?', body: 'Controlled tests of psychological word categories and word-level prosody, with reliability analysis first.' },
+  { tone: 'violet', title: 'Can speech track change within one person?', body: 'Speech and transcript representations for day-to-day symptom measurement from daily speech diaries.' },
+  { tone: 'amber', title: 'How do people make sense of experience in language?', body: 'Everyday causal explanation at scale, and narratives about onset and diagnostic delay in borderline personality disorder.' },
+] as const;
+function About() {
+  const sel = publications.filter(p => p.selected);
+  return <>
+    <section className="intro" aria-labelledby="name">
+      <div className="intro-text">
+        <h1 id="name">Hsiang-Chen Yeh <span className="zh">葉翔禎</span></h1>
+        <p className="intro-role">M.S. student in Clinical Mental Health Counseling, <strong>Johns Hopkins University</strong> · M.S. in Computer Science, <strong>University of Colorado Boulder</strong></p>
+        <div className="intro-bio">
+          <p>Hi, I’m Jen. I study whether mental health models built on <strong>speech and language</strong> measure what they claim to, and I build methods that hold up for people a model has not seen.</p>
+          <p>I work with <LinkedPeople text="Berrak Sisman" /> at the JHU Center for Language and Speech Processing, and with <LinkedPeople text="H. Andrew Schwartz" /> and <LinkedPeople text="Ryan L. Boyd" /> at Vanderbilt. My first-author papers appear at <strong>EMNLP 2026</strong>, <strong>Interspeech 2026</strong> and in <strong>Trauma, Violence, &amp; Abuse</strong>. Alongside research, I am training as a clinical mental health counselor at Johns Hopkins, with 700 hours of supervised clinical training.</p>
+        </div>
+        <div className="intro-links">
+          <a className="btn-pill solid" href={CV_PDF}><Icon name="file" />CV</a>
+          <a className="btn-pill" href={`mailto:${EMAIL}`}><Icon name="mail" />{EMAIL}</a>
+          <a className="icon-link" href="https://scholar.google.com/citations?user=D2c37nAAAAAJ" aria-label="Google Scholar" title="Google Scholar"><Icon name="scholar" /></a>
+          <a className="icon-link" href="https://github.com/jen900704" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
+          <a className="icon-link" href="https://www.linkedin.com/in/hsiang-chen-yeh-760bb02ba/" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a>
+          <span className="pill-note">Applying to PhD programs for Fall 2027</span>
+        </div>
+      </div>
+      <figure className="intro-photo">
+        <img src={`${base}portrait.webp`} alt="Portrait of Hsiang-Chen (Jen) Yeh" width="640" height="640" fetchPriority="high" />
+      </figure>
+    </section>
+
+    <ul className="tiles" aria-label="At a glance">
+      <li className="tile t-rose"><span className="tile-n">3</span><span className="tile-l">first-author publications in 2026</span></li>
+      <li className="tile t-violet"><span className="tile-n">3</span><span className="tile-l">manuscripts under review</span></li>
+      <li className="tile t-teal"><span className="tile-n">700 h</span><span className="tile-l">clinical training: 600-hour internship and 100-hour practicum</span></li>
+      <li className="tile t-amber"><span className="tile-n">3</span><span className="tile-l">labs: JHU CLSP, Vanderbilt HLAB, Vanderbilt REALM</span></li>
+    </ul>
+
+    <section id="news" className="block" aria-label="News">
+      <Head title="News" tone="rose" />
+      <div className="news-box">
+        <table className="news-table"><tbody>
+          {news.map(n => <tr key={n.text}>
+            <th scope="row">{n.date}</th>
+            <td>{n.tag && <span className={`tag t-${newsTone[n.tag] ?? 'gray'}`}>{n.tag}</span>}<LinkedPeople text={n.text} />{n.href && <> <a href={n.href} className="inline-arrow" aria-label={`Link: ${n.text}`}><Icon name="arrow" /></a></>}</td>
+          </tr>)}
+        </tbody></table>
+      </div>
+    </section>
+
+    <section id="research" className="block" aria-label="Research questions">
+      <Head title="Research questions" tone="violet">Clinical training taught me that one label rarely captures a person. I ask what speech and language models are responding to, and whether their scores hold up.</Head>
+      <ol className="rq">
+        {questions.map((q, i) => <li key={q.title} className={`t-${q.tone}`}>
+          <span className="rq-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{q.title}</h3>
+          <p>{q.body}</p>
+        </li>)}
+      </ol>
+    </section>
+
+    <section id="selected" className="block" aria-label="Selected publications">
+      <Head title="Selected publications" tone="blue" />
+      <ol className="pubs">{sel.map(p => <PaperRow key={p.title} p={p} showStat />)}</ol>
+      <p className="more"><a href="#/publications">All papers and manuscripts <Icon name="arrow" /></a></p>
+    </section>
+  </>;
+}
+
+/* ---------- PUBLICATIONS ---------- */
+const pubGroups: { title: string; tone: string; items: Publication[] }[] = [
+  { title: 'Published', tone: 'rose', items: publications.filter(p => p.kind === 'published' && (p.type ?? 'paper') === 'paper') },
+  { title: 'Under review', tone: 'violet', items: publications.filter(p => p.kind === 'review') },
+  { title: 'In preparation', tone: 'gray', items: publications.filter(p => p.kind === 'preparation') },
+  { title: 'Report and poster', tone: 'amber', items: publications.filter(p => p.kind === 'published' && p.type && p.type !== 'paper') },
 ];
 function Publications() {
-  return <section id="publications" className="page" aria-labelledby="pub-title">
-    <PageHead kicker="Publications" title="Papers & manuscripts">
-      Grouped by status. <strong className="me-inline">Hsiang-Chen Yeh</strong> in bold; links go to the paper, preprint, or code.
-    </PageHead>
-    <h3 id="pub-title" className="sr-only">Publications list</h3>
-    {pubGroups.map(g => <div key={g.title} className="pub-group">
-      <h3 className="pub-group-title" data-reveal>{g.title}<span className="count">{g.items.length}</span></h3>
-      <ul className="papers">{g.items.map((p, i) => <Paper key={p.title} paper={p} i={i} />)}</ul>
+  return <section className="page">
+    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="blue">My name is in bold. † Co-second author.</PageTitle>
+    {pubGroups.map(g => <div key={g.title} className="block">
+      <Head title={`${g.title} · ${g.items.length}`} tone={g.tone} />
+      <ol className="pubs">{g.items.map(p => <PaperRow key={p.title} p={p} />)}</ol>
     </div>)}
-    <p className="footnote"><sup>†</sup> Co-second author.</p>
   </section>;
 }
 
-/* ---------- experience ---------- */
+/* ---------- PROJECTS ---------- */
+const repos = [
+  { name: 'Speech-Depression-Speaker-Leakage', desc: 'Size-matched speaker-overlap control for speech depression detection (Interspeech 2026).', href: 'https://github.com/jen900704/Speech-Depression-Speaker-Leakage', tone: 'teal' },
+  { name: 'liwc-controlled-substitution', desc: 'Controlled substitutions for LIWC in speech and text models (EMNLP 2026).', href: 'https://github.com/jen900704/liwc-controlled-substitution', tone: 'blue' },
+  { name: 'word-aligned-prosody', desc: 'Generalizability analysis of word-aligned prosody (ICASSP 2027 submission).', href: 'https://github.com/jen900704/word-aligned-prosody', tone: 'violet' },
+];
+function Projects() {
+  return <section className="page">
+    <PageTitle kicker="Projects" title="Things I have built" tone="green">Working tools and research code, built alongside my papers.</PageTitle>
+    <article id="murmur" className="feature t-rose">
+      <a className="feature-media" href="https://jen900704.github.io/murmur-voice-journal/" aria-label="Open the Murmur app">
+        <img src={`${base}murmur-cards.gif`} width="1000" height="236" loading="lazy" alt="Three cards drawn from what people wrote in Murmur" />
+      </a>
+      <div className="feature-body">
+        <p className="eyebrow-sm">Web app · 2026 · sole developer</p>
+        <h2>Murmur 低語日記</h2>
+        <p className="feature-lede">One worry, fourteen counseling approaches.</p>
+        <p>A web app in English, Traditional and Simplified Chinese, Japanese, and Spanish. A person writes down one worry and looks at it through fourteen counseling approaches, three short questions at a time. The summary quotes their own words, and a keepsake card is drawn from what they wrote. A risk screen pauses every step with help lines. Around it sit a voice journal and a language mirror with word-level evidence. Nothing leaves the device unless the person chooses.</p>
+        <ul className="chips">
+          <li>Risk screen with help lines</li><li>On-device storage</li><li>Voice measures checked against Praat</li><li>Word categories checked against 43,396 human emotion labels</li>
+        </ul>
+        <div className="pub-links">
+          <a className="btn-xs" href="https://jen900704.github.io/murmur-voice-journal/">App</a>
+          <a className="btn-xs" href="https://github.com/jen900704/murmur-voice-journal">Code</a>
+          <a className="btn-xs" href="https://github.com/jen900704/murmur-voice-journal/blob/main/docs/change-the-angle.md">Design</a>
+        </div>
+      </div>
+    </article>
+    <div className="grid-2">
+      <article id="bodymaps" className="card-c t-amber">
+        <p className="eyebrow-sm">Web interface · Johns Hopkins CCVL · 2025</p>
+        <h3>PanTS Viewer</h3>
+        <p>Search and view more than 300 GB of CT scans and segmentation masks, with cohort search, slice navigation and visualization controls. TypeScript front end, Flask back end.</p>
+        <div className="pub-links">
+          <a className="btn-xs" href="https://pan-ts-viewer.vercel.app">Demo</a>
+          <a className="btn-xs" href="https://github.com/jen900704/BodyMaps-PanTS-Search-Viewer">Code</a>
+        </div>
+      </article>
+      <article className="card-c t-blue">
+        <p className="eyebrow-sm">Research code</p>
+        <h3>Repositories</h3>
+        <ul className="repo-list">
+          {repos.map(r => <li key={r.name} className={`t-${r.tone}`}><a href={r.href}>{r.name}</a><span>{r.desc}</span></li>)}
+        </ul>
+      </article>
+    </div>
+  </section>;
+}
+
+/* ---------- CLINICAL ---------- */
+const jhuCourses = ['Counseling Theory and Practice', 'Counseling Techniques', 'Cognitive Behavior Therapy', 'Couple and Family Therapy', 'Group Counseling', 'Psychopathology', 'Diagnosis in Counseling', 'Appraisal and Testing', 'Addictions Counseling', 'Ethical and Legal Issues in Mental Health', 'Diversity and Social Justice in Counseling', 'Human Development and Counseling'];
+function Clinical() {
+  const service = honors.find(h => h.group === 'Service')?.items.filter(([, t]) => !/Reviewer/.test(t)) ?? [];
+  return <section className="page">
+    <PageTitle kicker="Clinical training" title="Training as a clinical mental health counselor" tone="teal">
+      I am completing the M.S. in Clinical Mental Health Counseling at Johns Hopkins and pursuing licensure as a Maryland Licensed Clinical Professional Counselor (LCPC).
+    </PageTitle>
+    <div className="grid-2">
+      {clinical.map((c, i) => <article key={c.site} className={`card-c ${i === 0 ? 't-teal' : 't-violet'}`}>
+        <p className="eyebrow-sm">{c.date}</p>
+        <h3>{c.href ? <a href={c.href}>{c.site}</a> : c.site}</h3>
+        <p className="muted-sm">{c.role}</p>
+        <p className="muted-sm">Supervisor: <a href={c.supervisorHref}>{c.supervisor}</a></p>
+        <p>{c.description}</p>
+      </article>)}
+    </div>
+    <div className="block">
+      <Head title="What clinical work brings to my research" tone="teal" />
+      <ul className="takeaways">
+        <li className="t-teal"><strong>Say what a judgment is based on.</strong> A clinician has to explain what an assessment rests on. I ask the same of a model: what in the recording drives its score.</li>
+        <li className="t-violet"><strong>One label rarely captures a person.</strong> Clients often bring several co-occurring concerns, so I test models beyond a single diagnosis and on people they have not seen.</li>
+      </ul>
+    </div>
+    <div className="block">
+      <Head title="Graduate coursework" tone="amber" />
+      <ul className="chips chips-lg">{jhuCourses.map(c => <li key={c}>{c}</li>)}</ul>
+    </div>
+    <div className="block">
+      <Head title="Service" tone="rose" />
+      <ul className="dated">{service.map(([d, t]) => <li key={t}><span className="d">{d}</span><span>{t}</span></li>)}</ul>
+    </div>
+  </section>;
+}
+
+/* ---------- CV ---------- */
 type Role = (typeof researchRoles)[number];
 const advisorLabel = (r: Role) => ('adviserLabel' in r && r.adviserLabel) ? r.adviserLabel : r.adviser.includes(' and ') ? 'Advisors' : 'Advisor';
-const labPI = (r: Role) => ('labPI' in r && r.labPI) ? <> · <span className="muted">Lab PI:</span> <LinkedPeople text={r.labPI} /></> : null;
+const labPI = (r: Role) => ('labPI' in r && r.labPI) ? <> · Lab PI: <LinkedPeople text={r.labPI} /></> : null;
 function CVPage() {
-  return <section id="experience" className="page" aria-labelledby="exp-title">
-    <PageHead kicker="Curriculum vitae" title="Research, clinical training & education" actions={<>
-      <a className="btn btn-primary" href={`${base}Jen_CV_short.pdf`}><Icon name="file" />Download CV (PDF)</a>
-      <a className="btn btn-ghost" href="#/publications">Publications<Icon name="arrow" /></a>
-    </>}>
-      Research in speech and language, grounded in psychology and supervised clinical training.
-    </PageHead>
-    <h3 id="exp-title" className="sr-only">Experience</h3>
-    <div className="exp-layout">
-      <div>
-        <h3 className="sub-head" data-reveal>Research</h3>
-        <ol className="timeline">
-          {researchRoles.filter(r => r.current).map(r => <li key={r.lab} data-reveal className="is-current">
-            <span className="tl-dot" aria-hidden="true" />
-            <p className="tl-date">{r.date}</p>
-            <h4><a href={r.href}>{r.lab}</a></h4>
-            <p className="tl-inst">{r.institution}</p>
-            <p className="tl-role">{r.role} · <span className="muted">{advisorLabel(r)}:</span> <LinkedPeople text={r.adviser} />{labPI(r)}</p>
-            <p className="tl-desc">{r.description}</p>
-          </li>)}
-        </ol>
-        <details className="earlier" data-reveal>
-          <summary>Earlier research experience <span className="count">{researchRoles.filter(r => !r.current).length}</span></summary>
-          <ol className="timeline timeline-compact">
-            {researchRoles.filter(r => !r.current).map(r => <li key={r.lab}>
-              <span className="tl-dot" aria-hidden="true" />
-              <p className="tl-date">{r.date}</p>
-              <h4><a href={r.href}>{r.lab}</a></h4>
-              <p className="tl-inst">{r.institution} · {advisorLabel(r)}: <LinkedPeople text={r.adviser} />{labPI(r)}</p>
-              <p className="tl-desc">{r.description}</p>
-            </li>)}
-          </ol>
-        </details>
-      </div>
-      <div className="exp-side">
-        <div id="clinical" className="side-block">
-          <h3 className="sub-head" data-reveal>Clinical training</h3>
-          {clinical.map(c => <article key={c.site} className="card clinical-card" data-reveal>
-            <p className="tl-date">{c.date}</p>
-            <h4>{c.href ? <a href={c.href}>{c.site}</a> : c.site}</h4>
-            <p className="tl-role">{c.role}</p>
-            <p className="tl-inst">Supervisor: <a href={c.supervisorHref}>{c.supervisor}</a></p>
-            <p className="tl-desc">{c.description}</p>
-          </article>)}
-        </div>
-        <div id="education" className="side-block">
-          <h3 className="sub-head" data-reveal>Education</h3>
-          {education.map(e => <article key={e.school} className="card edu-card" data-reveal>
-            <div className="edu-top"><h4>{e.school}</h4><span className="tl-date">{e.date}</span></div>
-            <p className="tl-role">{e.degree}</p>
-            <p className="gpa">{e.gpa}</p>
-            <p className="tl-desc">{e.detail}</p>
-          </article>)}
-        </div>
-      </div>
+  return <section className="page">
+    <PageTitle kicker="Curriculum vitae" title="CV" tone="amber" actions={<a className="btn-pill solid" href={CV_PDF}><Icon name="file" />Download PDF</a>}>
+      Education, research positions, skills and honors. Clinical training has <a href="#/clinical">its own page</a>.
+    </PageTitle>
+    <div id="education" className="block">
+      <Head title="Education" tone="blue" />
+      <ol className="cv-list">{education.map(e => <li key={e.school}>
+        <div className="cv-top"><strong>{e.school}</strong><span className="d">{e.date}</span></div>
+        <p>{e.degree} · <span className="gpa">GPA {e.gpa}</span></p>
+        <p className="muted-sm">{e.detail}</p>
+      </li>)}</ol>
     </div>
-
-    <div className="two-col">
-      <div data-reveal>
-        <h3 className="sub-head">Methods & skills</h3>
-        {skills.map(s => <div key={s.group} className="skill-group">
-          <p className="skill-label">{s.group}</p>
-          <p className="skill-line">{s.items.join(' · ')}</p>
-        </div>)}
-      </div>
-      <div data-reveal>
-        <h3 className="sub-head">Honors & service</h3>
-        {honors.map(h => <div key={h.group} className="honor-group">
-          <p className="skill-label">{h.group}</p>
-          <ul className="dated">{h.items.map(([d, t]) => <li key={t}><span className="tl-date">{d}</span><span>{t}</span></li>)}</ul>
-        </div>)}
-      </div>
+    <div className="block">
+      <Head title="Research positions" tone="violet" />
+      <ol className="cv-list">{researchRoles.map(r => <li key={r.lab} className={r.current ? 'is-current' : ''}>
+        <div className="cv-top"><strong><a href={r.href}>{r.lab}</a></strong><span className="d">{r.date}</span></div>
+        <p>{r.institution} · {r.role}</p>
+        <p className="muted-sm">{advisorLabel(r)}: <LinkedPeople text={r.adviser} />{labPI(r)}</p>
+        <p className="muted-sm">{r.description}</p>
+      </li>)}</ol>
     </div>
-
-  </section>;
-}
-
-/* ---------- software ---------- */
-function Software() {
-  return <section id="software" className="page" aria-labelledby="software-title">
-    <PageHead kicker="Software" title="Things I have built">
-      Working tools with code, tests and documentation, built alongside my research.
-    </PageHead>
-    <h3 id="software-title" className="sr-only">Software</h3>
-    <div className="software-list">
-    <div id="murmur" className="software card featured" data-reveal>
-      <a className="software-shot" href="https://jen900704.github.io/murmur-voice-journal/" aria-label="Open the Murmur app">
-        <img src={`${base}murmur-cards.gif`} width="1000" height="236" loading="lazy" alt="Three cards drawn from what people wrote in Murmur: a desk with a laptop and phone for a work worry, a cat and tea for a family worry, a heart and waves for a loss" />
-      </a>
-      <div className="software-body">
-        <p className="skill-label">Web app · 2026</p>
-        <h4>Murmur 低語日記: one worry, fourteen counseling perspectives</h4>
-        <p className="tl-desc">An offline web app in English, Traditional and Simplified Chinese, Japanese, and Spanish. A person writes down one worry and looks at it through fourteen counseling approaches, three short questions at a time. The summary quotes their own words rather than filling templates, a suggested approach shows the exact words that suggested it, and a keepsake card is drawn from what they wrote. A risk screen pauses every step with help lines. Smaller tools sit around it: a voice journal compared only with the person's own usual range, and a language mirror with word-level evidence. Nothing leaves the device unless the person chooses.</p>
-        <p className="tl-desc">Around the app: a multi-agent evaluation of its optional AI conversation (which found and fixed gaps in its risk screen), a preregistered bandit simulation with off-policy evaluation, a construct-validity study of its English word categories against 43,396 human emotion labels (AUC .68 to .94), and a DLATK pipeline.</p>
-        <div className="paper-links">
-          <a className="pill-link" href="https://jen900704.github.io/murmur-voice-journal/">App<Icon name="arrow" /></a>
-          <a className="pill-link" href="https://github.com/jen900704/murmur-voice-journal">Code<Icon name="arrow" /></a>
-          <a className="pill-link" href="https://github.com/jen900704/murmur-voice-journal/blob/main/docs/change-the-angle.md">Design<Icon name="arrow" /></a>
-          <a className="pill-link" href="https://github.com/jen900704/murmur-voice-journal/blob/main/docs/architecture.md">Architecture<Icon name="arrow" /></a>
-        </div>
+    <div className="grid-2">
+      <div className="block">
+        <Head title="Skills" tone="teal" />
+        {skills.map(s => <p key={s.group} className="skill"><strong>{s.group}:</strong> {s.items.join(', ')}</p>)}
       </div>
-    </div>
-    <div id="bodymaps" className="software card" data-reveal>
-      <div className="software-body">
-        <p className="skill-label">Web interface</p>
-        <h4>BodyMaps / PanTS CT search and viewer</h4>
-        <p className="tl-desc">A web interface for exploring CT scans and segmentation masks, with cohort search, slice navigation, and visualization controls.</p>
-        <div className="paper-links">
-          <a className="pill-link" href="https://github.com/jen900704/BodyMaps-PanTS-Search-Viewer">Code<Icon name="arrow" /></a>
-          <a className="pill-link" href="https://pan-ts-viewer.vercel.app">Demo<Icon name="arrow" /></a>
-        </div>
+      <div className="block">
+        <Head title="Honors and service" tone="rose" />
+        {honors.map(h => <div key={h.group}><p className="eyebrow-sm">{h.group}</p><ul className="dated">{h.items.map(([d, t]) => <li key={t}><span className="d">{d}</span><span>{t}</span></li>)}</ul></div>)}
       </div>
-    </div>
-
     </div>
   </section>;
 }
 
-/* ---------- beyond ---------- */
-function Beyond() {
-  return <section id="beyond" className="page" aria-labelledby="beyond-title">
-    <PageHead kicker="Beyond research" title="Design & community" />
-    <h3 id="beyond-title" className="sr-only">Beyond research</h3>
-    <div className="beyond-grid">
-      <a className="card feature-card" href="https://freakinwalk.netlify.app/" data-reveal>
-        <p className="skill-label">Exhibition · May 2024</p>
-        <h4>Freak’in Walk</h4>
-        <p className="tl-desc">A fashion design project on the everyday challenges of walking through city streets, shown in a runway exhibition at the Young Designers’ Exhibition, Taipei.</p>
-        <span className="more">Explore the exhibition<Icon name="arrow" /></span>
-      </a>
-      <div className="card" data-reveal style={{ ['--d' as string]: '80ms' }}>
-        <p className="skill-label">Community</p>
-        <p className="tl-desc">Student Group Convener, Taiwanese Psychological Association (2022–2024): organized lectures and seminars. Chair, Chi Sigma Iota Student Mental Health &amp; Wellbeing Committee at Johns Hopkins (2025–2026).</p>
-        <p className="skill-label" style={{ marginTop: 20 }}>Creative practice</p>
-        <p className="tl-desc">Finalist, 31st International Times Young Creative Awards (2022). Selected participant, Professional Ballet Dancer Experience Camp, <a href="https://www.facebook.com/taiwanballet">Taiwan Ballet Company</a> (2022).</p>
-      </div>
+/* ---------- ART ---------- */
+const artworks = [
+  { src: 'art-joy.webp', title: 'Joy', medium: 'Watercolors, colored pencils, masking tape', w: 385, h: 553 },
+  { src: 'art-rage.webp', title: 'Rage', medium: 'Plastic mask, steel nails, paint', w: 550, h: 375 },
+  { src: 'art-metalwork.webp', title: 'Metalwork Display Tray', medium: 'Red copper, silver', w: 900, h: 623 },
+  { src: 'art-illustration.webp', title: 'Illustration Card', medium: 'Watercolors, colored pencils, black paper cards, white pen', w: 660, h: 825 },
+  { src: 'art-sprite.webp', title: 'Self-Characterization Design', medium: 'Watercolors, ballpoint pen', w: 638, h: 478 },
+  { src: 'art-modeling.webp', title: 'Modeling', medium: 'Modeling clay', w: 900, h: 215 },
+];
+const friendDrawings = [
+  { src: 'art-f1.webp', w: 900, h: 900, title: 'Fri, Oct 4', alt: 'Digital drawing of two friends standing side by side in blue tones against a dark background', text: 'A double portrait in blue, drawn as a keepsake of an evening with a friend.' },
+  { src: 'art-f2.webp', w: 900, h: 1273, title: 'Summer evening', alt: 'Loose digital sketch of a friend in a hat holding a sparkler, with soft green washes', text: 'A friend with a sparkler, sketched in quick lines and soft washes.' },
+  { src: 'art-f3.webp', w: 900, h: 1273, title: 'おやすみ (Good night)', alt: 'Digital sketch of a friend asleep on a stack of folded blankets', text: 'A good-night sketch of a friend asleep after a long day.' },
+  { src: 'art-f4.webp', w: 900, h: 1273, title: 'Happy Birthday', alt: 'Birthday card in three bands: a figure under a night sky, a close-up of an eye, and a glowing greeting', text: 'A birthday card in three frames: a night sky, a close-up of an eye, and a glowing greeting.' },
+];
+const watercolors = [
+  { src: 'art-wc1.webp', w: 900, h: 1273, alt: 'Watercolor of two figures in yellow tumbling through a blue and grey sky toward warm orange light', text: 'Two figures in yellow tumble through a sky of blue and grey, while warm orange and gold light breaks through above them.' },
+  { src: 'art-wc2.webp', w: 900, h: 1273, alt: 'Watercolor of a chair and an easel flying apart in the wind with a figure in yellow', text: 'A chair and an easel fly apart in the wind, and the figure in yellow is carried along with them.' },
+  { src: 'art-wc3.webp', w: 900, h: 1273, alt: 'Watercolor of a thin rainbow over a pale landscape with a small figure walking among orange flowers', text: 'After the storm, a thin rainbow arcs over a pale landscape, and a small figure walks on among orange flowers.' },
+];
+function Art() {
+  return <section className="page">
+    <PageTitle kicker="Art and design" title="Making things by hand" tone="rose">
+      My undergraduate degree is in applied arts. I still draw, paint, sculpt and design.
+    </PageTitle>
+    <div className="block">
+      <Head title="Watercolor sequence" tone="blue">Three watercolors read left to right, from a storm to the quiet after it.</Head>
+      <ol className="triptych">
+        {watercolors.map((w, i) => <li key={w.src}>
+          <figure><img src={`${base}${w.src}`} alt={w.alt} width={w.w} height={w.h} loading="lazy" />
+            <figcaption><span className="trip-n">{['I', 'II', 'III'][i]}</span><p>{w.text}</p></figcaption></figure>
+        </li>)}
+      </ol>
+      <p className="muted-sm">Watercolor on paper.</p>
     </div>
-    <div className="card portfolio-card" data-reveal>
-      <div className="portfolio-head">
-        <div><p className="skill-label">Design portfolio · 2023</p><h4>Visual work on emotion and healing</h4></div>
-        <a className="pill-link" href="https://huggingface.co/datasets/jen900704/portfolio-assets/resolve/main/reports/art-therapy-portfolio-2023.pdf">Full PDF<Icon name="arrow" /></a>
-      </div>
-      <PortfolioFlipbook />
+    <div className="block">
+      <Head title="Drawings for friends" tone="violet">Small digital drawings I made as gifts for the people around me.</Head>
+      <ul className="friends">
+        {friendDrawings.map(f => <li key={f.src}>
+          <figure><img src={`${base}${f.src}`} alt={f.alt} width={f.w} height={f.h} loading="lazy" />
+            <figcaption><strong>{f.title}</strong><span>{f.text}</span></figcaption></figure>
+        </li>)}
+      </ul>
+      <p className="muted-sm">Digital drawing.</p>
     </div>
-  </section>;
-}
-
-/* ---------- news ---------- */
-function News() {
-  return <section id="news" className="section section-tight" aria-labelledby="news-title">
-    <SectionHead index="01" kicker="News" title="Recent" />
-    <h3 id="news-title" className="sr-only">News</h3>
-    <ol className="news" data-reveal>
-      {news.map(n => <li key={n.text}>
-        <span className="news-date">{n.date}</span>
-        <span className="news-text"><LinkedPeople text={n.text} />{n.href && <> <a className="news-link" href={n.href} aria-label={`Link: ${n.text}`}><Icon name="arrow" /></a></>}</span>
+    <div className="block"><Head title="Selected works" tone="rose" /></div>
+    <ul className="gallery">
+      {artworks.map(a => <li key={a.src}>
+        <figure><img src={`${base}${a.src}`} alt={`${a.title}: ${a.medium.toLowerCase()}`} width={a.w} height={a.h} loading="lazy" />
+          <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption></figure>
       </li>)}
-    </ol>
-  </section>;
-}
-
-/* ---------- selected publications ---------- */
-function SelectedPublications() {
-  const sel = publications.filter(p => p.selected);
-  return <section id="selected" className="section" aria-labelledby="sel-title">
-    <SectionHead index="03" kicker="Selected publications" title="First-author papers" />
-    <h3 id="sel-title" className="sr-only">Selected publications</h3>
-    <ul className="papers">{sel.map((p, i) => <Paper key={p.title} paper={p} i={i} />)}</ul>
-    <p className="more-row" data-reveal><a className="btn btn-ghost" href="#/publications">All papers & manuscripts<Icon name="arrow" /></a></p>
-  </section>;
-}
-
-/* ---------- contact / footer ---------- */
-function Contact() {
-  return <section className="contact" aria-labelledby="contact-title" data-reveal>
-    <p className="kicker">Contact</p>
-    <h2 id="contact-title">I’m glad to talk about research, collaboration, or PhD programs.</h2>
-    <div className="hero-actions">
-      <a className="btn btn-primary" href={`mailto:${EMAIL}`}><Icon name="mail" />{EMAIL}</a>
-      <a className="btn btn-ghost" href={`${base}Jen_CV_short.pdf`}><Icon name="file" />CV (PDF)</a>
+    </ul>
+    <div className="grid-2">
+      <a className="card-c t-violet card-link" href="https://freakinwalk.netlify.app/">
+        <p className="eyebrow-sm">Exhibition · May 2024</p>
+        <h3>Freak’in Walk</h3>
+        <p>A fashion design project on the everyday challenges of walking through city streets, shown in a runway exhibition at the Young Designers’ Exhibition, Taipei.</p>
+        <span className="more-sm">See the exhibition <Icon name="arrow" /></span>
+      </a>
+      <div className="card-c t-amber">
+        <p className="eyebrow-sm">Recognition</p>
+        <ul className="dated">
+          <li><span className="d">2022</span><span>Finalist, 31st International Times Young Creative Awards</span></li>
+          <li><span className="d">2022</span><span>Selected participant, Professional Ballet Dancer Experience Camp, Taiwan Ballet Company</span></li>
+        </ul>
+      </div>
+    </div>
+    <div id="portfolio" className="block">
+      <Head title="Portfolio, 2023" tone="rose"><a href="https://huggingface.co/datasets/jen900704/portfolio-assets/resolve/main/reports/art-therapy-portfolio-2023.pdf">Full PDF <Icon name="arrow" /></a></Head>
+      <PortfolioFlipbook />
     </div>
   </section>;
 }
@@ -456,7 +439,6 @@ function Contact() {
 function App() {
   const [[page, anchor], setRoute] = useState<[Page, string?]>(() => parseHash(window.location.hash));
   const firstRun = useRef(true);
-  useReveal(page);
   useEffect(() => {
     const on = () => setRoute(prev => parseHash(window.location.hash, prev[0]));
     window.addEventListener('hashchange', on);
@@ -473,19 +455,17 @@ function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <SiteHeader active={page} />
-    <main id="main">
-      {page === 'about' && <><Hero /><div className="container"><News /><Research /><SelectedPublications /><Contact /></div></>}
-      {page !== 'about' && <div className="container">
-        {page === 'publications' && <Publications />}
-        {page === 'software' && <Software />}
-        {page === 'cv' && <CVPage />}
-        {page === 'beyond' && <Beyond />}
-        <Contact />
-      </div>}
+    <main id="main" className={`container main p-${page}`}>
+      {page === 'about' && <About />}
+      {page === 'publications' && <Publications />}
+      {page === 'projects' && <Projects />}
+      {page === 'clinical' && <Clinical />}
+      {page === 'cv' && <CVPage />}
+      {page === 'art' && <Art />}
     </main>
     <footer className="site-footer">
       <div className="container footer-inner">
-        <span>© 2026 Hsiang-Chen (Jen) Yeh</span>
+        <span>© 2026 Hsiang-Chen (Jen) Yeh · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
         <span>Updated November 2026</span>
       </div>
     </footer>

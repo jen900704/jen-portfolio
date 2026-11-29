@@ -20,7 +20,7 @@ export const researchRoles = [
     current: true,
   },
   {
-    lab: 'Computational Social Science Lab',
+    lab: 'REALM Lab',
     institution: 'Vanderbilt University',
     role: 'Research Assistant',
     adviser: 'Ryan L. Boyd',
@@ -176,11 +176,11 @@ export const peopleLinks: Record<string, string> = {
   'Allison Lahnala': 'https://www.eng.mcmaster.ca/cas/faculty/allison-lahnala/',
 };
 
-export const news: { date: string; text: string; href?: string }[] = [
-  { date: 'Oct 2026', text: 'Our integrative review of scam-based human trafficking is published in Trauma, Violence, & Abuse.', href: 'https://doi.org/10.1177/15248380261487139' },
-  { date: 'Oct 2026', text: 'Our EMNLP 2026 main conference paper on the interpretive and predictive roles of LIWC is out in the ACL Anthology.', href: 'https://aclanthology.org/2026.emnlp-main.1535/' },
-  { date: 'Oct 2026', text: 'Preprint: word-aligned prosody reflects speaker differences more than depression or PTSD severity (under review at ICASSP 2027).', href: 'https://arxiv.org/abs/2610.15181' },
-  { date: 'Aug 2026', text: 'Started a 600-hour clinical internship at Johns Hopkins Child & Adolescent Psychiatry.' },
-  { date: 'Jun 2026', text: 'Started a summer research internship with H. Andrew Schwartz in the Human Language Analysis Lab at Vanderbilt.' },
-  { date: 'Apr 2026', text: 'Preprint of our Interspeech 2026 paper on speaker leakage in speech-based depression detection.', href: 'https://arxiv.org/abs/2604.14354' },
+export const news: { date: string; tag?: string; text: string; href?: string }[] = [
+  { date: 'Oct 2026', tag: 'Paper', text: 'Integrative review of scam-based human trafficking published in Trauma, Violence, & Abuse.', href: 'https://doi.org/10.1177/15248380261487139' },
+  { date: 'Oct 2026', tag: 'Paper', text: 'EMNLP 2026 main conference paper on the interpretive and predictive roles of LIWC is out in the ACL Anthology.', href: 'https://aclanthology.org/2026.emnlp-main.1535/' },
+  { date: 'Oct 2026', tag: 'Preprint', text: 'Word-aligned prosody reflects speaker differences more than depression or PTSD severity (under review at ICASSP 2027).', href: 'https://arxiv.org/abs/2610.15181' },
+  { date: 'Aug 2026', tag: 'Clinical', text: 'Started a 600-hour clinical internship at Johns Hopkins Child & Adolescent Psychiatry.' },
+  { date: 'Jun 2026', tag: 'Research', text: 'Started a summer research internship with H. Andrew Schwartz in the Human Language Analysis Lab at Vanderbilt.' },
+  { date: 'Apr 2026', tag: 'Preprint', text: 'Preprint of our Interspeech 2026 paper on speaker leakage in speech-based depression detection.', href: 'https://arxiv.org/abs/2604.14354' },
 ];
