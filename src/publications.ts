@@ -9,6 +9,7 @@ export type Publication = {
   links?: { label: string; href: string }[];
   highlight?: string;
   coSecond?: boolean;
+  selected?: boolean;
   figure?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
@@ -17,6 +18,7 @@ export const publications: Publication[] = [
     title: 'Disentangling the Interpretive and Predictive Roles of LIWC: Controlled Substitution in Depression-Related Classification',
     authors: 'Hsiang-Chen Yeh, Xiutian Zhao, Aurosweta Mahapatra, Shreeram Suresh Chandra, Ryan L. Boyd, and Berrak Sisman',
     venue: 'EMNLP 2026',
+    selected: true,
     note: 'Main Conference, pp. 35037–35057',
     kind: 'published',
     type: 'paper',
@@ -38,6 +40,7 @@ export const publications: Publication[] = [
     title: 'Who is Speaking or Who is Depressed? A Controlled Study of Speaker Leakage in Speech-Based Depression Detection',
     authors: 'Hsiang-Chen Yeh, Luqi Sun, Aurosweta Mahapatra, Shreeram Suresh Chandra, Emily Mower Provost, and Berrak Sisman',
     venue: 'Interspeech 2026',
+    selected: true,
     kind: 'published',
     type: 'paper',
     links: [
@@ -85,6 +88,7 @@ export const publications: Publication[] = [
     title: 'Word-Aligned Prosody Reflects Speaker Differences More Than Depression or PTSD Severity',
     authors: 'Hsiang-Chen Yeh, Aurosweta Mahapatra, Shreeram Suresh Chandra, Ryan L. Boyd, and Berrak Sisman',
     venue: 'ICASSP 2027',
+    selected: true,
     note: 'Under review · arXiv:2610.15181',
     kind: 'review',
     type: 'paper',
@@ -112,19 +116,19 @@ export const publications: Publication[] = [
     coSecond: true,
   },
   {
-    title: 'Does a Speech Depression Model Respond to the Voice or to the Words? Evidence from Edited Audio',
+    title: 'Does a Speech Depression Model Respond to the Voice or to the Words? Evidence from Controlled Audio Manipulations',
     authors: 'Hsiang-Chen Yeh, Shreeram Suresh Chandra, and Berrak Sisman',
     venue: 'In preparation',
     kind: 'preparation',
   },
   {
-    title: 'WhiSPA v2: A Small Speech-and-Transcript Model for Within-Person Mental Health Measurement',
+    title: 'WavLex: An Open Speech-and-Transcript Model for Within-Person Mental Health Measurement',
     authors: 'Hsiang-Chen Yeh and H. Andrew Schwartz',
     venue: 'In preparation',
     kind: 'preparation',
   },
   {
-    title: 'Attribution in the Wild: A Large-Scale Computational Analysis of Everyday Causal Explanation',
+    title: 'Attributional Styles in Everyday Writing',
     authors: 'Hsiang-Chen Yeh, Adam K. Fetterman, and Ryan L. Boyd',
     venue: 'In preparation',
     kind: 'preparation',
