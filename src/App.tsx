@@ -363,14 +363,38 @@ function CVPage() {
 }
 
 /* ---------- ART ---------- */
-const artworks = [
-  { src: 'art-joy.webp', title: 'Joy', medium: 'Watercolors, colored pencils, masking tape', w: 385, h: 553 },
+const selectedWorks = [
   { src: 'art-rage.webp', title: 'Rage', medium: 'Plastic mask, steel nails, paint', w: 550, h: 375 },
-  { src: 'art-metalwork.webp', title: 'Metalwork Display Tray', medium: 'Red copper, silver', w: 900, h: 623 },
-  { src: 'art-illustration.webp', title: 'Illustration Card', medium: 'Watercolors, colored pencils, black paper cards, white pen', w: 660, h: 825 },
+  { src: 'art-wounds.webp', title: 'The Wounds', medium: 'Foam board, colored paper', w: 653, h: 902 },
+  { src: 'art-competition.webp', title: 'The Competition I Truly Wanted to Win', medium: 'Digital illustration (Procreate)', w: 793, h: 1100 },
   { src: 'art-sprite.webp', title: 'Self-Characterization Design', medium: 'Watercolors, ballpoint pen', w: 638, h: 478 },
-  { src: 'art-modeling.webp', title: 'Modeling', medium: 'Modeling clay', w: 900, h: 215 },
 ];
+const sculptures = [
+  { src: 'art-sc-relief.webp', title: 'Portrait Relief', medium: 'Modeling clay', w: 407, h: 497 },
+  { src: 'art-sc-hand.webp', title: 'Hands of Pingtung', medium: 'Modeling clay', w: 464, h: 372 },
+  { src: 'art-sc-garlic.webp', title: 'Garlic Bulb at 1.5 Times Scale', medium: 'Modeling clay', w: 531, h: 372 },
+  { src: 'art-sc-leaves.webp', title: 'Campus Leaves', medium: 'Modeling clay', w: 460, h: 214 },
+];
+const metalwork = [
+  { src: 'art-mw-tray.webp', title: 'Metalwork Display Tray', medium: 'Red copper, silver', w: 962, h: 597 },
+  { src: 'art-mw-triangles.webp', title: 'Metalwork Display Tray, embossed pieces', medium: 'Red copper, silver', w: 404, h: 451 },
+  { src: 'art-mw-flow.webp', title: 'Flow of Craft', medium: 'Brass, silver, lapis lazuli', w: 768, h: 628 },
+  { src: 'art-mw-ring.webp', title: 'Flow of Craft, ring', medium: 'Silver, lapis lazuli', w: 414, h: 382 },
+  { src: 'art-mw-couple.webp', title: 'Couple Ring', medium: 'Wax carving, metalwork', w: 721, h: 431 },
+];
+const jewelry3d = [
+  { src: 'art-3d-name.webp', title: 'The Story Behind My Name', medium: 'Necklace, modeled in Rhinoceros 3D', w: 1100, h: 778 },
+  { src: 'art-3d-unicorn.webp', title: 'The Unicorn in the Counseling Room', medium: 'Brooch, modeled in Rhinoceros 3D', w: 660, h: 615 },
+];
+type Work = { src: string; title: string; medium: string; w: number; h: number };
+function Gallery({ items, cls = '' }: { items: Work[]; cls?: string }) {
+  return <ul className={`gallery ${cls}`}>
+    {items.map(a => <li key={a.src}>
+      <figure><img src={`${base}${a.src}`} alt={`${a.title}: ${a.medium.toLowerCase()}`} width={a.w} height={a.h} loading="lazy" />
+        <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption></figure>
+    </li>)}
+  </ul>;
+}
 const friendDrawings = [
   { src: 'art-f1.webp', w: 900, h: 900, title: 'Fri, Oct 4', alt: 'Digital drawing of two friends standing side by side in blue tones against a dark background', text: 'A double portrait in blue, drawn as a keepsake of an evening with a friend.' },
   { src: 'art-f2.webp', w: 900, h: 1273, title: 'Summer evening', alt: 'Loose digital sketch of a friend in a hat holding a sparkler, with soft green washes', text: 'A friend with a sparkler, sketched in quick lines and soft washes.' },
@@ -378,9 +402,9 @@ const friendDrawings = [
   { src: 'art-f4.webp', w: 900, h: 1273, title: 'Happy Birthday', alt: 'Birthday card in three bands: a figure under a night sky, a close-up of an eye, and a glowing greeting', text: 'A birthday card in three frames: a night sky, a close-up of an eye, and a glowing greeting.' },
 ];
 const watercolors = [
-  { src: 'art-wc1.webp', w: 900, h: 1273, alt: 'Watercolor of two figures in yellow tumbling through a blue and grey sky toward warm orange light', text: 'Two figures in yellow tumble through a sky of blue and grey, while warm orange and gold light breaks through above them.' },
-  { src: 'art-wc2.webp', w: 900, h: 1273, alt: 'Watercolor of a chair and an easel flying apart in the wind with a figure in yellow', text: 'A chair and an easel fly apart in the wind, and the figure in yellow is carried along with them.' },
-  { src: 'art-wc3.webp', w: 900, h: 1273, alt: 'Watercolor of a thin rainbow over a pale landscape with a small figure walking among orange flowers', text: 'After the storm, a thin rainbow arcs over a pale landscape, and a small figure walks on among orange flowers.' },
+  { src: 'art-wc1.webp', w: 900, h: 1273, alt: 'Watercolor of two figures in yellow tumbling through a blue and grey sky toward warm orange light', text: 'Two figures in yellow tumble through a blue and grey sky as orange and golden light spills from above.' },
+  { src: 'art-wc2.webp', w: 900, h: 1273, alt: 'Watercolor of a chair and an easel flying apart in the wind with a figure in yellow', text: 'A chair and an easel scatter in the wind, which carries a figure in yellow through the air.' },
+  { src: 'art-wc3.webp', w: 900, h: 1273, alt: 'Watercolor of a thin rainbow over a pale landscape with a small figure walking among orange flowers', text: 'A slender rainbow arches over the pale landscape as a small figure walks among orange blossoms.' },
 ];
 function Art() {
   return <section className="page">
@@ -388,7 +412,7 @@ function Art() {
       My undergraduate degree is in applied arts. I still draw, paint, sculpt and design.
     </PageTitle>
     <div className="block">
-      <Head title="Watercolor sequence" tone="blue">Three watercolors read left to right, from a storm to the quiet after it.</Head>
+      <Head title="Watercolor sequence" tone="blue">Three watercolors trace the passage of a storm into a landscape of pale light.</Head>
       <ol className="triptych">
         {watercolors.map((w, i) => <li key={w.src}>
           <figure><img src={`${base}${w.src}`} alt={w.alt} width={w.w} height={w.h} loading="lazy" />
@@ -407,15 +431,25 @@ function Art() {
       </ul>
       <p className="muted-sm">Digital drawing.</p>
     </div>
-    <div className="block"><Head title="Selected works" tone="rose" /></div>
-    <ul className="gallery">
-      {artworks.map(a => <li key={a.src}>
-        <figure><img src={`${base}${a.src}`} alt={`${a.title}: ${a.medium.toLowerCase()}`} width={a.w} height={a.h} loading="lazy" />
-          <figcaption><strong>{a.title}</strong><span>{a.medium}</span></figcaption></figure>
-      </li>)}
-    </ul>
+    <div className="block">
+      <Head title="Sculpture" tone="amber">Studies in modeling clay, from a portrait relief to a garlic bulb enlarged one and a half times.</Head>
+      <Gallery items={sculptures} cls="two" />
+    </div>
+    <div className="block">
+      <Head title="Metalwork" tone="rose">Pieces made by embossing, inlay, wax carving and metalworking.</Head>
+      <Gallery items={metalwork} />
+    </div>
+    <div className="block">
+      <Head title="Jewelry design in 3D" tone="violet">Pieces modeled and rendered in Rhinoceros 3D.</Head>
+      <Gallery items={jewelry3d} cls="two" />
+    </div>
+    <div className="block">
+      <Head title="Selected works" tone="blue">Illustration, mixed media and character design.</Head>
+      <Gallery items={selectedWorks} />
+    </div>
     <div className="grid-2">
-      <a className="card-c t-violet card-link" href="https://freakinwalk.netlify.app/">
+      <a className="card-c t-violet card-link fw-card" href="https://freakinwalk.netlify.app/">
+        <img className="fw-img" src={`${base}art-freakinwalk.webp`} alt="Freak'n Walk exhibition poster in black and neon green with the project wordmark" width={361} height={511} loading="lazy" />
         <p className="eyebrow-sm">Exhibition · May 2024</p>
         <h3>Freak’in Walk</h3>
         <p>A fashion design project on the everyday challenges of walking through city streets, shown in a runway exhibition at the Young Designers’ Exhibition, Taipei.</p>
