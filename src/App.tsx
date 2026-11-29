@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { publications, type Publication } from './publications';
-import { researchRoles, clinical, education, skills, honors, peopleLinks } from './content';
+import { researchRoles, clinical, education, skills, honors, peopleLinks, news } from './content';
 import { Waveform } from './Waveform';
 import { Icon } from './Icon';
 import { PortfolioFlipbook } from './PortfolioFlipbook';
@@ -9,17 +9,32 @@ import './App.css';
 const base = import.meta.env.BASE_URL;
 const EMAIL = 'hyeh10@jh.edu';
 
-const nav = [
-  { id: 'research', label: 'Research' },
+type Page = 'about' | 'publications' | 'software' | 'cv' | 'beyond';
+const nav: { id: Page; label: string }[] = [
+  { id: 'about', label: 'About' },
   { id: 'publications', label: 'Publications' },
   { id: 'software', label: 'Software' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'cv', label: 'CV' },
   { id: 'beyond', label: 'Beyond' },
 ];
-// Older links (#clinical, #art-portfolio, ...) keep working.
-const hashAliases: Record<string, string> = {
-  'art-portfolio': 'beyond', exhibitions: 'beyond', projects: 'software', murmur: 'murmur', clinical: 'clinical', education: 'education',
+const pageHref = (p: Page) => (p === 'about' ? '#/' : `#/${p}`);
+// Older one-page links (#research, #clinical, #art-portfolio, ...) open the page that now holds them.
+const legacy: Record<string, [Page, string?]> = {
+  top: ['about'], research: ['about', 'research'], news: ['about', 'news'],
+  publications: ['publications'], software: ['software'], projects: ['software'], murmur: ['software', 'murmur'], bodymaps: ['software', 'bodymaps'],
+  experience: ['cv'], clinical: ['cv', 'clinical'], education: ['cv', 'education'],
+  beyond: ['beyond'], 'art-portfolio': ['beyond'], exhibitions: ['beyond'],
 };
+function parseHash(h: string, current: Page = 'about'): [Page, string?] {
+  const raw = h.replace(/^#/, '');
+  if (!raw) return ['about'];
+  if (raw.startsWith('/')) {
+    const seg = raw.slice(1).split('/')[0];
+    const page = (nav.find(n => n.id === seg)?.id ?? 'about') as Page;
+    return [page];
+  }
+  return legacy[raw] ?? [current, raw];
+}
 
 /* ---------- small helpers ---------- */
 function LinkedPeople({ text }: { text: string }): ReactNode {
@@ -36,6 +51,15 @@ function SectionHead({ index, kicker, title, children }: { index: string; kicker
     <p className="kicker"><span className="kicker-index">{index}</span>{kicker}</p>
     <h2>{title}</h2>
     {children && <p className="section-lede">{children}</p>}
+  </header>;
+}
+
+function PageHead({ kicker, title, children, actions }: { kicker: string; title: string; children?: ReactNode; actions?: ReactNode }) {
+  return <header className="page-head" data-reveal>
+    <p className="kicker">{kicker}</p>
+    <h1>{title}</h1>
+    {children && <p className="section-lede">{children}</p>}
+    {actions && <div className="hero-actions">{actions}</div>}
   </header>;
 }
 
@@ -83,12 +107,12 @@ function SiteHeader({ active }: { active: string }) {
   }, []);
   return <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
     <div className="header-inner">
-      <a className="brand" href="#top" onClick={() => setOpen(false)} aria-label="Hsiang-Chen (Jen) Yeh, back to top">
+      <a className="brand" href="#/" onClick={() => setOpen(false)} aria-label="Hsiang-Chen (Jen) Yeh, home">
         <span className="brand-mark" aria-hidden="true">HY</span>
         <span className="brand-name">Jen Yeh</span>
       </a>
       <nav aria-label="Main" id="main-nav">
-        {nav.map(n => <a key={n.id} href={`#${n.id}`} aria-current={active === n.id ? 'true' : undefined} onClick={() => setOpen(false)}>{n.label}</a>)}
+        {nav.map(n => <a key={n.id} href={pageHref(n.id)} aria-current={active === n.id ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</a>)}
       </nav>
       <div className="header-actions">
         <a className="cv-chip" href={`${base}Jen_CV_short.pdf`}>CV<Icon name="arrow" /></a>
@@ -150,7 +174,7 @@ const questions = [
 
 function Research() {
   return <section id="research" className="section" aria-labelledby="research-title">
-    <SectionHead index="01" kicker="Research" title="What I work on">
+    <SectionHead index="02" kicker="Research" title="What I work on">
       Clinical training taught me that one label rarely captures a person. My research asks what speech and language models are actually responding to, and whether their scores hold up for people they have not seen.
     </SectionHead>
     <h3 id="research-title" className="sr-only">Research questions</h3>
@@ -227,8 +251,10 @@ const pubGroups: { title: string; items: Publication[] }[] = [
   { title: 'Report & poster', items: publications.filter(p => p.kind === 'published' && p.type && p.type !== 'paper') },
 ];
 function Publications() {
-  return <section id="publications" className="section" aria-labelledby="pub-title">
-    <SectionHead index="02" kicker="Publications" title="Papers & manuscripts" />
+  return <section id="publications" className="page" aria-labelledby="pub-title">
+    <PageHead kicker="Publications" title="Papers & manuscripts">
+      Grouped by status. <strong className="me-inline">Hsiang-Chen Yeh</strong> in bold; links go to the paper, preprint, or code.
+    </PageHead>
     <h3 id="pub-title" className="sr-only">Publications list</h3>
     {pubGroups.map(g => <div key={g.title} className="pub-group">
       <h3 className="pub-group-title" data-reveal>{g.title}<span className="count">{g.items.length}</span></h3>
@@ -241,11 +267,15 @@ function Publications() {
 /* ---------- experience ---------- */
 type Role = (typeof researchRoles)[number];
 const advisorLabel = (r: Role) => ('adviserLabel' in r && r.adviserLabel) ? r.adviserLabel : r.adviser.includes(' and ') ? 'Advisors' : 'Advisor';
-function Experience() {
-  return <section id="experience" className="section" aria-labelledby="exp-title">
-    <SectionHead index="04" kicker="Experience" title="Research, clinical training & education">
+const labPI = (r: Role) => ('labPI' in r && r.labPI) ? <> · <span className="muted">Lab PI:</span> <LinkedPeople text={r.labPI} /></> : null;
+function CVPage() {
+  return <section id="experience" className="page" aria-labelledby="exp-title">
+    <PageHead kicker="Curriculum vitae" title="Research, clinical training & education" actions={<>
+      <a className="btn btn-primary" href={`${base}Jen_CV_short.pdf`}><Icon name="file" />Download CV (PDF)</a>
+      <a className="btn btn-ghost" href="#/publications">Publications<Icon name="arrow" /></a>
+    </>}>
       Research in speech and language, grounded in psychology and supervised clinical training.
-    </SectionHead>
+    </PageHead>
     <h3 id="exp-title" className="sr-only">Experience</h3>
     <div className="exp-layout">
       <div>
@@ -256,7 +286,7 @@ function Experience() {
             <p className="tl-date">{r.date}</p>
             <h4><a href={r.href}>{r.lab}</a></h4>
             <p className="tl-inst">{r.institution}</p>
-            <p className="tl-role">{r.role} · <span className="muted">{advisorLabel(r)}:</span> <LinkedPeople text={r.adviser} /></p>
+            <p className="tl-role">{r.role} · <span className="muted">{advisorLabel(r)}:</span> <LinkedPeople text={r.adviser} />{labPI(r)}</p>
             <p className="tl-desc">{r.description}</p>
           </li>)}
         </ol>
@@ -267,7 +297,7 @@ function Experience() {
               <span className="tl-dot" aria-hidden="true" />
               <p className="tl-date">{r.date}</p>
               <h4><a href={r.href}>{r.lab}</a></h4>
-              <p className="tl-inst">{r.institution} · {advisorLabel(r)}: <LinkedPeople text={r.adviser} /></p>
+              <p className="tl-inst">{r.institution} · {advisorLabel(r)}: <LinkedPeople text={r.adviser} />{labPI(r)}</p>
               <p className="tl-desc">{r.description}</p>
             </li>)}
           </ol>
@@ -318,10 +348,10 @@ function Experience() {
 
 /* ---------- software ---------- */
 function Software() {
-  return <section id="software" className="section" aria-labelledby="software-title">
-    <SectionHead index="03" kicker="Software" title="Things I have built">
+  return <section id="software" className="page" aria-labelledby="software-title">
+    <PageHead kicker="Software" title="Things I have built">
       Working tools with code, tests and documentation, built alongside my research.
-    </SectionHead>
+    </PageHead>
     <h3 id="software-title" className="sr-only">Software</h3>
     <div className="software-list">
     <div id="murmur" className="software card featured" data-reveal>
@@ -331,7 +361,7 @@ function Software() {
       <div className="software-body">
         <p className="skill-label">Web app · 2026</p>
         <h4>Murmur 低語日記: one worry, fourteen counseling perspectives</h4>
-        <p className="tl-desc">An offline web app in Traditional Chinese and English. A person writes down one worry and looks at it through fourteen counseling approaches, three short questions at a time. The summary quotes their own words rather than filling templates, a suggested approach shows the exact words that suggested it, and a keepsake card is drawn from what they wrote. A risk screen in both languages pauses every step with help lines. Smaller tools sit around it: a voice journal compared only with the person's own usual range, and a language mirror with word-level evidence. Nothing leaves the device unless the person chooses.</p>
+        <p className="tl-desc">An offline web app in English and Traditional Chinese. A person writes down one worry and looks at it through fourteen counseling approaches, three short questions at a time. The summary quotes their own words rather than filling templates, a suggested approach shows the exact words that suggested it, and a keepsake card is drawn from what they wrote. A risk screen in both languages pauses every step with help lines. Smaller tools sit around it: a voice journal compared only with the person's own usual range, and a language mirror with word-level evidence. Nothing leaves the device unless the person chooses.</p>
         <p className="tl-desc">Around the app: a multi-agent evaluation of its optional AI conversation (which found and fixed gaps in its risk screen), a preregistered bandit simulation with off-policy evaluation, a construct-validity study of its English word categories against 43,396 human emotion labels (AUC .68 to .94), and a DLATK pipeline.</p>
         <div className="paper-links">
           <a className="pill-link" href="https://jen900704.github.io/murmur-voice-journal/">App<Icon name="arrow" /></a>
@@ -359,8 +389,8 @@ function Software() {
 
 /* ---------- beyond ---------- */
 function Beyond() {
-  return <section id="beyond" className="section" aria-labelledby="beyond-title">
-    <SectionHead index="05" kicker="Beyond research" title="Design & community" />
+  return <section id="beyond" className="page" aria-labelledby="beyond-title">
+    <PageHead kicker="Beyond research" title="Design & community" />
     <h3 id="beyond-title" className="sr-only">Beyond research</h3>
     <div className="beyond-grid">
       <a className="card feature-card" href="https://freakinwalk.netlify.app/" data-reveal>
@@ -386,10 +416,35 @@ function Beyond() {
   </section>;
 }
 
+/* ---------- news ---------- */
+function News() {
+  return <section id="news" className="section section-tight" aria-labelledby="news-title">
+    <SectionHead index="01" kicker="News" title="Recent" />
+    <h3 id="news-title" className="sr-only">News</h3>
+    <ol className="news" data-reveal>
+      {news.map(n => <li key={n.text}>
+        <span className="news-date">{n.date}</span>
+        <span className="news-text"><LinkedPeople text={n.text} />{n.href && <> <a className="news-link" href={n.href} aria-label={`Link: ${n.text}`}><Icon name="arrow" /></a></>}</span>
+      </li>)}
+    </ol>
+  </section>;
+}
+
+/* ---------- selected publications ---------- */
+function SelectedPublications() {
+  const sel = publications.filter(p => p.selected);
+  return <section id="selected" className="section" aria-labelledby="sel-title">
+    <SectionHead index="03" kicker="Selected publications" title="First-author papers" />
+    <h3 id="sel-title" className="sr-only">Selected publications</h3>
+    <ul className="papers">{sel.map((p, i) => <Paper key={p.title} paper={p} i={i} />)}</ul>
+    <p className="more-row" data-reveal><a className="btn btn-ghost" href="#/publications">All papers & manuscripts<Icon name="arrow" /></a></p>
+  </section>;
+}
+
 /* ---------- contact / footer ---------- */
 function Contact() {
   return <section className="contact" aria-labelledby="contact-title" data-reveal>
-    <p className="kicker"><span className="kicker-index">05</span>Contact</p>
+    <p className="kicker">Contact</p>
     <h2 id="contact-title">I’m glad to talk about research, collaboration, or PhD programs.</h2>
     <div className="hero-actions">
       <a className="btn btn-primary" href={`mailto:${EMAIL}`}><Icon name="mail" />{EMAIL}</a>
@@ -399,44 +454,34 @@ function Contact() {
 }
 
 function App() {
-  const [active, setActive] = useState('');
+  const [[page, anchor], setRoute] = useState<[Page, string?]>(() => parseHash(window.location.hash));
   const firstRun = useRef(true);
-  useReveal(null);
+  useReveal(page);
   useEffect(() => {
-    // map legacy hashes
-    const go = () => {
-      const h = window.location.hash.slice(1);
-      const target = hashAliases[h] ?? h;
-      if (!target) return;
-      const el = document.getElementById(target);
-      if (el && (hashAliases[h] || firstRun.current)) el.scrollIntoView({ block: 'start' });
-      firstRun.current = false;
-    };
-    go();
-    window.addEventListener('hashchange', go);
-    return () => window.removeEventListener('hashchange', go);
+    const on = () => setRoute(prev => parseHash(window.location.hash, prev[0]));
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
   }, []);
   useEffect(() => {
-    const ids = nav.map(n => n.id);
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-    return () => io.disconnect();
-  }, []);
+    const label = nav.find(n => n.id === page)?.label;
+    document.title = page === 'about' ? 'Hsiang-Chen (Jen) Yeh | Speech, Language & Computational Mental Health' : `${label} | Hsiang-Chen (Jen) Yeh`;
+    const el = anchor ? document.getElementById(anchor) : null;
+    if (el) el.scrollIntoView({ block: 'start' });
+    else if (!firstRun.current) window.scrollTo({ top: 0 });
+    firstRun.current = false;
+  }, [page, anchor]);
   return <>
-    <a className="skip-link" href="#research">Skip to content</a>
-    <SiteHeader active={active} />
-    <main>
-      <Hero />
-      <div className="container">
-        <Research />
-        <Publications />
-        <Software />
-        <Experience />
-        <Beyond />
+    <a className="skip-link" href="#main">Skip to content</a>
+    <SiteHeader active={page} />
+    <main id="main">
+      {page === 'about' && <><Hero /><div className="container"><News /><Research /><SelectedPublications /><Contact /></div></>}
+      {page !== 'about' && <div className="container">
+        {page === 'publications' && <Publications />}
+        {page === 'software' && <Software />}
+        {page === 'cv' && <CVPage />}
+        {page === 'beyond' && <Beyond />}
         <Contact />
-      </div>
+      </div>}
     </main>
     <footer className="site-footer">
       <div className="container footer-inner">

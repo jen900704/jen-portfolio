@@ -53,7 +53,9 @@ export const researchRoles = [
     lab: 'Computational Cognition, Vision, & Learning Group',
     institution: 'Johns Hopkins University',
     role: 'Research Assistant',
-    adviser: 'Zongwei Zhou and Alan Yuille',
+    adviser: 'Zongwei Zhou',
+    adviserLabel: 'Supervisor',
+    labPI: 'Alan Yuille',
     date: 'Aug – Dec 2025',
     href: 'https://ccvl.jhu.edu/',
     description: 'Built PanTS Viewer for more than 300 GB of computed tomography data.',
@@ -129,14 +131,14 @@ export const education = [
     degree: 'M.S., Computer Science',
     gpa: '3.93 / 4.0',
     date: '2024 – 2026',
-    detail: 'Deep Learning for NLP; Introduction to Machine Learning; Approximation Algorithms and Linear Programming; Advanced Data Structures, RSA and Quantum Algorithms.',
+    detail: 'Introduction to Deep Learning; Regression and Classification; Trees, SVM and Unsupervised Learning; Advanced Data Structures, RSA and Quantum Algorithms; Computing, Ethics, and Society Foundations.',
   },
   {
     school: 'Fu Jen Catholic University',
-    degree: 'B.A., Applied Arts',
+    degree: 'B.F.A., Applied Arts',
     gpa: '4.0 / 4.0 · Rank 1 / 62',
     date: '2020 – 2024',
-    detail: 'Valedictorian; six Outstanding Academic Awards. 42 credits of psychology coursework, including clinical and abnormal psychology, assessment, and experimental psychology.',
+    detail: 'Valedictorian; six Outstanding Academic Awards. 42 credits of psychology coursework, including experimental, abnormal, developmental, and social psychology, personality, psychological assessment, and clinical psychology.',
   },
 ];
 
@@ -173,3 +175,12 @@ export const peopleLinks: Record<string, string> = {
   'Vasudha Varadarajan': 'https://www.lti.cs.cmu.edu/people/staff/varadarajan-vasudha.html',
   'Allison Lahnala': 'https://www.eng.mcmaster.ca/cas/faculty/allison-lahnala/',
 };
+
+export const news: { date: string; text: string; href?: string }[] = [
+  { date: 'Oct 2026', text: 'Our integrative review of scam-based human trafficking is published in Trauma, Violence, & Abuse.', href: 'https://doi.org/10.1177/15248380261487139' },
+  { date: 'Oct 2026', text: 'Our EMNLP 2026 main conference paper on the interpretive and predictive roles of LIWC is out in the ACL Anthology.', href: 'https://aclanthology.org/2026.emnlp-main.1535/' },
+  { date: 'Oct 2026', text: 'Preprint: word-aligned prosody reflects speaker differences more than depression or PTSD severity (under review at ICASSP 2027).', href: 'https://arxiv.org/abs/2610.15181' },
+  { date: 'Aug 2026', text: 'Started a 600-hour clinical internship at Johns Hopkins Child & Adolescent Psychiatry.' },
+  { date: 'Jun 2026', text: 'Started a summer research internship with H. Andrew Schwartz in the Human Language Analysis Lab at Vanderbilt.' },
+  { date: 'Apr 2026', text: 'Preprint of our Interspeech 2026 paper on speaker leakage in speech-based depression detection.', href: 'https://arxiv.org/abs/2604.14354' },
+];
