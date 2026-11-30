@@ -329,7 +329,7 @@ function Clinical() {
 /* ---------- CV ---------- */
 type Role = (typeof researchRoles)[number];
 const advisorLabel = (r: Role) => ('adviserLabel' in r && r.adviserLabel) ? r.adviserLabel : r.adviser.includes(' and ') ? 'Advisors' : 'Advisor';
-const labPI = (r: Role) => ('labPI' in r && r.labPI) ? <> · Lab PI: <LinkedPeople text={r.labPI} /></> : null;
+const labPI = (r: Role) => { const pi = (r as { labPI?: string }).labPI; return pi ? <> · Lab PI: <LinkedPeople text={pi} /></> : null; };
 function CVPage() {
   return <section className="page">
     <PageTitle kicker="Curriculum vitae" title="CV" tone="amber" actions={<a className="btn-pill solid" href={CV_PDF}><Icon name="file" />Download PDF</a>}>
@@ -346,8 +346,8 @@ function CVPage() {
     <div className="block">
       <Head title="Research positions" tone="violet" />
       <ol className="cv-list">{researchRoles.map(r => <li key={r.lab} className={r.current ? 'is-current' : ''}>
-        <div className="cv-top"><strong><a href={r.href}>{r.lab}</a></strong><span className="d">{r.date}</span></div>
-        <p>{r.institution} · {r.role}</p>
+        <div className="cv-top"><strong>{r.href ? <a href={r.href}>{r.lab}</a> : r.lab}</strong><span className="d">{r.date}</span></div>
+        {(r.institution || r.role) && <p>{[r.institution, r.role].filter(Boolean).join(' · ')}</p>}
         <p className="muted-sm">{advisorLabel(r)}: <LinkedPeople text={r.adviser} />{labPI(r)}</p>
         <p className="muted-sm">{r.description}</p>
       </li>)}</ol>
