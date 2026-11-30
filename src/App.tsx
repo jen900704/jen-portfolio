@@ -399,23 +399,23 @@ function Gallery({ items, cls = '' }: { items: Work[]; cls?: string }) {
   </ul>;
 }
 const friendDrawings = [
-  { src: 'art-f1.webp', w: 900, h: 900, title: 'Fri, Oct 4', alt: 'Digital drawing of two friends standing side by side in blue tones against a dark background', text: 'A double portrait in blue, drawn as a keepsake of an evening with a friend.' },
-  { src: 'art-f2.webp', w: 900, h: 1273, title: 'Summer evening', alt: 'Loose digital sketch of a friend in a hat holding a sparkler, with soft green washes', text: 'A friend with a sparkler, sketched in quick lines and soft washes.' },
-  { src: 'art-f3.webp', w: 900, h: 1273, title: 'おやすみ (Good night)', alt: 'Digital sketch of a friend asleep on a stack of folded blankets', text: 'A good-night sketch of a friend asleep after a long day.' },
-  { src: 'art-f4.webp', w: 900, h: 1273, title: 'Happy Birthday', alt: 'Birthday card in three bands: a figure under a night sky, a close-up of an eye, and a glowing greeting', text: 'A birthday card in three frames: a night sky, a close-up of an eye, and a glowing greeting.' },
+  { src: 'art-f1.webp', w: 900, h: 900, title: 'Fri, Oct 4', alt: 'Digital drawing of two friends standing side by side in blue tones against a dark background', text: 'Two faces in blue against a deep, dark ground.' },
+  { src: 'art-f2.webp', w: 900, h: 1273, title: 'Summer evening', alt: 'Loose digital sketch of a friend in a hat holding a sparkler, with soft green washes', text: 'A friend in a hat holds a sparkler, wrapped in soft green washes.' },
+  { src: 'art-f3.webp', w: 900, h: 1273, title: 'おやすみ (Good night)', alt: 'Digital sketch of a friend asleep on a stack of folded blankets', text: 'A few blue lines follow the contours of a sleeping friend.' },
+  { src: 'art-f4.webp', w: 900, h: 1273, title: 'Happy Birthday', alt: 'Birthday card in three bands: a figure under a night sky, a close-up of an eye, and a glowing greeting', text: 'A night sky, an eye seen up close, and glowing words across three bands.' },
 ];
 const watercolors = [
-  { src: 'art-wc1.webp', w: 900, h: 1273, alt: 'Watercolor of two figures in yellow tumbling through a blue and grey sky toward warm orange light', text: 'Two figures in yellow tumble through a blue and grey sky as orange and golden light spills from above.' },
-  { src: 'art-wc2.webp', w: 900, h: 1273, alt: 'Watercolor of a chair and an easel flying apart in the wind with a figure in yellow', text: 'A chair and an easel scatter in the wind, which carries a figure in yellow through the air.' },
-  { src: 'art-wc3.webp', w: 900, h: 1273, alt: 'Watercolor of a thin rainbow over a pale landscape with a small figure walking among orange flowers', text: 'A slender rainbow arches over the pale landscape as a small figure walks among orange blossoms.' },
+  { src: 'art-wc1.webp', w: 900, h: 1273, alt: 'Watercolor of two figures in yellow tumbling through a blue and grey sky toward warm orange light', text: 'Two figures in yellow tumble through blue and grey. Orange light gathers above them.' },
+  { src: 'art-wc2.webp', w: 900, h: 1273, alt: 'Watercolor of a chair and an easel flying apart in the wind with a figure in yellow', text: 'A chair and an easel fly apart, the wind carrying a figure in yellow with them.' },
+  { src: 'art-wc3.webp', w: 900, h: 1273, alt: 'Watercolor of a thin rainbow over a pale landscape with a small figure walking among orange flowers', text: 'A fine rainbow spans the pale sky. Below, a small figure walks among orange flowers.' },
 ];
 function Art() {
   return <section className="page">
-    <PageTitle kicker="Art and design" title="Making things by hand" tone="rose">
-      My undergraduate degree is in applied arts. I still draw, paint, sculpt and design.
+    <PageTitle kicker="Art and design" title="A closer look" tone="rose">
+      My undergraduate degree is in applied arts. I still draw, paint, sculpt and design, looking closely at the fall of light and the shapes things take in the hand.
     </PageTitle>
     <div className="block">
-      <Head title="Watercolor sequence" tone="blue">Three watercolors trace the passage of a storm into a landscape of pale light.</Head>
+      <Head title="Watercolor sequence" tone="blue">Across three sheets of paper, the wind rises, the colors thin, and the landscape grows still.</Head>
       <ol className="triptych">
         {watercolors.map((w, i) => <li key={w.src}>
           <figure><img src={`${base}${w.src}`} alt={w.alt} width={w.w} height={w.h} loading="lazy" />
@@ -425,7 +425,7 @@ function Art() {
       <p className="muted-sm">Watercolor on paper.</p>
     </div>
     <div className="block">
-      <Head title="Drawings for friends" tone="violet">Small digital drawings I made as gifts for the people around me.</Head>
+      <Head title="Drawings for friends" tone="violet">Small digital gifts drawn from familiar faces, passing moments and the light around them.</Head>
       <ul className="friends">
         {friendDrawings.map(f => <li key={f.src}>
           <figure><img src={`${base}${f.src}`} alt={f.alt} width={f.w} height={f.h} loading="lazy" />
@@ -435,19 +435,19 @@ function Art() {
       <p className="muted-sm">Digital drawing.</p>
     </div>
     <div className="block">
-      <Head title="Sculpture" tone="amber">Studies in modeling clay, from a portrait relief to a garlic bulb enlarged one and a half times.</Head>
+      <Head title="Sculpture" tone="amber">A face, a clasped hand, the folds of a garlic bulb and campus leaves take shape in modeling clay.</Head>
       <Gallery items={sculptures} cls="two" />
     </div>
     <div className="block">
-      <Head title="Metalwork" tone="rose">Pieces made by embossing, inlay, wax carving and metalworking.</Head>
+      <Head title="Metalwork" tone="rose">Embossed triangles in red copper and silver, brass curved into a cuff, lapis lazuli set in silver, forms carved in wax.</Head>
       <Gallery items={metalwork} />
     </div>
     <div className="block">
-      <Head title="Jewelry design in 3D" tone="violet">Pieces modeled and rendered in Rhinoceros 3D.</Head>
+      <Head title="Jewelry design in 3D" tone="violet">A branch in pink and a gathering of violet stones, modeled and rendered in Rhinoceros 3D.</Head>
       <Gallery items={jewelry3d} cls="two" />
     </div>
     <div className="block">
-      <Head title="Selected works" tone="blue">Illustration, mixed media and character design.</Head>
+      <Head title="Selected works" tone="blue">Steel against plastic, edges cut from paper, a dancer in midair and small portraits held by painted sunflowers.</Head>
       <Gallery items={selectedWorks} />
     </div>
     <div className="grid-2">
