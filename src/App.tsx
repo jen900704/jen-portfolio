@@ -412,7 +412,7 @@ const watercolors = [
 function Art() {
   return <section className="page">
     <PageTitle kicker="Art and design" title="A closer look" tone="rose">
-      My first degree is in applied arts. Each piece begins in something I have lived and goes looking for the person who might feel it too.
+      Each piece begins in something I have lived and goes looking for the person who might feel it too.
     </PageTitle>
     <div className="block">
       <Head title="Watercolor sequence" tone="blue">One afternoon on the mountain, told in three sheets: sun, a sudden storm, and a road that keeps brightening after the rain.</Head>
