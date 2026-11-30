@@ -138,7 +138,7 @@ export const education = [
     degree: 'B.F.A., Applied Arts',
     gpa: '4.0 / 4.0 · Rank 1 / 62',
     date: '2020 – 2024',
-    detail: 'Valedictorian; six Outstanding Academic Awards. 41 credits of psychology coursework, including experimental, abnormal, developmental, and social psychology, personality, psychological assessment, clinical psychology, and family therapy theory.',
+    detail: 'Valedictorian; six Outstanding Academic Awards. 43 credits of psychology coursework, including experimental, abnormal, developmental, and social psychology, personality, psychological assessment, clinical psychology, and family therapy theory.',
   },
 ];
 
