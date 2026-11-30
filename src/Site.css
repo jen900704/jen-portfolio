@@ -203,7 +203,7 @@
 }
 .triptych { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .triptych figure { margin: 0; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; height: 100%; }
-.triptych img { width: 100%; aspect-ratio: 900 / 1273; object-fit: cover; }
+.triptych img { width: 100%; aspect-ratio: 1273 / 900; object-fit: cover; }
 .triptych figcaption { padding: 10px 14px 14px; }
 .trip-n { font-family: var(--font-serif); font-size: 1.2rem; color: var(--blue); font-weight: 600; }
 .triptych p { font-size: .88rem; color: var(--ink-2); margin-top: 2px; }
