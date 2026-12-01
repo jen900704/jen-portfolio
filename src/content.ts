@@ -77,6 +77,14 @@ export const clinical = [
     supervisorHref: 'https://profiles.hopkinsmedicine.org/provider/marco-grados/2705363',
     date: 'Aug 2026 – May 2027',
     description: 'Family-Based Crisis Intervention, suicide risk assessment, and safety planning for youth with ADHD, anxiety, depression, and oppositional defiant disorder.',
+    photo: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Johns_Hopkins_Hospital%2C_No._1_for_21_Years_in_a_row_-_panoramio.jpg/1280px-Johns_Hopkins_Hospital%2C_No._1_for_21_Years_in_a_row_-_panoramio.jpg',
+      alt: 'Brick buildings and the domed tower of the Johns Hopkins Hospital behind its entrance gate on a sunny day',
+      caption: 'The Johns Hopkins Hospital, Baltimore.',
+      author: 'Art Anderson',
+      license: 'CC BY-SA 3.0',
+      credit: 'https://commons.wikimedia.org/wiki/File:Johns_Hopkins_Hospital,_No._1_for_21_Years_in_a_row_-_panoramio.jpg',
+    },
   },
   {
     site: 'Johns Hopkins AIDS Psychiatry Service, Bartlett Clinic',
@@ -85,6 +93,14 @@ export const clinical = [
     supervisorHref: 'https://valleyintegrativepsych.com/nicholas-p-schweizer-ed-d-lcpc/',
     date: 'Jan – May 2026',
     description: 'Clinical training with clients living with HIV and co-occurring depression, trauma, or substance use disorders.',
+    photo: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sky_Bridges_at_Johns_Hopkins_Hospital_-_panoramio.jpg/1280px-Sky_Bridges_at_Johns_Hopkins_Hospital_-_panoramio.jpg',
+      alt: 'Sky bridges connecting brick buildings over a street on the Johns Hopkins medical campus',
+      caption: 'The Johns Hopkins medical campus, Baltimore.',
+      author: 'Art Anderson',
+      license: 'CC BY-SA 3.0',
+      credit: 'https://commons.wikimedia.org/wiki/File:Sky_Bridges_at_Johns_Hopkins_Hospital_-_panoramio.jpg',
+    },
   },
 ];
 

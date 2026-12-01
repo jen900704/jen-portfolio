@@ -219,3 +219,10 @@
 .gallery.two { columns: 2 260px; }
 .gallery.two img { max-width: 100%; }
 .fw-img { width: 100%; max-height: 360px; object-fit: contain; background: #000; border-radius: 10px; margin-bottom: 12px; }
+
+.card-shot { display: block; margin: -18px -20px 14px; border-bottom: 1px solid var(--line); background: #fff; border-radius: 10px 10px 0 0; overflow: hidden; }
+.card-shot img { width: 100%; height: auto; }
+.card-photo { margin: -18px -20px 14px; }
+.card-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px 10px 0 0; }
+.card-photo figcaption { font-size: .72rem; color: var(--ink-3, var(--ink-2)); padding: 6px 20px 0; }
+.card-photo figcaption a { color: inherit; text-decoration: underline; }
