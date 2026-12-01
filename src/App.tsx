@@ -116,6 +116,7 @@ const venueTone: Record<string, string> = {
   'Journal of Counseling & Development': 'amber', 'CHI 2027': 'green', 'NSTC Final Research Report': 'slate', 'TACP 2023': 'slate', 'In preparation': 'gray',
 };
 const venueShort: Record<string, string> = {
+  'EMNLP 2026': 'EMNLP Main Conference',
   'Trauma, Violence, & Abuse': 'TVA', 'Journal of Counseling & Development': 'JCD', 'NSTC Final Research Report': 'NSTC', 'In preparation': 'In prep',
 };
 function Badge({ venue }: { venue: string }) {
@@ -242,7 +243,7 @@ function Publications() {
 /* ---------- PROJECTS ---------- */
 const repos = [
   { name: 'Speech-Depression-Speaker-Leakage', desc: 'Size-matched speaker-overlap control for speech depression detection (Interspeech 2026).', href: 'https://github.com/jen900704/Speech-Depression-Speaker-Leakage', tone: 'teal' },
-  { name: 'liwc-controlled-substitution', desc: 'Controlled substitutions for LIWC in speech and text models (EMNLP 2026).', href: 'https://github.com/jen900704/liwc-controlled-substitution', tone: 'blue' },
+  { name: 'liwc-controlled-substitution', desc: 'Controlled substitutions for LIWC in speech and text models (EMNLP 2026 Main Conference).', href: 'https://github.com/jen900704/liwc-controlled-substitution', tone: 'blue' },
   { name: 'word-aligned-prosody', desc: 'Generalizability analysis of word-aligned prosody (ICASSP 2027 submission).', href: 'https://github.com/jen900704/word-aligned-prosody', tone: 'violet' },
 ];
 function Projects() {
@@ -259,7 +260,8 @@ function Projects() {
         <p className="eyebrow-sm">Web app · 2026 · sole developer</p>
         <h2>Murmur 低語日記</h2>
         <p className="feature-lede">One worry, fourteen counseling approaches.</p>
-        <p>A web app in English, Traditional and Simplified Chinese, Japanese, and Spanish. A person writes down one worry and looks at it through fourteen counseling approaches, three short questions at a time. The summary quotes their own words, and a keepsake card is drawn from what they wrote. A risk screen pauses every step with help lines. Around it sit a voice journal and a language mirror with word-level evidence. Nothing leaves the device unless the person chooses.</p>
+        <p>A web app in five languages that works offline. A person writes down one worry, picks one of fourteen counseling approaches (or lets the app suggest one from their own words), and answers three short questions in that approach’s style. The summary quotes their own words back, offers one small thing to try, and draws a keepsake card from what they wrote; the same worry can then be seen from another angle.</p>
+        <p>Around it: a voice journal that analyzes pitch, pace, and pauses in the browser and compares each recording with the person’s own usual range; a language mirror that marks the counted words as they type and shows the words behind every count; a bedtime ritual with wind-down tracks; and a Chinese and English risk screen that pauses with local help lines. No account, server, or tracking; about 240 end-to-end tests.</p>
         <ul className="chips">
           <li>Risk screen with help lines</li><li>On-device storage</li><li>Voice measures checked against Praat</li><li>Word categories checked against 43,396 human emotion labels</li>
         </ul>
@@ -274,7 +276,7 @@ function Projects() {
       <article id="bodymaps" className="card-c t-amber">
         <p className="eyebrow-sm">Web interface · Johns Hopkins CCVL · 2025</p>
         <h3>PanTS Viewer</h3>
-        <p>Search and view more than 300 GB of CT scans and segmentation masks, with cohort search, slice navigation and visualization controls. TypeScript front end, Flask back end.</p>
+        <p>Search and view more than 300 GB of CT scans and segmentation masks in the PanTS dataset. Search by case ID or keyword; filter by tumor status, sex, and age group; sort by scan quality, spacing, shape score, age, or ID; then open each scan in axial, sagittal, coronal, and 3D views. TypeScript front end, Flask back end.</p>
         <div className="pub-links">
           <a className="btn-xs" href="https://pan-ts-viewer.vercel.app">Demo</a>
           <a className="btn-xs" href="https://github.com/jen900704/BodyMaps-PanTS-Search-Viewer">Code</a>
