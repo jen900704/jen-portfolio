@@ -260,10 +260,10 @@ function Projects() {
         <p className="eyebrow-sm">Web app · 2026 · sole developer</p>
         <h2>Murmur 低語日記</h2>
         <p className="feature-lede">One worry, fourteen counseling approaches.</p>
-        <p>A web app in five languages that works offline. A person writes down one worry, picks one of fourteen counseling approaches (or lets the app suggest one from their own words), and answers three short questions in that approach’s style. The summary quotes their own words back, offers one small thing to try, and draws a keepsake card from what they wrote; the same worry can then be seen from another angle.</p>
-        <p>Around it: a voice journal that analyzes pitch, pace, and pauses in the browser and compares each recording with the person’s own usual range; a language mirror that marks the counted words as they type and shows the words behind every count; a bedtime ritual with wind-down tracks; and a Chinese and English risk screen that pauses with local help lines. No account, server, or tracking; about 240 end-to-end tests.</p>
+        <p>A web app in English, Traditional and Simplified Chinese, Japanese, and Spanish that works offline. A person writes down one worry, picks one of fourteen counseling approaches (or lets the app suggest one from their own words), and answers three short questions in that approach’s style. The summary quotes their own words back, offers one small thing to try, and draws a keepsake card from what they wrote; the same worry can then be seen from another angle.</p>
+        <p>Around it: a voice journal that analyzes pitch, pace, and pauses in the browser and compares each recording with the person’s own usual range; a language mirror that marks the counted words as they type and shows the words behind every count; a bedtime ritual with wind-down tracks; and help lines for the person’s region. No account, server, or tracking; about 240 end-to-end tests.</p>
         <ul className="chips">
-          <li>Risk screen with help lines</li><li>On-device storage</li><li>Voice measures checked against Praat</li><li>Word categories checked against 43,396 human emotion labels</li>
+          <li>Help lines by region</li><li>On-device storage</li><li>Voice measures checked against Praat</li><li>Word categories checked against 43,396 human emotion labels</li>
         </ul>
         <div className="pub-links">
           <a className="btn-xs" href="https://jen900704.github.io/murmur-voice-journal/">App</a>
