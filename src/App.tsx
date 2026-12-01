@@ -274,11 +274,14 @@ function Projects() {
     </article>
     <div className="grid-2">
       <article id="bodymaps" className="card-c t-amber">
+        <a className="card-shot" href="https://bodymaps.wse.jhu.edu/" aria-label="Open the BodyMaps site">
+          <img src={`${base}pants-bodymaps.jpg`} width="1528" height="698" loading="lazy" alt="Home page of the BodyMaps site, which grew out of the PanTS Viewer: a CT library with 43,585 CT volumes from 145 medical centers and a panel for loading a scan" />
+        </a>
         <p className="eyebrow-sm">Web interface · Johns Hopkins CCVL · 2025</p>
         <h3>PanTS Viewer</h3>
-        <p>Search and view more than 300 GB of CT scans and segmentation masks in the PanTS dataset. Search by case ID or keyword; filter by tumor status, sex, and age group; sort by scan quality, spacing, shape score, age, or ID; then open each scan in axial, sagittal, coronal, and 3D views. TypeScript front end, Flask back end.</p>
+        <p>Search and view more than 300 GB of CT scans and segmentation masks in the PanTS dataset. Search by case ID or keyword; filter by tumor status, sex, and age group; sort by scan quality, spacing, shape score, age, or ID; then open each scan in axial, sagittal, coronal, and 3D views. TypeScript front end, Flask back end. The viewer, built with a collaborator, now runs as part of the BodyMaps site.</p>
         <div className="pub-links">
-          <a className="btn-xs" href="https://pan-ts-viewer.vercel.app">Demo</a>
+          <a className="btn-xs" href="https://bodymaps.wse.jhu.edu/">Live site (BodyMaps)</a>
           <a className="btn-xs" href="https://github.com/jen900704/BodyMaps-PanTS-Search-Viewer">Code</a>
         </div>
       </article>
@@ -303,6 +306,10 @@ function Clinical() {
     </PageTitle>
     <div className="grid-2">
       {clinical.map((c, i) => <article key={c.site} className={`card-c ${i === 0 ? 't-teal' : 't-violet'}`}>
+        {c.photo && <figure className="card-photo">
+          <img src={c.photo.src} loading="lazy" alt={c.photo.alt} />
+          <figcaption>{c.photo.caption} Photo: <a href={c.photo.credit}>{c.photo.author}</a>, {c.photo.license}, via Wikimedia Commons.</figcaption>
+        </figure>}
         <p className="eyebrow-sm">{c.date}</p>
         <h3>{c.href ? <a href={c.href}>{c.site}</a> : c.site}</h3>
         <p className="muted-sm">{c.role}</p>
