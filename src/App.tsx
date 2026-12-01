@@ -299,7 +299,7 @@ function Projects() {
 /* ---------- CLINICAL ---------- */
 const jhuCourses = ['Counseling Theory and Practice', 'Counseling Techniques', 'Cognitive Behavior Therapy', 'Couple and Family Therapy', 'Group Counseling', 'Psychopathology', 'Diagnosis in Counseling', 'Appraisal and Testing', 'Addictions Counseling', 'Ethical and Legal Issues in Mental Health', 'Diversity and Social Justice in Counseling', 'Human Development and Counseling'];
 function Clinical() {
-  const service = honors.find(h => h.group === 'Service')?.items.filter(([, t]) => !/Reviewer/.test(t)) ?? [];
+  const service = honors.find(h => h.group === 'Service')?.items.filter(([, t]) => !/Reviewer|NIH R21/.test(t)) ?? [];
   return <section className="page">
     <PageTitle kicker="Clinical training" title="Training as a clinical mental health counselor" tone="teal">
       I am completing the M.S. in Clinical Mental Health Counseling at Johns Hopkins and pursuing licensure as a Maryland Licensed Clinical Professional Counselor (LCPC).
@@ -337,7 +337,7 @@ function Clinical() {
 
 /* ---------- CV ---------- */
 type Role = (typeof researchRoles)[number];
-const advisorLabel = (r: Role) => ('adviserLabel' in r && r.adviserLabel) ? r.adviserLabel : r.adviser.includes(' and ') ? 'Advisors' : 'Advisor';
+const advisorLabel = (r: Role) => (r as { adviserLabel?: string }).adviserLabel || (r.adviser.includes(' and ') ? 'Advisors' : 'Advisor');
 const labPI = (r: Role) => { const pi = (r as { labPI?: string }).labPI; return pi ? <> · Lab PI: <LinkedPeople text={pi} /></> : null; };
 function CVPage() {
   return <section className="page">
