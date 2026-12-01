@@ -48,16 +48,6 @@ export const researchRoles = [
     description: 'Proposed extending to Taiwan a survey of how mental health providers in the United States and Belgium broach race, ethnicity, and culture with clients; translated the survey into Chinese and recruited Taiwanese providers. Cleaned and merged the Taiwan data, compiled the US and Taiwan sample characteristics, and independently reproduced the cluster and MANOVA results (second author, Journal of Counseling & Development, under review).',
   },
   {
-    lab: 'NIH R21 Application',
-    institution: 'Johns Hopkins School of Nursing',
-    role: '',
-    adviser: 'Tamar Rodney',
-    adviserLabel: 'PI',
-    date: 'Nov 2024 – Dec 2025',
-    href: 'https://nursing.jhu.edu/faculty-research/faculty/directory/tamar-rodney/',
-    description: 'Initiated and led the writing of the submitted application, synthesizing the literature on linguistic markers of therapeutic change in PTSD and depression for its conceptual framework.',
-  },
-  {
     lab: 'Forensic Psychology and Language Analysis Lab',
     institution: 'Fu Jen Catholic University',
     role: 'Research Assistant',
@@ -109,21 +99,21 @@ export const education = [
     school: 'Johns Hopkins University',
     degree: 'M.S., Clinical Mental Health Counseling',
     gpa: '3.96 / 4.0',
-    date: '2024 – 2027 (expected)',
+    date: 'Aug 2024 – May 2027 (expected)',
     detail: 'Counseling Merit Scholarship ($25,200) and Counseling Initiative Award ($1,200). Pursuing licensure as a Maryland Licensed Clinical Professional Counselor (LCPC).',
   },
   {
     school: 'University of Colorado Boulder',
     degree: 'M.S., Computer Science',
     gpa: '3.93 / 4.0',
-    date: '2024 – 2026',
+    date: 'Aug 2024 – May 2026',
     detail: 'Introduction to Deep Learning; Regression and Classification; Resampling, Selection and Splines; Trees, SVM and Unsupervised Learning; Computing, Ethics, and Society Foundations.',
   },
   {
     school: 'Fu Jen Catholic University',
     degree: 'B.F.A., Applied Arts',
     gpa: '4.0 / 4.0 · Rank 1 / 62',
-    date: '2020 – 2024',
+    date: 'Sep 2020 – Jun 2024',
     detail: 'Valedictorian; six Outstanding Academic Awards. 43 credits of psychology coursework, including experimental, abnormal, developmental, and social psychology, personality, psychological assessment, clinical psychology, and family therapy theory.',
   },
 ];
@@ -132,7 +122,7 @@ export const skills = [
   { group: 'Programming', items: ['Python', 'R', 'Git', 'Linux / Slurm'] },
   { group: 'Speech & ML tools', items: ['PyTorch', 'Hugging Face', 'scikit-learn', 'openSMILE', 'LIWC', 'wav2vec 2.0', 'XLS-R', 'Whisper'] },
   { group: 'Measurement', items: ['Generalizability theory', 'Construct validation', 'Multilevel regression', 'Equivalence testing', 'Survey design'] },
-  { group: 'Languages', items: ['Mandarin (native)', 'English (fluent)', 'Japanese (JLPT N1)'] },
+  { group: 'Languages', items: ['Mandarin (native)', 'English (fluent)', 'Japanese (JLPT N1, highest level)'] },
 ];
 
 export const honors: { group: string; items: [string, string][] }[] = [
@@ -142,11 +132,12 @@ export const honors: { group: string; items: [string, string][] }[] = [
   ] },
   { group: 'Service', items: [
     ['2026', 'Ad Hoc Reviewer, Journal of Language and Social Psychology; Scientific Reports'],
-    ['2025 – 2026', 'Student Mental Health & Wellbeing Committee Chair, Chi Sigma Iota'],
-    ['2022 – 2024', 'Student Group Convener, Taiwanese Psychological Association'],
+    ['Oct 2022 – Oct 2024', 'Student Group Convener, Taiwanese Psychological Association'],
+    ['May 2025 – May 2026', 'Student Mental Health & Wellbeing Committee Chair, Chi Sigma Iota'],
+    ['Nov 2024 – Dec 2025', 'Grant Proposal Contribution, NIH R21 application, Johns Hopkins School of Nursing. PI: Tamar Rodney. Initiated and led the writing of the submitted application.'],
   ] },
   { group: 'Arts', items: [
-    ['2024', 'Freak\u2019in Walk, designer and exhibitor, Young Designers\u2019 Exhibition, Taipei'],
+    ['May 2024', 'Freak\u2019in Walk, designer and exhibitor, Young Designers\u2019 Exhibition, Taipei'],
     ['2022', 'Finalist, 31st International Times Young Creative Awards'],
   ] },
 ];
