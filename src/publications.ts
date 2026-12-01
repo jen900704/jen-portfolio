@@ -122,7 +122,7 @@ export const publications: Publication[] = [
     kind: 'preparation',
   },
   {
-    title: 'An Open Speech Model That Uses Each Spoken Segment with Its Transcript [working title]',
+    title: 'An Open Speech Model That Uses Each Spoken Segment with Its Transcript',
     authors: 'Hsiang-Chen Yeh and H. Andrew Schwartz',
     venue: 'In preparation; target: ACL 2027',
     kind: 'preparation',
