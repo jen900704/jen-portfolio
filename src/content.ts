@@ -6,7 +6,7 @@ export const researchRoles = [
     adviser: 'Berrak Sisman',
     date: 'Oct 2025 – Present',
     href: 'https://www.clsp.jhu.edu/faculty/berrak-sisman/',
-    description: 'Test what speech models for depression and PTSD rely on. Showed that a fine-tuned wav2vec 2.0 model fell from 98% to 59% accuracy once test speakers were held out of training (Interspeech 2026). Compared LIWC with three substitutes across two English and three Chinese corpora and led the rebuttal with six new experiments (EMNLP 2026). Measured the reliability of word-aligned prosody with generalizability theory with thresholds and decision rules fixed before looking at outcomes (ICASSP 2027 submission). Tested a released speech depression model with audio edited by text-to-speech and voice conversion (in preparation). Released code for two studies.',
+    description: 'Tested a fine-tuned wav2vec 2.0 depression model on speakers held out of training: its accuracy fell from 98% to 59% (Interspeech 2026). Compared LIWC with shuffled, PCA-rotated, and random substitutes across two English and three Chinese corpora and found limited evidence that it improves depression classification; led the rebuttal with six new experiments (EMNLP 2026 Main Conference). Measured the reliability of word-aligned pitch and energy with generalizability theory, using thresholds and decision rules fixed in advance: word-level reliability was low, and speaker-level values correlated only weakly with depression and PTSD severity (ICASSP 2027 submission). Edited the input audio of a released speech depression model described as voice-only, using text-to-speech and voice conversion; the model followed the words more than the voice (in preparation).',
     current: true,
   },
   {
@@ -14,9 +14,10 @@ export const researchRoles = [
     institution: 'Vanderbilt University',
     role: 'Research Intern',
     adviser: 'H. Andrew Schwartz',
-    date: 'Summer 2026',
+    date: 'Jun 2026 – Present',
     href: 'https://computing.vanderbilt.edu/person/h-andrew-schwartz/',
-    description: 'Led, as first author, the development of an open speech model that takes each spoken segment together with its transcript and needs no separate text model at inference; trained on a public corpus of in-person conversations. Evaluated the model on predicting daily PTSD symptom scores from the spoken daily diaries of participants with PTSD symptoms; on development data, combined with a public clinically trained speech model, it was non-inferior to a transcribe-then-embed text pipeline within a pre-specified margin. Pre-specified every primary comparison and recorded a hash of each specification before computing results; registered a single held-out final test with time-stamped records (pending).',
+    description: 'Led, as first author, the development of WavLex, an open speech model trained only on public conversational speech that takes each speech segment with its transcript and needs no separate text model at inference. Evaluated WavLex on predicting daily PTSD symptom scores from spoken daily diaries. On development data, WavLex alone tracked within-person change less closely than a transcribe-then-embed text pipeline; combined with a public clinically trained speech model, it was non-inferior to that pipeline within a pre-specified margin. Hashed every pre-specified primary comparison before computing results and registered a single held-out final test with time-stamped records (pending).',
+    current: true,
   },
   {
     lab: 'REALM Lab',
@@ -25,7 +26,7 @@ export const researchRoles = [
     adviser: 'Ryan L. Boyd',
     date: 'Oct 2025 – Present',
     href: 'https://computing.vanderbilt.edu/person/ryan-boyd/',
-    description: 'Lead, as first and corresponding author, a study of whether attributional styles scored from everyday writing stay stable across writing tasks. Applied AttributioNet to more than 125,000 observations, including paired samples in which the same writers answered different prompts; scores from different prompts were weakly related. Released the analysis code (in preparation).',
+    description: 'Lead a study of whether attributional style scores from everyday writing stay stable across writing tasks (first and corresponding author). Scored more than 125,000 observations with AttributioNet; in paired samples, the same writers\u2019 scores from different prompts were only weakly related.',
     current: true,
   },
   {
@@ -35,7 +36,7 @@ export const researchRoles = [
     adviser: 'Jiangtao Gong',
     date: 'May – Oct 2025',
     href: 'https://air.tsinghua.edu.cn/en/',
-    description: 'Designed and led the psychometric evaluation of a generative AI system that turns music-evoked autobiographical memories into music videos: designed the user study, selected the questionnaires (MEQ-SF, ERQ), ran part of the interviews, analyzed the questionnaire data in R, and co-wrote the paper (CHI 2027 submission, co-second author).',
+    description: 'Led the psychometric evaluation of a generative AI system that turns music-evoked autobiographical memories into music videos. Designed the user study, selected the questionnaires (MEQ-SF, ERQ), ran part of the interviews, and analyzed the questionnaire data in R. Co-wrote the paper (CHI 2027 submission, co-second author).',
   },
   {
     lab: 'Johns Hopkins University and Ghent University',
@@ -44,7 +45,7 @@ export const researchRoles = [
     adviser: 'Norma L. Day-Vines and Hilde Depauw',
     date: 'Oct 2024 – Oct 2026',
     href: '',
-    description: 'Proposed adding Taiwan to a survey of how mental health providers in the United States and Belgium broach race, ethnicity, and culture with clients; translated the survey into Chinese and recruited Taiwanese providers. Cleaned and merged the Taiwan data, compiled the US and Taiwan sample characteristics, and independently reproduced the cluster and MANOVA results (second author, Journal of Counseling & Development, under review).',
+    description: 'Proposed extending to Taiwan a survey of how mental health providers in the United States and Belgium broach race, ethnicity, and culture with clients; translated the survey into Chinese and recruited Taiwanese providers. Cleaned and merged the Taiwan data, compiled the US and Taiwan sample characteristics, and independently reproduced the cluster and MANOVA results (second author, Journal of Counseling & Development, under review).',
   },
   {
     lab: 'NIH R21 Application',
@@ -54,7 +55,7 @@ export const researchRoles = [
     adviserLabel: 'PI',
     date: 'Nov 2024 – Dec 2025',
     href: 'https://nursing.jhu.edu/faculty-research/faculty/directory/tamar-rodney/',
-    description: 'Initiated the project and co-wrote the application with the PI, synthesizing the literature on linguistic markers of therapeutic change in PTSD and depression for its conceptual framework. Submitted; resubmission in preparation.',
+    description: 'Initiated and led the writing of the submitted application, synthesizing the literature on linguistic markers of therapeutic change in PTSD and depression for its conceptual framework.',
   },
   {
     lab: 'Forensic Psychology and Language Analysis Lab',
@@ -63,7 +64,7 @@ export const researchRoles = [
     adviser: 'Chien Huang',
     date: 'Jun 2022 – Jun 2024',
     href: 'https://researchinfo.fju.edu.tw/professors/3114',
-    description: 'Admitted through competitive selection as a sophomore. Ran LIWC analyses of prosocial lying (peer-reviewed poster, 2023) and led the lab\u2019s NSTC-funded study of discriminatory posts.',
+    description: 'Designed and ran an NSTC-funded study of discriminatory posts as student PI and first author of the final report. Co-designed a prosocial lying experiment after reviewing the literature on motives for such lies, helped recruit participants, and co-wrote the peer-reviewed poster (2023).',
   },
 ];
 
@@ -151,7 +152,7 @@ export const peopleLinks: Record<string, string> = {
 
 export const news: { date: string; tag?: string; text: string; href?: string }[] = [
   { date: 'Oct 2026', tag: 'Paper', text: 'Integrative review of scam-based human trafficking published in Trauma, Violence, & Abuse.', href: 'https://doi.org/10.1177/15248380261487139' },
-  { date: 'Oct 2026', tag: 'Paper', text: 'EMNLP 2026 main conference paper on the interpretive and predictive roles of LIWC is out in the ACL Anthology.', href: 'https://aclanthology.org/2026.emnlp-main.1535/' },
+  { date: 'Oct 2026', tag: 'Paper', text: 'EMNLP 2026 Main Conference paper on the interpretive and predictive roles of LIWC is out in the ACL Anthology.', href: 'https://aclanthology.org/2026.emnlp-main.1535/' },
   { date: 'Oct 2026', tag: 'Preprint', text: 'Word-aligned prosody reflects speaker differences more than depression or PTSD severity (under review at ICASSP 2027).', href: 'https://arxiv.org/abs/2610.15181' },
   { date: 'Aug 2026', tag: 'Clinical', text: 'Started a 600-hour clinical internship at Johns Hopkins Child & Adolescent Psychiatry.' },
   { date: 'Jun 2026', tag: 'Research', text: 'Started a summer research internship with H. Andrew Schwartz in the Human Language Analysis Lab at Vanderbilt.' },

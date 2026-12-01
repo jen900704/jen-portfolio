@@ -19,7 +19,7 @@ export const publications: Publication[] = [
     authors: 'Hsiang-Chen Yeh, Xiutian Zhao, Aurosweta Mahapatra, Shreeram Suresh Chandra, Ryan L. Boyd, and Berrak Sisman',
     venue: 'EMNLP 2026',
     selected: true,
-    note: 'Main Conference, pp. 35037–35057',
+    note: 'EMNLP 2026 Main Conference, pp. 35037–35057',
     kind: 'published',
     type: 'paper',
     links: [
@@ -116,7 +116,7 @@ export const publications: Publication[] = [
     coSecond: true,
   },
   {
-    title: 'Does a Speech Depression Model Respond to the Voice or to the Words? Evidence from Controlled Audio Manipulations',
+    title: 'Words or Voice? Controlled Audio Manipulations Reveal Lexical Reliance in Speech-Based Depression Prediction',
     authors: 'Hsiang-Chen Yeh, Shreeram Suresh Chandra, and Berrak Sisman',
     venue: 'In preparation; target: ACL 2027',
     kind: 'preparation',
