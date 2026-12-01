@@ -54,7 +54,7 @@ export const researchRoles = [
     adviser: 'Chien Huang',
     date: 'Jun 2022 – Jun 2024',
     href: 'https://researchinfo.fju.edu.tw/professors/3114',
-    description: 'Designed and ran an NSTC-funded study of discriminatory posts as student PI and first author of the final report. Co-designed a prosocial lying experiment after reviewing the literature on motives for such lies, helped recruit participants, and co-wrote the peer-reviewed poster (2023).',
+    description: 'Designed and ran an NSTC-funded study of discriminatory posts as student PI and first author of the final report. Co-designed a prosocial lying experiment after reviewing the literature on motives for such lies, helped recruit participants, and co-wrote the peer-reviewed poster.',
   },
 ];
 
@@ -107,7 +107,7 @@ export const education = [
     degree: 'M.S., Computer Science',
     gpa: '3.93 / 4.0',
     date: 'Aug 2024 – May 2026',
-    detail: 'Introduction to Deep Learning; Regression and Classification; Resampling, Selection and Splines; Trees, SVM and Unsupervised Learning; Computing, Ethics, and Society Foundations.',
+    detail: 'Deep Learning for Natural Language Processing; Regression and Classification; Resampling, Selection and Splines; Trees, SVM and Unsupervised Learning; Computing, Ethics, and Society Foundations.',
   },
   {
     school: 'Fu Jen Catholic University',
