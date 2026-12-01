@@ -224,10 +224,10 @@ function About() {
 
 /* ---------- PUBLICATIONS ---------- */
 const pubGroups: { title: string; tone: string; items: Publication[] }[] = [
-  { title: 'Published', tone: 'rose', items: publications.filter(p => p.kind === 'published' && (p.type ?? 'paper') === 'paper') },
+  { title: 'Published', tone: 'rose', items: publications.filter(p => p.kind === 'published' && ['paper', 'poster'].includes(p.type ?? 'paper')) },
   { title: 'Under review', tone: 'violet', items: publications.filter(p => p.kind === 'review') },
   { title: 'In preparation', tone: 'gray', items: publications.filter(p => p.kind === 'preparation') },
-  { title: 'Report and poster', tone: 'amber', items: publications.filter(p => p.kind === 'published' && p.type && p.type !== 'paper') },
+  { title: 'Report', tone: 'amber', items: publications.filter(p => p.kind === 'published' && p.type === 'report') },
 ];
 function Publications() {
   return <section className="page">
