@@ -226,3 +226,24 @@
 .card-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px 10px 0 0; }
 .card-photo figcaption { font-size: .72rem; color: var(--ink-3, var(--ink-2)); padding: 6px 20px 0; }
 .card-photo figcaption a { color: inherit; text-decoration: underline; }
+
+/* ---------- cat illustration (About, beside Research questions) ---------- */
+.rq-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.rq-top .s-head { flex: 1 1 auto; }
+.cat-illo { flex: 0 0 auto; width: 250px; margin: -36px 0 12px; }
+.cat-paper { position: relative; aspect-ratio: 640 / 445; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 100%); }
+.cat-paper img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s ease; }
+.cat-paper img.on { opacity: 1; }
+.cat-paper img.top { z-index: 1; }
+.cat-paper img:first-child { position: relative; }
+@media (prefers-reduced-motion: reduce) { .cat-paper img { transition: none; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cat-paper { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; background: #fff; border-radius: 18px; overflow: hidden; opacity: .92; }
+}
+:root[data-theme="dark"] .cat-paper { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; background: #fff; border-radius: 18px; overflow: hidden; opacity: .92; }
+@media (max-width: 640px) {
+  .rq-top { flex-direction: column; align-items: stretch; gap: 0; }
+  .cat-illo { width: min(240px, 70%); margin: 0 auto 12px; }
+}
