@@ -3,6 +3,7 @@ import { publications, type Publication } from './publications';
 import { researchRoles, clinical, education, skills, honors, peopleLinks, news } from './content';
 import { Icon } from './Icon';
 import { PortfolioFlipbook } from './PortfolioFlipbook';
+import { CatIllustration } from './CatIllustration';
 import './App.css';
 import './Site.css';
 
@@ -205,7 +206,10 @@ function About() {
     </section>
 
     <section id="research" className="block" aria-label="Research questions">
-      <Head title="Research questions" tone="violet">Clinical training taught me that one label rarely captures a person. I ask what speech and language models are responding to, and whether their scores hold up.</Head>
+      <div className="rq-top">
+        <Head title="Research questions" tone="violet">Clinical training taught me that one label rarely captures a person. I ask what speech and language models are responding to, and whether their scores hold up.</Head>
+        <CatIllustration />
+      </div>
       <ol className="rq">
         {questions.map((q, i) => <li key={q.title} className={`t-${q.tone}`}>
           <span className="rq-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
