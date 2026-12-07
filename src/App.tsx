@@ -119,6 +119,7 @@ const venueTone: Record<string, string> = {
 const venueShort: Record<string, string> = {
   'EMNLP 2026': 'EMNLP Main Conference',
   'Trauma, Violence, & Abuse': 'TVA', 'Journal of Counseling & Development': 'JCD', 'NSTC Final Research Report': 'NSTC', 'In preparation': 'In prep',
+  'In preparation; target: ACL 2027': 'Target: ACL',
 };
 function Badge({ venue }: { venue: string }) {
   const tone = venueTone[venue] ?? 'gray';
@@ -128,9 +129,9 @@ function Badge({ venue }: { venue: string }) {
 
 /* ---------- paper row ---------- */
 const stat: Record<string, ReactNode> = {
-  'Interspeech 2026': <span className="stat-chip t-teal"><b>97.65% → 58.74%</b> accuracy once test speakers are unseen</span>,
-  'EMNLP 2026': <span className="stat-chip t-blue"><b>Interpretive, not predictive</b> across five corpora in two languages</span>,
-  'ICASSP 2027': <span className="stat-chip t-violet"><b>.997 vs .044</b> speaker consistency vs |ρ| with PHQ-8</span>,
+  'Interspeech 2026': <span className="stat-chip"><b>97.65% → 58.74%</b> accuracy once test speakers are unseen</span>,
+  'EMNLP 2026': <span className="stat-chip"><b>Interpretive, not predictive</b> across five corpora in two languages</span>,
+  'ICASSP 2027': <span className="stat-chip"><b>.997 vs .044</b> speaker consistency vs |ρ| with PHQ-8</span>,
 };
 function PaperRow({ p, showStat = false }: { p: Publication; showStat?: boolean }) {
   return <li className="pub">
@@ -243,13 +244,13 @@ function Publications() {
 /* ---------- PROJECTS ---------- */
 const repos = [
   { name: 'Speech-Depression-Speaker-Leakage', desc: 'Size-matched speaker-overlap control for speech depression detection (Interspeech 2026).', href: 'https://github.com/jen900704/Speech-Depression-Speaker-Leakage', tone: 'teal' },
-  { name: 'liwc-controlled-substitution', desc: 'Controlled substitutions for LIWC in speech and text models (EMNLP 2026 Main Conference).', href: 'https://github.com/jen900704/liwc-controlled-substitution', tone: 'blue' },
-  { name: 'word-aligned-prosody', desc: 'Generalizability analysis of word-aligned prosody (ICASSP 2027 submission).', href: 'https://github.com/jen900704/word-aligned-prosody', tone: 'violet' },
+  { name: 'liwc-controlled-substitution', desc: 'Controlled substitutions for LIWC in speech and text models (EMNLP 2026 Main Conference).', href: 'https://github.com/jen900704/liwc-controlled-substitution', tone: 'teal' },
+  { name: 'word-aligned-prosody', desc: 'Generalizability analysis of word-aligned prosody (ICASSP 2027 submission).', href: 'https://github.com/jen900704/word-aligned-prosody', tone: 'teal' },
 ];
 function Projects() {
   return <section className="page">
     <PageTitle kicker="Projects" title="Things I have built" tone="green">Working tools and research code, built alongside my papers.</PageTitle>
-    <article id="murmur" className="feature t-rose">
+    <article id="murmur" className="feature t-teal">
       <a className="feature-media" href="https://jen900704.github.io/murmur-voice-journal/" aria-label="Open the Murmur app">
         <picture>
           <source media="(max-width: 640px)" srcSet={`${base}murmur-screens-narrow.webp`} width="900" height="900" />
@@ -273,7 +274,7 @@ function Projects() {
       </div>
     </article>
     <div className="grid-2">
-      <article id="bodymaps" className="card-c t-amber">
+      <article id="bodymaps" className="card-c t-teal">
         <a className="card-shot" href="https://bodymaps.wse.jhu.edu/" aria-label="Open the BodyMaps site">
           <img src={`${base}pants-bodymaps.jpg`} width="1528" height="698" loading="lazy" alt="Home page of the BodyMaps site, which grew out of the PanTS Viewer: a CT library with 43,585 CT volumes from 145 medical centers and a panel for loading a scan" />
         </a>
@@ -285,7 +286,7 @@ function Projects() {
           <a className="btn-xs" href="https://github.com/jen900704/BodyMaps-PanTS-Search-Viewer">Code</a>
         </div>
       </article>
-      <article className="card-c t-blue">
+      <article className="card-c t-teal">
         <p className="eyebrow-sm">Research code</p>
         <h3>Repositories</h3>
         <ul className="repo-list">
