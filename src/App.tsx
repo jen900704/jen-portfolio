@@ -4,6 +4,7 @@ import { researchRoles, clinical, education, skills, honors, peopleLinks, news }
 import { Icon } from './Icon';
 import { PortfolioFlipbook } from './PortfolioFlipbook';
 import { CatIllustration } from './CatIllustration';
+import { SpeechView } from './SpeechView';
 import './App.css';
 import './Site.css';
 
@@ -97,7 +98,6 @@ function SiteHeader({ active }: { active: Page }) {
   return <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
     <div className="header-inner">
       <a className="brand" href="#/" onClick={() => setOpen(false)} aria-label="Hsiang-Chen (Jen) Yeh, home">
-        <span className="brand-mark" aria-hidden="true">HY</span>
         <span className="brand-name">Jen Yeh</span>
       </a>
       <nav aria-label="Main" id="main-nav">
@@ -166,10 +166,10 @@ function About() {
   return <>
     <section className="intro" aria-labelledby="name">
       <div className="intro-text">
-        <h1 id="name">Hsiang-Chen Yeh <span className="zh">葉翔禎</span></h1>
-        <p className="intro-role">M.S. student in Clinical Mental Health Counseling, <strong>Johns Hopkins University</strong> · M.S. in Computer Science, <strong>University of Colorado Boulder</strong></p>
+        <h1 id="name">Hsiang-Chen Yeh <span className="zh" lang="zh-Hant">葉翔禎</span></h1>
+        <p className="intro-role"><span>M.S. in Computer Science, <strong>University of Colorado Boulder</strong></span><span>M.S. student in Clinical Mental Health Counseling, <strong>Johns Hopkins University</strong></span></p>
         <div className="intro-bio">
-          <p>Hi, I’m Jen. I study whether mental health models built on <strong>speech and language</strong> measure what they claim to, and I build methods that hold up for people a model has not seen.</p>
+          <p className="intro-lead">Hi, I’m Jen. I study whether mental health models built on <strong>speech and language</strong> measure what they claim to, and I build methods that hold up for people a model has not seen.</p>
           <p>I work with <LinkedPeople text="Berrak Sisman" /> at the JHU Center for Language and Speech Processing, and with <LinkedPeople text="H. Andrew Schwartz" /> and <LinkedPeople text="Ryan L. Boyd" /> at Vanderbilt. My first-author papers appear at <strong>EMNLP 2026</strong>, <strong>Interspeech 2026</strong> and in <strong>Trauma, Violence, &amp; Abuse</strong>. Alongside research, I am training as a clinical mental health counselor at Johns Hopkins, with 700 hours of supervised clinical training.</p>
         </div>
         <div className="intro-links">
@@ -178,20 +178,35 @@ function About() {
           <a className="icon-link" href="https://scholar.google.com/citations?user=D2c37nAAAAAJ" aria-label="Google Scholar" title="Google Scholar"><Icon name="scholar" /></a>
           <a className="icon-link" href="https://github.com/jen900704" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
           <a className="icon-link" href="https://www.linkedin.com/in/hsiang-chen-yeh-760bb02ba/" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></a>
-          <span className="pill-note">Applying to PhD programs for Fall 2027</span>
         </div>
+        <p className="pill-note">Applying to PhD programs for Fall 2027</p>
       </div>
       <figure className="intro-photo">
         <img src={`${base}portrait.webp`} alt="Portrait of Hsiang-Chen (Jen) Yeh" width="640" height="640" fetchPriority="high" />
       </figure>
     </section>
 
-    <ul className="tiles" aria-label="At a glance">
-      <li className="tile t-rose"><span className="tile-n">3</span><span className="tile-l">first-author publications in 2026</span></li>
-      <li className="tile t-violet"><span className="tile-n">3</span><span className="tile-l">manuscripts under review</span></li>
-      <li className="tile t-teal"><span className="tile-n">700 h</span><span className="tile-l">clinical training: 600-hour internship and 100-hour practicum</span></li>
-      <li className="tile t-amber"><span className="tile-n">3</span><span className="tile-l">labs: JHU CLSP, Vanderbilt HLAB, Vanderbilt REALM</span></li>
-    </ul>
+    <SpeechView />
+
+    <section id="selected" className="block" aria-label="Selected publications">
+      <Head title="Selected publications" tone="blue" />
+      <ol className="pubs">{sel.map(p => <PaperRow key={p.title} p={p} showStat />)}</ol>
+      <p className="more"><a href="#/publications">All papers and manuscripts <Icon name="arrow" /></a></p>
+    </section>
+
+
+    <section id="research" className="block" aria-label="Research questions">
+      <div className="rq-top">
+        <Head title="Research questions" tone="violet">Clinical training taught me that one label rarely captures a person. I ask what speech and language models are responding to, and whether their scores hold up.</Head>
+        <CatIllustration />
+      </div>
+      <ol className="rq">
+        {questions.map(q => <li key={q.title} className={`t-${q.tone}`}>
+          <h3>{q.title}</h3>
+          <p>{q.body}</p>
+        </li>)}
+      </ol>
+    </section>
 
     <section id="news" className="block" aria-label="News">
       <Head title="News" tone="rose" />
@@ -205,25 +220,6 @@ function About() {
       </div>
     </section>
 
-    <section id="research" className="block" aria-label="Research questions">
-      <div className="rq-top">
-        <Head title="Research questions" tone="violet">Clinical training taught me that one label rarely captures a person. I ask what speech and language models are responding to, and whether their scores hold up.</Head>
-        <CatIllustration />
-      </div>
-      <ol className="rq">
-        {questions.map((q, i) => <li key={q.title} className={`t-${q.tone}`}>
-          <span className="rq-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{q.title}</h3>
-          <p>{q.body}</p>
-        </li>)}
-      </ol>
-    </section>
-
-    <section id="selected" className="block" aria-label="Selected publications">
-      <Head title="Selected publications" tone="blue" />
-      <ol className="pubs">{sel.map(p => <PaperRow key={p.title} p={p} showStat />)}</ol>
-      <p className="more"><a href="#/publications">All papers and manuscripts <Icon name="arrow" /></a></p>
-    </section>
   </>;
 }
 
@@ -516,7 +512,7 @@ function App() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <span>© 2026 Hsiang-Chen (Jen) Yeh · <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
-        <span>Updated November 2026</span>
+        <span>Updated December 2026</span>
       </div>
     </footer>
   </>;

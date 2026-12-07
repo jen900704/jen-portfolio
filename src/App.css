@@ -19,7 +19,7 @@
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
 .brand:hover { text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-family: var(--font-serif); font-size: 16px; font-weight: 560; letter-spacing: 0; color: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-.brand-name { font-size: .95rem; }
+.brand-name { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 500; letter-spacing: -.015em; }
 .site-header nav { display: flex; gap: 4px; margin-left: auto; }
 .site-header nav a { color: var(--muted); font-size: .9rem; padding: 7px 12px; border-radius: 999px; transition: color .2s, background-color .2s; }
 .site-header nav a:hover { color: var(--ink); text-decoration: none; background: color-mix(in srgb, var(--ink) 5%, transparent); }
