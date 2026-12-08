@@ -98,7 +98,7 @@ function SiteHeader({ active }: { active: Page }) {
   return <header className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}>
     <div className="header-inner">
       <a className="brand" href="#/" onClick={() => setOpen(false)} aria-label="Hsiang-Chen (Jen) Yeh, home">
-        <span className="brand-name">Jen Yeh</span>
+        <span className="brand-name"><em className="brand-nick">Jen</em> Yeh</span>
       </a>
       <nav aria-label="Main" id="main-nav">
         {nav.map(n => <a key={n.id} href={pageHref(n.id)} className={`nav-${n.id}`} aria-current={active === n.id ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</a>)}
@@ -184,6 +184,7 @@ function About() {
       </div>
       <figure className="intro-photo">
         <img src={`${base}portrait.webp`} alt="Portrait of Hsiang-Chen (Jen) Yeh" width="640" height="640" fetchPriority="high" />
+        <figcaption className="nick-tier" aria-hidden="true">Jen</figcaption>
       </figure>
     </section>
 
