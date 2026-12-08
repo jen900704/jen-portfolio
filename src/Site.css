@@ -75,6 +75,12 @@
 .pill-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .intro-photo { margin: 6px 0 0; }
 .intro-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 26%; border-radius: 6px; }
+/* nickname under the portrait, set like a cell on the speech view's word tier */
+.intro-photo img { border-radius: 6px 6px 0 0; display: block; }
+.nick-tier { position: relative; display: grid; place-items: center; height: 40px; padding-bottom: 3px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 6px 6px; background: color-mix(in srgb, var(--surface) 70%, var(--bg-elev)); font-family: var(--font-serif); font-style: italic; font-weight: 450; font-size: 1.36rem; line-height: 1; letter-spacing: .01em; color: var(--accent-ink); }
+.nick-tier::after { content: ""; position: absolute; left: calc(50% - 1.1em); width: 2.2em; bottom: 6px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; animation: nick-line .9s cubic-bezier(.2,.7,.2,1) .5s forwards; }
+@keyframes nick-line { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .nick-tier::after { animation: none; transform: scaleX(1); } }
 
 /* ---------- at-a-glance tiles ---------- */
 .tiles { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -194,6 +200,8 @@
   .main { padding-top: 24px; }
   .intro { grid-template-columns: 1fr; gap: 20px; }
   .intro-photo { order: -1; width: 104px; }
+  .nick-tier { height: 28px; padding-bottom: 2px; font-size: 1rem; }
+  .nick-tier::after { bottom: 4px; height: 1.5px; }
   .rq, .grid-2 { grid-template-columns: 1fr; }
   .pub { grid-template-columns: 1fr; gap: 10px; }
   .pub-side { flex-direction: row; align-items: center; }
