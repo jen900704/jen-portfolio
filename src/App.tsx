@@ -155,7 +155,7 @@ function PaperRow({ p, showStat = false }: { p: Publication; showStat?: boolean 
 }
 
 /* ---------- ABOUT ---------- */
-const newsTone: Record<string, string> = { Paper: 'rose', Preprint: 'violet', Clinical: 'teal', Research: 'amber' };
+const newsTone: Record<string, string> = { Paper: 'teal', Preprint: 'gray', Clinical: 'gray', Research: 'gray' };
 const questions = [
   { tone: 'teal', title: 'Is the model hearing symptoms, or the speaker?', body: 'Speaker-controlled evaluation, and edited audio that separates a person’s voice from their words.' },
   { tone: 'blue', title: 'Do interpretable features add information?', body: 'Controlled tests of psychological word categories and word-level prosody, with reliability analysis first.' },
@@ -233,7 +233,7 @@ const pubGroups: { title: string; tone: string; items: Publication[] }[] = [
 ];
 function Publications() {
   return <section className="page">
-    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="blue">My name is in bold. † Co-second author.</PageTitle>
+    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="teal">My name is in bold. † Co-second author.</PageTitle>
     {pubGroups.map(g => <div key={g.title} className="block">
       <Head title={`${g.title} · ${g.items.length}`} tone={g.tone} />
       <ol className="pubs">{g.items.map(p => <PaperRow key={p.title} p={p} />)}</ol>
@@ -249,7 +249,7 @@ const repos = [
 ];
 function Projects() {
   return <section className="page">
-    <PageTitle kicker="Projects" title="Things I have built" tone="green">Working tools and research code, built alongside my papers.</PageTitle>
+    <PageTitle kicker="Projects" title="Things I have built" tone="teal">Working tools and research code, built alongside my papers.</PageTitle>
     <article id="murmur" className="feature t-teal">
       <a className="feature-media" href="https://jen900704.github.io/murmur-voice-journal/" aria-label="Open the Murmur app">
         <picture>
@@ -306,7 +306,7 @@ function Clinical() {
       I am completing the M.S. in Clinical Mental Health Counseling at Johns Hopkins and pursuing licensure as a Maryland Licensed Clinical Professional Counselor (LCPC).
     </PageTitle>
     <div className="grid-2">
-      {clinical.map((c, i) => <article key={c.site} className={`card-c ${i === 0 ? 't-teal' : 't-violet'}`}>
+      {clinical.map(c => <article key={c.site} className="card-c t-teal">
         {c.photo && <figure className="card-photo">
           <img src={c.photo.src} loading="lazy" alt={c.photo.alt} />
           <figcaption>{c.photo.caption} Photo: <a href={c.photo.credit}>{c.photo.author}</a>, {c.photo.license}, via Wikimedia Commons.</figcaption>
@@ -322,7 +322,7 @@ function Clinical() {
       <Head title="What clinical work brings to my research" tone="teal" />
       <ul className="takeaways">
         <li className="t-teal"><strong>Say what a judgment is based on.</strong> A clinician has to explain what an assessment rests on. I ask the same of a model: what in the recording drives its score.</li>
-        <li className="t-violet"><strong>One label rarely captures a person.</strong> Clients often bring several co-occurring concerns, so I test models beyond a single diagnosis and on people they have not seen.</li>
+        <li className="t-teal"><strong>One label rarely captures a person.</strong> Clients often bring several co-occurring concerns, so I test models beyond a single diagnosis and on people they have not seen.</li>
       </ul>
     </div>
     <div className="block">
@@ -342,7 +342,7 @@ const advisorLabel = (r: Role) => (r as { adviserLabel?: string }).adviserLabel 
 const labPI = (r: Role) => { const pi = (r as { labPI?: string }).labPI; return pi ? <> · Lab PI: <LinkedPeople text={pi} /></> : null; };
 function CVPage() {
   return <section className="page">
-    <PageTitle kicker="Curriculum vitae" title="CV" tone="amber" actions={<a className="btn-pill solid" href={CV_PDF}><Icon name="file" />Download PDF</a>}>
+    <PageTitle kicker="Curriculum vitae" title="CV" tone="teal" actions={<a className="btn-pill solid" href={CV_PDF}><Icon name="file" />Download PDF</a>}>
       Education, research positions, skills and honors. Clinical training has <a href="#/clinical">its own page</a>.
     </PageTitle>
     <div id="education" className="block">
@@ -421,7 +421,7 @@ const watercolors = [
 ];
 function Art() {
   return <section className="page">
-    <PageTitle kicker="Art and design" title="A closer look" tone="rose">
+    <PageTitle kicker="Art and design" title="A closer look" tone="teal">
       Each piece begins in something I have lived and goes looking for the person who might feel it too.
     </PageTitle>
     <div className="block">
@@ -461,14 +461,14 @@ function Art() {
       <Gallery items={selectedWorks} />
     </div>
     <div className="grid-2">
-      <a className="card-c t-violet card-link fw-card" href="https://freakinwalk.netlify.app/">
+      <a className="card-c t-teal card-link fw-card" href="https://freakinwalk.netlify.app/">
         <img className="fw-img" src={`${base}art-freakinwalk.webp`} alt="Freak'n Walk exhibition poster in black and neon green with the project wordmark" width={361} height={511} loading="lazy" />
         <p className="eyebrow-sm">Exhibition · May 2024</p>
         <h3>Freak’in Walk</h3>
         <p>A fashion design project on the everyday challenges of walking through city streets, shown in a runway exhibition at the Young Designers’ Exhibition, Taipei.</p>
         <span className="more-sm">See the exhibition <Icon name="arrow" /></span>
       </a>
-      <div className="card-c t-amber">
+      <div className="card-c t-teal">
         <p className="eyebrow-sm">Recognition</p>
         <ul className="dated">
           <li><span className="d">2022</span><span>Finalist, 31st International Times Young Creative Awards</span></li>
