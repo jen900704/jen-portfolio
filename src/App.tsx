@@ -254,8 +254,8 @@ function Projects() {
     <article id="murmur" className="feature t-teal">
       <a className="feature-media" href="https://jen900704.github.io/murmur-voice-journal/" aria-label="Open the Murmur app">
         <picture>
-          <source media="(max-width: 640px)" srcSet={`${base}murmur-screens-narrow.webp`} width="900" height="804" />
-          <img src={`${base}murmur-screens.webp`} width="1600" height="741" loading="lazy" alt="Screens of the Murmur app on a phone: Today, with a small cloud character on watercolor hills at sunset above nine areas to talk about; Lens, where one worry can be seen through fourteen counseling approaches; the language mirror marking the counted words in a typed sentence; and the postcard at the end of the bedtime ritual, with the cloud asleep under the moon" />
+          <source media="(max-width: 640px)" srcSet={`${base}murmur-screens-narrow-1209.webp`} width="900" height="804" />
+          <img src={`${base}murmur-screens-1209.webp`} width="1600" height="741" loading="lazy" alt="Screens of the Murmur app on a phone: Today, with a small cloud character on watercolor hills at sunset above nine areas to talk about; Lens, where one worry can be seen through fourteen counseling approaches; the language mirror marking the counted words in a typed sentence; and the postcard at the end of the bedtime ritual, with the cloud asleep under the moon" />
         </picture>
       </a>
       <div className="feature-body">
