@@ -36,7 +36,7 @@ export const researchRoles = [
     adviser: 'Jiangtao Gong',
     date: 'May – Oct 2025',
     href: 'https://air.tsinghua.edu.cn/en/',
-    description: 'Led the psychometric evaluation of a generative AI system that turns music-evoked autobiographical memories into music videos. Designed the user study, selected the questionnaires (MEQ-SF, ERQ), ran part of the interviews, and analyzed the questionnaire data in R. Co-wrote the paper (CHI 2027 submission, co-second author).',
+    description: 'Led the psychometric evaluation of a generative AI system that turns music-evoked autobiographical memories into music videos. Designed the user study, selected the questionnaires (MEQ-SF, ERQ), ran part of the interviews, and analyzed the questionnaire data in R. Co-wrote the paper (accepted at CHI 2027, co-second author).',
   },
   {
     lab: 'Johns Hopkins University and Ghent University',

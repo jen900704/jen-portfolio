@@ -15,6 +15,15 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    title: 'When Memories Become Visible: Externalizing Music-Evoked Autobiographical Memories with Generative AI',
+    authors: 'Yancheng Cao, Jingyi Chen, Hsiang-Chen Yeh, Ruonan Fan, Anlan Wang, and Jiangtao Gong',
+    venue: 'CHI 2027',
+    note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
+    kind: 'published',
+    type: 'paper',
+    coSecond: true,
+  },
+  {
     title: 'Disentangling the Interpretive and Predictive Roles of LIWC: Controlled Substitution in Depression-Related Classification',
     authors: 'Hsiang-Chen Yeh, Xiutian Zhao, Aurosweta Mahapatra, Shreeram Suresh Chandra, Ryan L. Boyd, and Berrak Sisman',
     venue: 'EMNLP 2026',
@@ -105,15 +114,6 @@ export const publications: Publication[] = [
     note: 'Under review',
     kind: 'review',
     type: 'paper',
-  },
-  {
-    title: 'When Memories Become Visible: Externalizing Music-Evoked Autobiographical Memories with Generative AI',
-    authors: 'Yancheng Cao, Jingyi Chen, Hsiang-Chen Yeh, Ruonan Fan, Anlan Wang, and Jiangtao Gong',
-    venue: 'CHI 2027',
-    note: 'Under review',
-    kind: 'review',
-    type: 'paper',
-    coSecond: true,
   },
   {
     title: 'Words or Voice? Controlled Audio Manipulations Reveal Lexical Reliance in Speech-Based Depression Prediction',
