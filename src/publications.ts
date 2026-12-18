@@ -15,15 +15,6 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
-    title: 'When Memories Become Visible: Externalizing Music-Evoked Autobiographical Memories with Generative AI',
-    authors: 'Yancheng Cao, Jingyi Chen, Hsiang-Chen Yeh, Ruonan Fan, Anlan Wang, and Jiangtao Gong',
-    venue: 'CHI 2027',
-    note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
-    kind: 'published',
-    type: 'paper',
-    coSecond: true,
-  },
-  {
     title: 'Disentangling the Interpretive and Predictive Roles of LIWC: Controlled Substitution in Depression-Related Classification',
     authors: 'Hsiang-Chen Yeh, Xiutian Zhao, Aurosweta Mahapatra, Shreeram Suresh Chandra, Ryan L. Boyd, and Berrak Sisman',
     venue: 'EMNLP 2026',
@@ -74,6 +65,15 @@ export const publications: Publication[] = [
     kind: 'published',
     type: 'paper',
     links: [{ label: 'DOI', href: 'https://doi.org/10.1177/15248380261487139' }],
+  },
+  {
+    title: 'When Memories Become Visible: Externalizing Music-Evoked Autobiographical Memories with Generative AI',
+    authors: 'Yancheng Cao, Jingyi Chen, Hsiang-Chen Yeh, Ruonan Fan, Anlan Wang, and Jiangtao Gong',
+    venue: 'CHI 2027',
+    note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
+    kind: 'published',
+    type: 'paper',
+    coSecond: true,
   },
   {
     title: 'Effects of Moral Disengagement, Deindividuation, and Reduced Self-Control on the Linguistic Features of Hate Speech within Social Media',
