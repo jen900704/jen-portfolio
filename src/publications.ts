@@ -8,7 +8,8 @@ export type Publication = {
   type?: 'paper' | 'report' | 'poster';
   links?: { label: string; href: string }[];
   highlight?: string;
-  coSecond?: boolean;
+  /** Other authors who share first authorship with Hsiang-Chen Yeh. */
+  coFirstWith?: string[];
   selected?: boolean;
   figure?: { src: string; alt: string; caption: string; width: number; height: number };
 };
@@ -73,7 +74,7 @@ export const publications: Publication[] = [
     note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
     kind: 'published',
     type: 'paper',
-    coSecond: true,
+    coFirstWith: ['Yancheng Cao'],
   },
   {
     title: 'Effects of Moral Disengagement, Deindividuation, and Reduced Self-Control on the Linguistic Features of Hate Speech within Social Media',
