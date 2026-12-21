@@ -10,7 +10,7 @@ import './Site.css';
 
 const base = import.meta.env.BASE_URL;
 const EMAIL = 'hyeh10@jh.edu';
-const CV_PDF = `${base}Jen_CV_short.pdf?v=20261221`;
+const CV_PDF = `${base}Jen_CV_short.pdf?v=20261221b`;
 
 type Page = 'about' | 'publications' | 'projects' | 'clinical' | 'cv' | 'art';
 const nav: { id: Page; label: string }[] = [

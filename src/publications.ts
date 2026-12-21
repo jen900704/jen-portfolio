@@ -65,7 +65,7 @@ export const publications: Publication[] = [
     note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
     kind: 'published',
     type: 'paper',
-    coFirstWith: ['Yancheng Cao'],
+    coFirstWith: ['Yancheng Cao', 'Jingyi Chen'],
   },
   {
     title: 'Scam-Based Human Trafficking Through a Trauma-Informed and Intersectional Lens: An Integrative Narrative Review',
