@@ -10,7 +10,7 @@ import './Site.css';
 
 const base = import.meta.env.BASE_URL;
 const EMAIL = 'hyeh10@jh.edu';
-const CV_PDF = `${base}Jen_CV_short.pdf?v=20261221b`;
+const CV_PDF = `${base}Jen_CV_short.pdf?v=20261218`;
 
 type Page = 'about' | 'publications' | 'projects' | 'clinical' | 'cv' | 'art';
 const nav: { id: Page; label: string }[] = [
@@ -48,14 +48,8 @@ function LinkedPeople({ text }: { text: string }): ReactNode {
   const start = text.indexOf(name);
   return <><LinkedPeople text={text.slice(0, start)} /><a href={peopleLinks[name]}>{name}</a><LinkedPeople text={text.slice(start + name.length)} /></>;
 }
-function CoFirstMark({ text, names }: { text: string; names?: string[] }): ReactNode {
-  const name = names?.find(n => text.includes(n));
-  if (!name) return <>{text}</>;
-  const start = text.indexOf(name) + name.length;
-  return <>{text.slice(0, start)}<sup title="Co-first author">†</sup><CoFirstMark text={text.slice(start)} names={names} /></>;
-}
-function AuthorNames({ text, coFirstWith }: { text: string; coFirstWith?: string[] }) {
-  return <>{text.split('Hsiang-Chen Yeh').map((part, i) => <span key={i}>{i > 0 && <strong className="me">Hsiang-Chen Yeh{coFirstWith && <sup title="Co-first author">†</sup>}</strong>}<CoFirstMark text={part} names={coFirstWith} /></span>)}</>;
+function AuthorNames({ text, coSecond }: { text: string; coSecond?: boolean }) {
+  return <>{text.split('Hsiang-Chen Yeh').map((part, i) => <span key={i}>{i > 0 && <strong className="me">Hsiang-Chen Yeh{coSecond && <sup title="Co-second author">†</sup>}</strong>}{part}</span>)}</>;
 }
 function Head({ title, tone, children }: { title: string; tone: string; children?: ReactNode }) {
   return <div className="s-head">
@@ -149,7 +143,7 @@ function PaperRow({ p, showStat = false }: { p: Publication; showStat?: boolean 
     </div>
     <div className="pub-main">
       <h3 className="pub-title">{p.title}</h3>
-      <p className="pub-authors"><AuthorNames text={p.authors} coFirstWith={p.coFirstWith} /></p>
+      <p className="pub-authors"><AuthorNames text={p.authors} coSecond={p.coSecond} /></p>
       {p.note && <p className="pub-note">{p.note}</p>}
       {showStat && stat[p.venue] && <p className="pub-stat">{stat[p.venue]}</p>}
       {p.highlight && <p className="pub-hl">{p.highlight}</p>}
@@ -240,7 +234,7 @@ const pubGroups: { title: string; tone: string; items: Publication[] }[] = [
 ];
 function Publications() {
   return <section className="page">
-    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="teal">My name is in bold. † Co-first author.</PageTitle>
+    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="teal">My name is in bold. † Co-second author.</PageTitle>
     {pubGroups.map(g => <div key={g.title} className="block">
       <Head title={`${g.title} · ${g.items.length}`} tone={g.tone} />
       <ol className="pubs">{g.items.map(p => <PaperRow key={p.title} p={p} />)}</ol>

@@ -8,8 +8,7 @@ export type Publication = {
   type?: 'paper' | 'report' | 'poster';
   links?: { label: string; href: string }[];
   highlight?: string;
-  /** Other authors who share first authorship with Hsiang-Chen Yeh. */
-  coFirstWith?: string[];
+  coSecond?: boolean;
   selected?: boolean;
   figure?: { src: string; alt: string; caption: string; width: number; height: number };
 };
@@ -59,15 +58,6 @@ export const publications: Publication[] = [
     },
   },
   {
-    title: 'When Memories Become Visible: Externalizing Music-Evoked Autobiographical Memories with Generative AI',
-    authors: 'Yancheng Cao, Jingyi Chen, Hsiang-Chen Yeh, Ruonan Fan, Anlan Wang, and Jiangtao Gong',
-    venue: 'CHI 2027',
-    note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
-    kind: 'published',
-    type: 'paper',
-    coFirstWith: ['Yancheng Cao', 'Jingyi Chen'],
-  },
-  {
     title: 'Scam-Based Human Trafficking Through a Trauma-Informed and Intersectional Lens: An Integrative Narrative Review',
     authors: 'Hsiang-Chen Yeh, Siqi Liu, and Tamar Rodney',
     venue: 'Trauma, Violence, & Abuse',
@@ -75,6 +65,15 @@ export const publications: Publication[] = [
     kind: 'published',
     type: 'paper',
     links: [{ label: 'DOI', href: 'https://doi.org/10.1177/15248380261487139' }],
+  },
+  {
+    title: 'When Memories Become Visible: Externalizing Music-Evoked Autobiographical Memories with Generative AI',
+    authors: 'Yancheng Cao, Jingyi Chen, Hsiang-Chen Yeh, Ruonan Fan, Anlan Wang, and Jiangtao Gong',
+    venue: 'CHI 2027',
+    note: 'Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems, to appear',
+    kind: 'published',
+    type: 'paper',
+    coSecond: true,
   },
   {
     title: 'Effects of Moral Disengagement, Deindividuation, and Reduced Self-Control on the Linguistic Features of Hate Speech within Social Media',
