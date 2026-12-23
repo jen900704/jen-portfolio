@@ -191,8 +191,7 @@ function About() {
 
     <SpeechView />
 
-    <section id="motion" className="block" aria-label="Research in motion">
-      <Head title="Research in motion" tone="teal" />
+    <section id="motion" className="block" aria-label="Research figures">
       <ResearchMotion />
     </section>
 

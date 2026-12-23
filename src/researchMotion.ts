@@ -142,7 +142,7 @@ function setPr(p){ph=p;pr.classList.toggle('p2',p===2);
   spk.forEach((c,l)=>{c.style.transitionDelay=(p===2?l*110:p===1?700+l*90:0)+'ms';const q=p===2?[px(pts[l][0]),py(pts[l][1])]:[362,lanes[l].y+mean[l]];tr(c,q[0],q[1]);c.style.opacity=p>=1?1:0});
   others.forEach((o,i)=>{o.style.transitionDelay=(p===2?700+i*22:0)+'ms';o.style.opacity=p===2?.45:0});
   fit.style.transitionDelay=p===2?'1500ms':'0ms';fit.style.strokeDashoffset=p===2?0:fitL;
-  $('#pr-a').classList.toggle('on',p>=1);$('#pr-b').classList.toggle('on',p===2);
+  $('#pr-a').classList.toggle('on',p>=1);
   press(prSeg,prSeg.querySelector(`[data-p="${p}"]`));
 }
 function loop(t){beads.forEach(b=>{const tgt=b.y+mean[b.l]+(ph===0&&!still?b.a*Math.sin(t*b.f+b.ph)*Math.sin(t*b.f*.37+b.ph*2):0);const cy=+b.c.getAttribute('cy');b.c.setAttribute('cy',(still?tgt:cy+(tgt-cy)*.09).toFixed(2))});if(prVis)raf=requestAnimationFrame(loop)}
