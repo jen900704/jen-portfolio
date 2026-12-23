@@ -204,30 +204,53 @@ enter($('#rm-memory'),()=>playMm(),.45);
 /* 5. murmur */
 const mu=$('#mu-svg'),CX=360,CY=230,RR=166;
 const muMq=matchMedia('(max-width:640px)'),fitMu=()=>mu.setAttribute('viewBox',muMq.matches?'166 36 388 388':'0 0 720 460');fitMu();muMq.addEventListener('change',fitMu);disposers.push(()=>muMq.removeEventListener('change',fitMu));
-const lens=[['Psychoanalytic','Psychoanalytic','Does this feeling seem familiar? Roughly when have you felt it before?'],['Adlerian','Adlerian','If this worry were gone tomorrow, what would be different in your life? What would you start doing?'],['Existential','Existential','What does this worry reveal that you care about? If you did not care at all, would it still bother you?'],['Person-centered','Person-centered','Name a few words for how you feel right now. They do not have to make sense or be explained.'],['Gestalt','Gestalt','Pause for a moment. Where in your body do you feel this most when you think about it?'],['Behavioral','Behavioral','The last time this worry showed up, what was happening just before?'],['Mindfulness','Mindfulness and acceptance','Take three breaths and notice what you feel, without changing it. Then write: what is the sentence this worry says to you most often?'],['REBT','Rational emotive behavior (REBT)','What happened? Only the facts, as a camera would have recorded them.'],['Cognitive','Cognitive','When this happened, what was the first thought that popped into your head?'],['Reality','Reality and choice theory','In this situation, what do you really want?'],['Feminist','Feminist','Are there "shoulds" here that came from other people or society?'],['Solution-focused','Solution-focused','From 0 to 10, where 0 means this is nothing like how you want it and 10 means you are satisfied with how it is going, where are you now?'],['Narrative','Narrative','If this worry were a character, what would you name it?'],['Family systems','Family systems','Who in your family, or close to you, has been through something similar or has a similar worry?']];
+const lens=[['Psychoanalytic','Psychoanalytic','Does this feeling seem familiar? Roughly when have you felt it before?',['This feeling may','be older than','this report.']],['Adlerian','Adlerian','If this worry were gone tomorrow, what would be different in your life? What would you start doing?',['Waiting may serve','a purpose I','haven\u2019t named.']],['Existential','Existential','What does this worry reveal that you care about? If you did not care at all, would it still bother you?',['It bothers me','because the work','matters to me.']],['Person-centered','Person-centered','Name a few words for how you feel right now. They do not have to make sense or be explained.',['I feel rushed,','and I\u2019m being','hard on myself.']],['Gestalt','Gestalt','Pause for a moment. Where in your body do you feel this most when you think about it?',['I put it off.','Right now I','notice I\u2019m tense.']],['Behavioral','Behavioral','The last time this worry showed up, what was happening just before?',['Putting it off','brought relief, so','it happened again.']],['Mindfulness','Mindfulness and acceptance','Take three breaths and notice what you feel, without changing it. Then write: what is the sentence this worry says to you most often?',['I\u2019m having','the thought','\u201cI always do this.\u201d']],['REBT','Rational emotive behavior (REBT)','What happened? Only the facts, as a camera would have recorded them.',['I wish I\u2019d','started sooner.','A wish, not a must.']],['Cognitive','Cognitive','When this happened, what was the first thought that popped into your head?',['This report','slipped. \u201cAlways\u201d','is worth checking.']],['Reality','Reality and choice theory','In this situation, what do you really want?',['I choose to wait.','Is it getting me','what I want?']],['Feminist','Feminist','Are there \u201cshoulds\u201d here that came from other people or society?',['I may be judging','myself by','others\u2019 standards.']],['Solution-focused','Solution-focused','From 0 to 10, where 0 means this is nothing like how you want it and 10 means you are satisfied with how it is going, where are you now?',['Not every report','slipped. What was','different then?']],['Narrative','Narrative','If this worry were a character, what would you name it?',['\u201cLast-Minute\u201d','showed up again.','It\u2019s not who I am.']],['Family systems','Family systems','Who in your family, or close to you, has been through something similar or has a similar worry?',['I may have learned','this pattern','in my family.']]];
+const ORIG=['The report slipped','to the last day','again. I always','do this.'],ORIG_FULL='The report slipped to the last day again. I always do this. I should have started sooner, but maybe tomorrow will be easier.';
 const lhue=k=>`hsl(${(k*360/14+8)%360} 40% 54%)`;
 const beam=el('path',{d:`M${CX-5},${CY-RR+10} L${CX+5},${CY-RR+10} L${CX+52},${CY-86} L${CX-52},${CY-86}Z`,class:'beam'},mu);
 el('circle',{cx:CX,cy:CY,r:RR,style:'fill:none;stroke:var(--line);stroke-dasharray:2 5'},mu);
-const worry=el('circle',{cx:CX,cy:CY,r:96,class:'worry'},mu);
-['The report slipped','to the last day','again.'].forEach((t,i)=>el('text',{x:CX,y:CY-18+i*24,class:'wtext','text-anchor':'middle'},mu).textContent=t);
-const cname=el('text',{x:CX,y:CY+60,class:'cname','text-anchor':'middle'},mu);
+const wbox=el('g',{class:'wbox',tabindex:0,role:'button','aria-label':'Show the original worry'},mu);
+const worry=el('circle',{cx:CX,cy:CY,r:96,class:'worry'},wbox);
+el('circle',{cx:CX,cy:CY,r:103,class:'fring'},wbox);
+const wg=el('g',{class:'wg'},wbox);
+const cname=el('text',{x:CX,y:CY+60,class:'cname','text-anchor':'middle'},wbox);
+function drawWorry(lines,label){
+  while(wg.firstChild)wg.removeChild(wg.firstChild);
+  const n=lines.length,lh=23,y0=CY-2-(n-1)*lh/2-(label?10:0);
+  const ts=lines.map((t,i)=>{const tx=el('text',{x:CX,y:y0+i*lh,class:'wtext','text-anchor':'middle'},wg);tx.textContent=t;return tx});
+  let sc=1;ts.forEach(tx=>{let w=0;try{w=tx.getComputedTextLength()}catch(e){}const y=+tx.getAttribute('y'),dy=Math.max(Math.abs(y-15-CY),Math.abs(y+5-CY)),room=2*Math.sqrt(Math.max(0,96*96-dy*dy))-18;if(w>room&&w>0)sc=Math.min(sc,room/w)});
+  wg.style.fontSize=sc<1?`${Math.max(14,19*sc).toFixed(1)}px`:'';
+  cname.setAttribute('y',y0+(n-1)*lh+30);cname.textContent=label||'';
+}
 const nodes=lens.map(([short,full],k)=>{const a=(-90+k*360/14)*Math.PI/180,x=CX+RR*Math.cos(a),y=CY+RR*Math.sin(a);
-  const g=el('g',{class:'ln',tabindex:0,role:'button','aria-label':full},mu);const c=el('circle',{cx:x,cy:y,r:8},g);c.style.fill=lhue(k);
-  const lx=CX+(RR+20)*Math.cos(a),ly=CY+(RR+20)*Math.sin(a)+4,anc=Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end';
+  const g=el('g',{class:'ln',tabindex:0,role:'button','aria-label':full,'aria-pressed':'false'},mu);g.style.setProperty('--lh',lhue(k));
+  el('circle',{cx:x,cy:y,r:21,class:'hit'},g);el('circle',{cx:x,cy:y,r:15,class:'halo'},g);el('circle',{cx:x,cy:y,r:20,class:'fring'},g);
+  const c=el('circle',{cx:x,cy:y,r:8,class:'dot'},g);c.style.fill=lhue(k);
+  const lx=CX+(RR+24)*Math.cos(a),ly=CY+(RR+24)*Math.sin(a)+4,anc=Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end';
   el('text',{x:lx,y:Math.abs(Math.cos(a))<.2?(ly+(Math.sin(a)<0?-6:10)):ly,'text-anchor':anc},g).textContent=short;
   g.addEventListener('click',()=>{muAuto=false;setMu(k)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();muAuto=false;setMu(k)}});
   return{g,c}});
-let muK=8,muAuto=true,muVis=false,turn=8;
-function setMu(k){const d=((k-muK)%14+14)%14;turn+=d>7?d-14:d;muK=k;
-  beam.style.transform=`rotate(${turn*360/14}deg)`;beam.style.fill=lhue(k);worry.style.stroke=lhue(k);
-  nodes.forEach((n,i)=>{n.g.classList.toggle('on',i===k);n.c.setAttribute('r',i===k?13:8)});
-  cname.textContent=lens[k][0];
-  const q=$('#ln-q');q.style.opacity=0;setTimeout(()=>{$('#ln-name').textContent=lens[k][1];q.textContent=lens[k][2];q.style.opacity=1},still?0:300);
+const muBack=$('#mu-back');
+const toOrig=()=>{muAuto=false;if(muK>=0)setMu(-1)};
+wbox.addEventListener('click',toOrig);wbox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toOrig()}});
+if(muBack)muBack.addEventListener('click',toOrig);
+mu.addEventListener('pointerdown',()=>mu.classList.add('ptr'));mu.addEventListener('keydown',()=>mu.classList.remove('ptr'));
+let muK=-2,lastK=0,muAuto=true,muVis=false,turn=0,muT=0;
+function setMu(k){if(k===muK)return;const first=muK===-2;
+  if(k>=0){const d=((k-lastK)%14+14)%14;turn+=d>7?d-14:d;lastK=k;beam.style.transform=`rotate(${turn*360/14}deg)`;beam.style.fill=lhue(k);beam.style.opacity='';worry.style.stroke=lhue(k);worry.style.fill=`color-mix(in oklab,${lhue(k)} 10%,var(--panel))`}
+  else{beam.style.opacity='0';worry.style.stroke='';worry.style.fill=''}
+  muK=k;
+  nodes.forEach((n,i)=>{const on=i===k;n.g.classList.toggle('on',on);n.g.setAttribute('aria-pressed',String(on));n.c.setAttribute('r',on?10:8)});
+  wbox.classList.toggle('orig',k<0);
+  if(muBack)muBack.hidden=k<0;
+  const q=$('#ln-q'),nm=$('#ln-name');wg.style.opacity=0;q.style.opacity=0;
+  clearTimeout(muT);muT=setTimeout(()=>{drawWorry(k<0?ORIG:lens[k][3],k<0?'':lens[k][0]);nm.textContent=k<0?'Sample worry':lens[k][1];q.textContent=k<0?ORIG_FULL:lens[k][2];wg.style.opacity=1;q.style.opacity=1},(still||first)?0:280);
 }
-setMu(8);settle(mu);
+setMu(-1);settle(mu);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(muK<0)drawWorry(ORIG,'');else drawWorry(lens[muK][3],lens[muK][0])});
 new IntersectionObserver(es=>{muVis=es[0].isIntersecting},{threshold:.4}).observe(mu);
-let muHover=false;mu.addEventListener('pointerenter',()=>muHover=true);mu.addEventListener('pointerleave',()=>muHover=false);
-setInterval(()=>{if(muAuto&&muVis&&!muHover&&!still&&!document.hidden)setMu((muK+1)%14)},5200);
+let muHover=false;mu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')muHover=true});mu.addEventListener('pointerleave',()=>muHover=false);
+setInterval(()=>{if(muAuto&&muVis&&!muHover&&!still&&!document.hidden)setMu(muK>=13?-1:muK+1)},4600);
 /* voice line and mirror */
 const pl=$('#pl'),phg=$('#ph');let vd='',vh='';for(let x=0;x<=520;x+=4){let y=56+10*Math.sin(x*.045)*Math.sin(x*.012+.5);if(x>=316&&x<=396)y-=30*Math.sin(Math.PI*(x-316)/80);vd+=(x?'L':'M')+x+','+y.toFixed(1);if(x>=328&&x<=384)vh+=(vh?'L':'M')+x+','+y.toFixed(1)}
 pl.setAttribute('d',vd);phg.setAttribute('d',vh);const pL=pl.getTotalLength();pl.style.strokeDasharray=pL;pl.style.strokeDashoffset=pL;$('#phl').style.opacity=0;$('#phl').style.transition='opacity .6s 2.2s';
