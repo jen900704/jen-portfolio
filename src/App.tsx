@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 import { PortfolioFlipbook } from './PortfolioFlipbook';
 import { CatIllustration } from './CatIllustration';
 import { SpeechView } from './SpeechView';
+import { ResearchMotion } from './ResearchMotion';
 import './App.css';
 import './Site.css';
 
@@ -189,6 +190,11 @@ function About() {
     </section>
 
     <SpeechView />
+
+    <section id="motion" className="block" aria-label="Research in motion">
+      <Head title="Research in motion" tone="teal" />
+      <ResearchMotion />
+    </section>
 
     <section id="selected" className="block" aria-label="Selected publications">
       <Head title="Selected publications" tone="blue" />
