@@ -1,7 +1,7 @@
 export const researchRoles = [
   {
     lab: 'Speech and Machine Learning Lab',
-    institution: 'Johns Hopkins University · Center for Language & Speech Processing',
+    institution: 'Johns Hopkins University · Center for Language and Speech Processing',
     role: 'Research Assistant',
     adviser: 'Berrak Sisman',
     date: 'Oct 2025 – Present',
@@ -16,7 +16,7 @@ export const researchRoles = [
     adviser: 'H. Andrew Schwartz',
     date: 'Jun 2026 – Present',
     href: 'https://computing.vanderbilt.edu/person/h-andrew-schwartz/',
-    description: 'Led, as first author, the development of WavLex, an open speech model trained only on public conversational speech that takes each speech segment with its transcript and needs no separate text model at inference. Evaluated WavLex on predicting daily PTSD symptom scores from spoken daily diaries. On development data, WavLex alone tracked within-person change less closely than a transcribe-then-embed text pipeline; combined with a public clinically trained speech model, it was non-inferior to that pipeline within a pre-specified margin. Hashed every pre-specified primary comparison before computing results and registered a single held-out final test with time-stamped records (pending).',
+    description: 'Led the development of WavLex (first author), an open speech model trained only on public conversational speech that takes each speech segment with its transcript and needs no separate text model at inference. Evaluated WavLex on predicting daily PTSD symptom scores from spoken daily diaries. It performed on par with a model of the same size trained on private clinical interviews, but drew its predictions mainly from the words. Hashed every pre-specified primary comparison before computing results, registered a single held-out final test with time-stamped records, and ran it once on 67 participants (1,361 diary days).',
     current: true,
   },
   {
@@ -36,7 +36,7 @@ export const researchRoles = [
     adviser: 'Jiangtao Gong',
     date: 'May – Oct 2025',
     href: 'https://air.tsinghua.edu.cn/en/',
-    description: 'Led the psychometric evaluation of a generative AI system that turns music-evoked autobiographical memories into music videos. Designed the user study, selected the questionnaires (MEQ-SF, ERQ), ran part of the interviews, and analyzed the questionnaire data in R. Co-wrote the paper (accepted at CHI 2027, co-second author).',
+    description: 'Led the psychometric evaluation of a generative AI system that turns music-evoked autobiographical memories into music videos. Selected and adapted the questionnaires (MEQ-SF, ERQ), co-designed the study procedure, ran part of the interviews, and analyzed the questionnaire data in R. Co-wrote the paper (accepted at CHI 2027, co-second author).',
   },
   {
     lab: 'Johns Hopkins University and Ghent University',
@@ -54,15 +54,15 @@ export const researchRoles = [
     adviser: 'Chien Huang',
     date: 'Jun 2022 – Jun 2024',
     href: 'https://researchinfo.fju.edu.tw/professors/3114',
-    description: 'Designed and ran an NSTC-funded study of discriminatory posts as student PI and first author of the final report. Co-designed a prosocial lying experiment after reviewing the literature on motives for such lies, helped recruit participants, and co-wrote the peer-reviewed poster.',
+    description: 'Designed and ran an NSTC-funded study of discriminatory posts and was first author of the final report. Co-designed a prosocial lying experiment after reviewing the literature on motives for such lies, helped recruit participants, and co-wrote the peer-reviewed poster.',
   },
 ];
 
 export const clinical = [
   {
-    site: 'Johns Hopkins Child & Adolescent Psychiatry / Pediatric Emergency Department',
+    site: 'Johns Hopkins Child & Adolescent Psychiatry, Pediatric Emergency Department and Inpatient Unit',
     href: 'https://www.hopkinsmedicine.org/psychiatry/specialty-areas/child-adolescent',
-    role: 'Clinical Mental Health Counseling Intern · 600-hour internship',
+    role: 'Clinical Mental Health Counseling Intern · 600+ hours, in progress',
     supervisor: 'Marco Grados, MD, MPH',
     supervisorHref: 'https://profiles.hopkinsmedicine.org/provider/marco-grados/2705363',
     date: 'Aug 2026 – May 2027',
@@ -78,7 +78,7 @@ export const clinical = [
   },
   {
     site: 'Johns Hopkins AIDS Psychiatry Service, Bartlett Clinic',
-    role: 'Practicum Trainee · 100-hour practicum',
+    role: 'Practicum Trainee · 100+ hours',
     supervisor: 'Nicholas P. Schweizer, EdD, LCPC',
     supervisorHref: 'https://valleyintegrativepsych.com/nicholas-p-schweizer-ed-d-lcpc/',
     date: 'Jan – May 2026',
@@ -107,7 +107,7 @@ export const education = [
     degree: 'M.S., Computer Science',
     gpa: '3.93 / 4.0',
     date: 'Aug 2024 – May 2026',
-    detail: 'Deep Learning for Natural Language Processing; Regression and Classification; Resampling, Selection and Splines; Trees, SVM and Unsupervised Learning; Computing, Ethics, and Society Foundations.',
+    detail: 'Relevant coursework: Deep Learning for Natural Language Processing; Regression and Classification; Resampling, Selection and Splines; Trees, SVM and Unsupervised Learning; Computing, Ethics, and Society Foundations.',
   },
   {
     school: 'Fu Jen Catholic University',
@@ -119,10 +119,11 @@ export const education = [
 ];
 
 export const skills = [
-  { group: 'Programming', items: ['Python', 'R', 'Git', 'Linux / Slurm'] },
-  { group: 'Speech & ML tools', items: ['PyTorch', 'Hugging Face', 'scikit-learn', 'openSMILE', 'LIWC', 'wav2vec 2.0', 'XLS-R', 'Whisper'] },
+  { group: 'Programming', items: ['Python', 'R', 'TypeScript / JavaScript', 'Flask', 'Git', 'Linux / Slurm'] },
+  { group: 'Speech & ML tools', items: ['PyTorch', 'Hugging Face', 'scikit-learn', 'openSMILE', 'Praat', 'LIWC', 'wav2vec 2.0', 'XLS-R', 'Whisper', 'Text-to-speech and voice conversion (XTTS-v2, F5-TTS, kNN-VC, Seed-VC)'] },
   { group: 'Measurement', items: ['Generalizability theory', 'Construct validation', 'Multilevel regression', 'Equivalence testing', 'Survey design'] },
-  { group: 'Languages', items: ['Mandarin (native)', 'English (fluent)', 'Japanese (JLPT N1, highest level)'] },
+  { group: 'Clinical', items: ['Depression assessment', 'Suicide risk assessment', 'Motivational interviewing', 'Cognitive behavioral therapy', 'Solution-focused brief therapy', 'Narrative therapy'] },
+  { group: 'Languages', items: ['Mandarin (native)', 'Taiwanese Hokkien (native)', 'English (fluent)', 'Japanese (JLPT N1, highest level)'] },
 ];
 
 export const honors: { group: string; items: [string, string][] }[] = [
@@ -158,10 +159,11 @@ export const peopleLinks: Record<string, string> = {
 };
 
 export const news: { date: string; tag?: string; text: string; href?: string }[] = [
+  { date: 'Dec 2026', tag: 'Paper', text: 'Paper on externalizing music-evoked autobiographical memories with generative AI accepted at CHI 2027 (co-second author).' },
   { date: 'Oct 2026', tag: 'Paper', text: 'Integrative review of scam-based human trafficking published in Trauma, Violence, & Abuse.', href: 'https://doi.org/10.1177/15248380261487139' },
   { date: 'Oct 2026', tag: 'Paper', text: 'EMNLP 2026 Main Conference paper on the interpretive and predictive roles of LIWC is out in the ACL Anthology.', href: 'https://aclanthology.org/2026.emnlp-main.1535/' },
   { date: 'Oct 2026', tag: 'Preprint', text: 'Word-aligned prosody reflects speaker differences more than depression or PTSD severity (under review at ICASSP 2027).', href: 'https://arxiv.org/abs/2610.15181' },
-  { date: 'Aug 2026', tag: 'Clinical', text: 'Started a 600-hour clinical internship at Johns Hopkins Child & Adolescent Psychiatry.' },
-  { date: 'Jun 2026', tag: 'Research', text: 'Started a summer research internship with H. Andrew Schwartz in the Human Language Analysis Lab at Vanderbilt.' },
+  { date: 'Aug 2026', tag: 'Clinical', text: 'Started a clinical internship (600+ hours) at Johns Hopkins Child & Adolescent Psychiatry.' },
+  { date: 'Jun 2026', tag: 'Research', text: 'Started a research internship with H. Andrew Schwartz in the Human Language Analysis Lab at Vanderbilt.' },
   { date: 'Apr 2026', tag: 'Preprint', text: 'Preprint of our Interspeech 2026 paper on speaker leakage in speech-based depression detection.', href: 'https://arxiv.org/abs/2604.14354' },
 ];

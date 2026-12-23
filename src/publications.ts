@@ -9,6 +9,8 @@ export type Publication = {
   links?: { label: string; href: string }[];
   highlight?: string;
   coSecond?: boolean;
+  coSecondOthers?: string[];
+  corresponding?: boolean;
   selected?: boolean;
   figure?: { src: string; alt: string; caption: string; width: number; height: number };
 };
@@ -40,10 +42,12 @@ export const publications: Publication[] = [
     title: 'Who is Speaking or Who is Depressed? A Controlled Study of Speaker Leakage in Speech-Based Depression Detection',
     authors: 'Hsiang-Chen Yeh, Luqi Sun, Aurosweta Mahapatra, Shreeram Suresh Chandra, Emily Mower Provost, and Berrak Sisman',
     venue: 'Interspeech 2026',
+    note: 'pp. 2693–2698',
     selected: true,
     kind: 'published',
     type: 'paper',
     links: [
+      { label: 'DOI', href: 'https://doi.org/10.21437/Interspeech.2026-1394' },
       { label: 'arXiv', href: 'https://arxiv.org/abs/2604.14354' },
       { label: 'PDF', href: 'https://arxiv.org/pdf/2604.14354' },
       { label: 'Code', href: 'https://github.com/jen900704/Speech-Depression-Speaker-Leakage' },
@@ -62,6 +66,7 @@ export const publications: Publication[] = [
     authors: 'Hsiang-Chen Yeh, Siqi Liu, and Tamar Rodney',
     venue: 'Trauma, Violence, & Abuse',
     note: '2026 · Ranked #1 in Social Work by 2024 Journal Impact Factor',
+    corresponding: true,
     kind: 'published',
     type: 'paper',
     links: [{ label: 'DOI', href: 'https://doi.org/10.1177/15248380261487139' }],
@@ -74,15 +79,16 @@ export const publications: Publication[] = [
     kind: 'published',
     type: 'paper',
     coSecond: true,
+    coSecondOthers: ['Jingyi Chen'],
   },
   {
     title: 'Effects of Moral Disengagement, Deindividuation, and Reduced Self-Control on the Linguistic Features of Hate Speech within Social Media',
     authors: 'Hsiang-Chen Yeh and Chien Huang',
     venue: 'NSTC Final Research Report',
-    note: 'National Science and Technology Council, Taiwan, 2023 · Competitive grant; student PI',
+    note: 'National Science and Technology Council, Taiwan, 2023 · Competitive grant',
     kind: 'published',
     type: 'report',
-    links: [{ label: 'Report', href: 'https://huggingface.co/datasets/jen900704/portfolio-assets/resolve/main/reports/03科技部計畫結案報告.pdf' }],
+    links: [{ label: 'Report (in Chinese)', href: 'https://huggingface.co/datasets/jen900704/portfolio-assets/resolve/main/reports/03科技部計畫結案報告.pdf' }],
   },
   {
     title: 'Linguistic Features of Prosocial Lying: A Computerized Text Analysis',
@@ -91,7 +97,7 @@ export const publications: Publication[] = [
     note: 'Peer-reviewed poster, Taiwan Association of Clinical Psychology Annual Conference',
     kind: 'published',
     type: 'poster',
-    links: [{ label: 'Poster', href: 'https://huggingface.co/datasets/jen900704/portfolio-assets/resolve/main/reports/04以電腦化字詞分析探討利社會說謊語言風格.pdf' }],
+    links: [{ label: 'Poster (in Chinese)', href: 'https://huggingface.co/datasets/jen900704/portfolio-assets/resolve/main/reports/04以電腦化字詞分析探討利社會說謊語言風格.pdf' }],
   },
   {
     title: 'Word-Aligned Prosody Reflects Speaker Differences More Than Depression or PTSD Severity',
@@ -131,6 +137,7 @@ export const publications: Publication[] = [
     title: 'Attributional Styles in Everyday Writing',
     authors: 'Hsiang-Chen Yeh, Adam K. Fetterman, and Ryan L. Boyd',
     venue: 'In preparation',
+    corresponding: true,
     kind: 'preparation',
   },
   {

@@ -49,8 +49,14 @@ function LinkedPeople({ text }: { text: string }): ReactNode {
   const start = text.indexOf(name);
   return <><LinkedPeople text={text.slice(0, start)} /><a href={peopleLinks[name]}>{name}</a><LinkedPeople text={text.slice(start + name.length)} /></>;
 }
-function AuthorNames({ text, coSecond }: { text: string; coSecond?: boolean }) {
-  return <>{text.split('Hsiang-Chen Yeh').map((part, i) => <span key={i}>{i > 0 && <strong className="me">Hsiang-Chen Yeh{coSecond && <sup title="Co-second author">†</sup>}</strong>}{part}</span>)}</>;
+function OtherNames({ text, marked }: { text: string; marked: string[] }): ReactNode {
+  const name = marked.find(n => text.includes(n));
+  if (!name) return <>{text}</>;
+  const at = text.indexOf(name);
+  return <>{text.slice(0, at)}{name}<sup title="Co-second author">†</sup><OtherNames text={text.slice(at + name.length)} marked={marked} /></>;
+}
+function AuthorNames({ text, coSecond, others = [], corresponding }: { text: string; coSecond?: boolean; others?: string[]; corresponding?: boolean }) {
+  return <>{text.split('Hsiang-Chen Yeh').map((part, i) => <span key={i}>{i > 0 && <strong className="me">Hsiang-Chen Yeh{coSecond && <sup title="Co-second author">†</sup>}{corresponding && <sup title="Corresponding author">#</sup>}</strong>}<OtherNames text={part} marked={others} /></span>)}</>;
 }
 function Head({ title, tone, children }: { title: string; tone: string; children?: ReactNode }) {
   return <div className="s-head">
@@ -144,7 +150,7 @@ function PaperRow({ p, showStat = false }: { p: Publication; showStat?: boolean 
     </div>
     <div className="pub-main">
       <h3 className="pub-title">{p.title}</h3>
-      <p className="pub-authors"><AuthorNames text={p.authors} coSecond={p.coSecond} /></p>
+      <p className="pub-authors"><AuthorNames text={p.authors} coSecond={p.coSecond} others={p.coSecondOthers} corresponding={p.corresponding} /></p>
       {p.note && <p className="pub-note">{p.note}</p>}
       {showStat && stat[p.venue] && <p className="pub-stat">{stat[p.venue]}</p>}
       {p.highlight && <p className="pub-hl">{p.highlight}</p>}
@@ -172,7 +178,7 @@ function About() {
         <p className="intro-role"><span>M.S. in Computer Science, <strong>University of Colorado Boulder</strong></span><span>M.S. student in Clinical Mental Health Counseling, <strong>Johns Hopkins University</strong></span></p>
         <div className="intro-bio">
           <p className="intro-lead">Hi, I’m Jen. I study whether mental health models built on <strong>speech and language</strong> measure what they claim to, and I build methods that hold up for people a model has not seen.</p>
-          <p>I work with <LinkedPeople text="Berrak Sisman" /> at the JHU Center for Language and Speech Processing, and with <LinkedPeople text="H. Andrew Schwartz" /> and <LinkedPeople text="Ryan L. Boyd" /> at Vanderbilt. My first-author papers appear at <strong>EMNLP 2026</strong>, <strong>Interspeech 2026</strong> and in <strong>Trauma, Violence, &amp; Abuse</strong>. Alongside research, I am training as a clinical mental health counselor at Johns Hopkins, with 700 hours of supervised clinical training.</p>
+          <p>I work with <LinkedPeople text="Berrak Sisman" /> at the JHU Center for Language and Speech Processing, and with <LinkedPeople text="H. Andrew Schwartz" /> and <LinkedPeople text="Ryan L. Boyd" /> at Vanderbilt. My first-author papers appear at <strong>EMNLP 2026</strong> and <strong>Interspeech 2026</strong>, and in <strong>Trauma, Violence, &amp; Abuse</strong>. Alongside research, I am training as a clinical mental health counselor at Johns Hopkins, with a completed practicum (100+ hours) and an internship in progress (600+ hours).</p>
         </div>
         <div className="intro-links">
           <a className="btn-pill solid" href={CV_PDF}><Icon name="file" />CV</a>
@@ -239,7 +245,7 @@ const pubGroups: { title: string; tone: string; items: Publication[] }[] = [
 ];
 function Publications() {
   return <section className="page">
-    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="teal">My name is in bold. † Co-second author.</PageTitle>
+    <PageTitle kicker="Publications" title="Papers and manuscripts" tone="teal">My name is in bold. † Co-second author. # Corresponding author.</PageTitle>
     {pubGroups.map(g => <div key={g.title} className="block">
       <Head title={`${g.title} · ${g.items.length}`} tone={g.tone} />
       <ol className="pubs">{g.items.map(p => <PaperRow key={p.title} p={p} />)}</ol>
@@ -268,9 +274,9 @@ function Projects() {
         <h2>Murmur 低語日記</h2>
         <p className="feature-lede">One worry, fourteen counseling approaches.</p>
         <p>A web app in English, Traditional and Simplified Chinese, Japanese, and Spanish. A person writes down one worry, picks one of fourteen counseling approaches (or lets the app suggest one from their own words), and answers three short questions in that approach’s style. The summary quotes their own words back, offers one small thing to try, and draws a keepsake card from what they wrote; the same worry can then be seen from another angle.</p>
-        <p>Around it: a voice journal that analyzes pitch, pace, and pauses in the browser and compares each recording with the person’s own usual range; a language mirror that marks the counted words as they type and shows the words behind every count; a bedtime ritual with wind-down tracks; and help lines and local services recommended by location. No account, server, or tracking; about 240 end-to-end tests.</p>
+        <p>Around it: a voice journal that analyzes pitch, pace, and pauses in the browser and compares each recording with the person’s own usual range; a language mirror that marks the counted words as they type and shows the words behind every count; a bedtime ritual with wind-down tracks; and helplines and local services recommended by location. No account, server, or tracking; about 240 end-to-end tests.</p>
         <ul className="chips">
-          <li>Help lines and local services by location</li><li>On-device storage</li><li>Voice measures checked against Praat</li><li>Word categories checked against 43,396 human emotion labels</li>
+          <li>Helplines and local services by location</li><li>On-device storage</li><li>Voice measures checked against Praat</li><li>Word categories checked against 43,396 human emotion labels</li>
         </ul>
         <div className="pub-links">
           <a className="btn-xs" href="https://jen900704.github.io/murmur-voice-journal/">App</a>
@@ -349,7 +355,7 @@ const labPI = (r: Role) => { const pi = (r as { labPI?: string }).labPI; return 
 function CVPage() {
   return <section className="page">
     <PageTitle kicker="Curriculum vitae" title="CV" tone="teal" actions={<a className="btn-pill solid" href={CV_PDF}><Icon name="file" />Download PDF</a>}>
-      Education, research positions, skills and honors. Clinical training has <a href="#/clinical">its own page</a>.
+      Education, research positions, skills, and honors. Clinical training has <a href="#/clinical">its own page</a>.
     </PageTitle>
     <div id="education" className="block">
       <Head title="Education" tone="blue" />
@@ -468,7 +474,7 @@ function Art() {
     </div>
     <div className="grid-2">
       <a className="card-c t-teal card-link fw-card" href="https://freakinwalk.netlify.app/">
-        <img className="fw-img" src={`${base}art-freakinwalk.webp`} alt="Freak'n Walk exhibition poster in black and neon green with the project wordmark" width={361} height={511} loading="lazy" />
+        <img className="fw-img" src={`${base}art-freakinwalk.webp`} alt="Freak’in Walk exhibition poster in black and neon green with the project wordmark" width={361} height={511} loading="lazy" />
         <p className="eyebrow-sm">Exhibition · May 2024</p>
         <h3>Freak’in Walk</h3>
         <p>A fashion design project on the everyday challenges of walking through city streets, shown in a runway exhibition at the Young Designers’ Exhibition, Taipei.</p>

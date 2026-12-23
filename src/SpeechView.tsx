@@ -139,7 +139,7 @@ export function SpeechView() {
       </div>
     </div>
     <figcaption>
-      <span>“Is the model hearing symptoms, or the speaker?” The question behind my Interspeech 2026 paper, drawn as a speech view: pitch track, waveform, and word alignment.</span>
+      <span>“Is the model hearing symptoms, or the speaker?” The question behind my Interspeech 2026 paper, drawn as a speech view: pitch track, waveform, and word alignment. The signal is modeled, not a recording.</span>
       <button type="button" className="sv-replay" onClick={play} disabled={state === 'playing'}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>Replay
       </button>

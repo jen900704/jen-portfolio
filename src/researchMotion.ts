@@ -104,7 +104,7 @@ const modes={
   intact:{v:base,d:'Real profiles, each in the right row.',lab:0},
   pca:{v:pca,d:'The same information, rotated into new axes with no category names.',lab:1},
   shuffled:{v:base,d:'Real profiles handed to the wrong person. The stripes no longer match the bars.',lab:0,perm:1},
-  random:{v:rand,d:"Values drawn from each category's range. No real profile is left.",lab:0}};
+  random:{v:rand,d:"Values drawn from each category’s range. No real profile is left.",lab:0}};
 const wcSeg=$('#wc-seg');let wcAuto=true;
 function setWc(m){const o=modes[m];
   labA.classList.toggle('on',o.lab===0);labB.classList.toggle('on',o.lab===1);colSm.textContent=o.lab?'rotated components':'LIWC categories';
