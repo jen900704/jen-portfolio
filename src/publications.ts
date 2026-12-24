@@ -42,7 +42,7 @@ export const publications: Publication[] = [
     title: 'Who is Speaking or Who is Depressed? A Controlled Study of Speaker Leakage in Speech-Based Depression Detection',
     authors: 'Hsiang-Chen Yeh, Luqi Sun, Aurosweta Mahapatra, Shreeram Suresh Chandra, Emily Mower Provost, and Berrak Sisman',
     venue: 'Interspeech 2026',
-    note: 'pp. 2693–2698',
+    note: 'Interspeech 2026, pp. 2693–2698',
     selected: true,
     kind: 'published',
     type: 'paper',

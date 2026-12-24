@@ -4,7 +4,7 @@ import { researchRoles, clinical, education, skills, honors, peopleLinks, news }
 import { Icon } from './Icon';
 import { PortfolioFlipbook } from './PortfolioFlipbook';
 import { CatIllustration } from './CatIllustration';
-import { SpeechView } from './SpeechView';
+// SpeechView (modeled speech figure) is kept in ./SpeechView.tsx; removed from the home page on 2026-12-24.
 import { ResearchMotion } from './ResearchMotion';
 import './App.css';
 import './Site.css';
@@ -195,18 +195,16 @@ function About() {
       </figure>
     </section>
 
-    <SpeechView />
+    <section id="selected" className="block" aria-label="Selected publications">
+      <Head title="Selected publications" tone="blue" />
+      <ol className="pubs">{sel.map(p => <PaperRow key={p.title} p={p} />)}</ol>
+      <p className="more"><a href="#/publications">All papers and manuscripts <Icon name="arrow" /></a></p>
+    </section>
+
 
     <section id="motion" className="block" aria-label="Research figures">
       <ResearchMotion />
     </section>
-
-    <section id="selected" className="block" aria-label="Selected publications">
-      <Head title="Selected publications" tone="blue" />
-      <ol className="pubs">{sel.map(p => <PaperRow key={p.title} p={p} showStat />)}</ol>
-      <p className="more"><a href="#/publications">All papers and manuscripts <Icon name="arrow" /></a></p>
-    </section>
-
 
     <section id="research" className="block" aria-label="Research questions">
       <div className="rq-top">

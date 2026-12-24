@@ -49,7 +49,7 @@
 
 /* ---------- section heads ---------- */
 .s-head { margin-bottom: 14px; }
-.s-head h2 { font-family: var(--font-serif); font-weight: 500; font-size: 1.7rem; line-height: 1.2; letter-spacing: -.015em; }
+.s-head h2 { font-family: var(--font-serif); font-weight: 500; font-size: 2rem; line-height: 1.2; letter-spacing: -.015em; }
 .s-dot { display: none; }
 .s-lede { margin-top: 6px; color: var(--ink-2); max-width: 68ch; font-size: .97rem; }
 
@@ -198,8 +198,14 @@
 }
 @media (max-width: 720px) {
   .main { padding-top: 24px; }
-  .intro { grid-template-columns: 1fr; gap: 20px; }
-  .intro-photo { order: -1; width: 104px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 92px; column-gap: 18px; row-gap: 0; align-items: center; }
+  .intro-text { display: contents; }
+  .intro h1 { grid-column: 1; grid-row: 1; font-size: 2.15rem; }
+  .intro h1 .zh { display: block; margin: 6px 0 0; font-size: .5em; }
+  .intro-photo { grid-column: 2; grid-row: 1; width: 92px; margin: 0; }
+  .intro-role, .intro-bio, .intro-links, .pill-note { grid-column: 1 / -1; }
+  .intro-role { margin-top: 16px; }
+  .s-head h2 { font-size: 1.65rem; }
   .nick-tier { height: 28px; padding-bottom: 2px; font-size: 1rem; }
   .nick-tier::after { bottom: 4px; height: 1.5px; }
   .rq, .grid-2 { grid-template-columns: 1fr; }
@@ -254,5 +260,5 @@
 :root[data-theme="dark"] .cat-paper { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; background: #fff; border-radius: 18px; overflow: hidden; opacity: .92; }
 @media (max-width: 640px) {
   .rq-top { flex-direction: column; align-items: stretch; gap: 0; }
-  .cat-illo { width: min(240px, 70%); margin: 0 auto 12px; }
+  .cat-illo { width: min(180px, 55%); margin: 0 auto 8px; }
 }
