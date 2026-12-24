@@ -1,128 +1,36 @@
-# Hsiang-Chen Yeh — Interactive Portfolio
+# Hsiang-Chen (Jen) Yeh: academic website
 
-This repository hosts my personal portfolio website, built to present interdisciplinary work across computational mental health, speech & language, trauma-informed research, and art therapy.
+Source code for my website: https://jen900704.github.io/jen-portfolio/
 
-**Live website:**  
-https://jen900704.github.io/jen-portfolio
+I work on speech and language AI for mental health. The site has my publications, projects, clinical training, CV, and artwork.
 
----
+## Built with
 
-## Overview
+React 19, TypeScript, and Vite. GitHub Actions builds the site and deploys it to GitHub Pages on every push to `main`.
 
-The portfolio highlights several areas of my academic and creative work:
+## Run it locally
 
-### 1. Computational Mental Health
-Projects integrating machine learning with mental health applications, including depression detection, psycholinguistic analysis, and speech-based modeling.
+```bash
+npm install
+npm run dev
+```
 
-### 2. Speech & Language Research
-Work developed across collaborations with UT Dallas, Johns Hopkins University (CLSP), and other groups.  
-Focus areas include speech representation learning, affective computing, and linguistic attribution.
+## Where things are
 
-### 3. Trauma-Informed Counseling
-Selected materials from my graduate training in Clinical Mental Health Counseling, emphasizing trauma, group process, and multicultural considerations.
-
-### 4. Art Therapy Portfolio (Flipbook Viewer)
-A complete 2023 art therapy portfolio presented through a custom React flipbook interface.  
-Slides and large assets are hosted using Hugging Face Datasets for stability.
-
----
-
-## Tech Stack
-
-- **React 19**
-- **Vite**
-- **TypeScript**
-- **Custom CSS (Tailwind-inspired)**
-- **GitHub Pages for deployment**
-- **Hugging Face Datasets for large static assets**
-
----
-
-## Features
-
-### Dynamic Hero Section
-A watercolor-inspired interactive halo that responds to pointer movement.
-
-### Flipbook Reader
-A custom flipbook component supporting:
-- Keyboard navigation  
-- Page-block navigation  
-- Auto-play mode  
-- External asset hosting via Hugging Face  
-
-### Structured Information Architecture
-Sections covering:
-- About  
-- Research  
-- Counseling  
-- Creative Work  
-- CV & Contact  
-
----
-
-## Project Structure
-
-my-portfolio/
-public/
-
-portrait.png
-
-other static assets
-
-src/
-
-App.tsx
-
-PortfolioFlipbook.tsx
-
-components/
-
-styles/
-
-vite.config.ts
-package.json
-README.md
-
-
----
-
-## Deployment
-
-The website is deployed via GitHub Pages.
-
-`vite.config.ts` includes:
-
-base: "/jen-portfolio/"
-
-Deploy with:
-
-
-Large images and PDF assets are hosted at:
-
-https://huggingface.co/datasets/jen900704/portfolio-assets
-
----
-
-## Future Work
-
-- Add research demos and visualizations  
-- Add interactive poetic / artistic elements  
-- Expand counseling materials and group-work resources  
-- Add multilingual (EN/中文) toggle  
-
----
+| Path | Contents |
+|---|---|
+| `src/App.tsx` | Pages and routes |
+| `src/publications.ts` | Publication list |
+| `src/content.ts` | Research roles, education, skills, and news |
+| `src/ResearchMotion.tsx`, `src/researchMotion.ts` | Animated research figures on the home page |
+| `src/SpeechView.tsx` | Speech figure on the home page |
+| `src/PortfolioFlipbook.tsx` | Flipbook viewer on the Art page |
+| `public/` | CV, images, and reports |
 
 ## License
 
-**MIT License**  
-This project is open for educational and personal reference.
-
----
+The code is released under the MIT License.
 
 ## Contact
 
-Portfolio: https://jen900704.github.io/jen-portfolio  
-LinkedIn: https://www.linkedin.com/in/hsiangchenyeh/](https://www.linkedin.com/in/hsiang-chen-yeh-760bb02ba/
-
-
-
+[Website](https://jen900704.github.io/jen-portfolio/) · [Google Scholar](https://scholar.google.com/citations?user=D2c37nAAAAAJ) · [LinkedIn](https://www.linkedin.com/in/hsiang-chen-yeh-760bb02ba/) · hyeh10@jh.edu
