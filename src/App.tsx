@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { publications, type Publication } from './publications';
 import { researchRoles, clinical, education, skills, honors, peopleLinks, news } from './content';
 import { Icon } from './Icon';
@@ -7,13 +7,14 @@ import { CatIllustration } from './CatIllustration';
 // SpeechView (modeled speech figure) is kept in ./SpeechView.tsx; removed from the home page on 2026-12-24.
 import { ResearchMotion } from './ResearchMotion';
 import './App.css';
+const WalkGallery = lazy(() => import('./Gallery'));
 import './Site.css';
 
 const base = import.meta.env.BASE_URL;
 const EMAIL = 'hyeh10@jh.edu';
 const CV_PDF = `${base}Jen_CV_short.pdf?v=20261218`;
 
-type Page = 'about' | 'publications' | 'projects' | 'clinical' | 'cv' | 'art';
+type Page = 'about' | 'publications' | 'projects' | 'clinical' | 'cv' | 'art' | 'gallery';
 const nav: { id: Page; label: string }[] = [
   { id: 'about', label: 'About' },
   { id: 'publications', label: 'Publications' },
@@ -21,6 +22,7 @@ const nav: { id: Page; label: string }[] = [
   { id: 'clinical', label: 'Clinical' },
   { id: 'cv', label: 'CV' },
   { id: 'art', label: 'Art' },
+  { id: 'gallery', label: 'Gallery' },
 ];
 const pageHref = (p: Page) => (p === 'about' ? '#/' : `#/${p}`);
 // Older links keep working.
@@ -182,6 +184,7 @@ function About() {
         </div>
         <div className="intro-links">
           <a className="btn-pill solid" href={CV_PDF}><Icon name="file" />CV</a>
+          <a className="btn-pill" href="#/gallery">Walk through the gallery</a>
           <a className="btn-pill" href={`mailto:${EMAIL}`}><Icon name="mail" />{EMAIL}</a>
           <a className="icon-link" href="https://scholar.google.com/citations?user=D2c37nAAAAAJ" aria-label="Google Scholar" title="Google Scholar"><Icon name="scholar" /></a>
           <a className="icon-link" href="https://github.com/jen900704" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
@@ -431,7 +434,7 @@ const watercolors = [
 ];
 function Art() {
   return <section className="page">
-    <PageTitle kicker="Art and design" title="A closer look" tone="teal">
+    <PageTitle kicker="Art and design" title="A closer look" tone="teal" actions={<a className="btn-pill" href="#/gallery">See these works in the walk-in gallery</a>}>
       Each piece begins in something I have lived and goes looking for the person who might feel it too.
     </PageTitle>
     <div className="block">
@@ -519,6 +522,7 @@ function App() {
       {page === 'clinical' && <Clinical />}
       {page === 'cv' && <CVPage />}
       {page === 'art' && <Art />}
+      {page === 'gallery' && <Suspense fallback={<div className="gal" />}><WalkGallery /></Suspense>}
     </main>
     <footer className="site-footer">
       <div className="container footer-inner">
