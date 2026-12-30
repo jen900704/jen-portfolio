@@ -55,6 +55,8 @@ export default function Gallery() {
 
   useEffect(() => { if (!hint || !entered) return; const t = window.setTimeout(() => setHint(false), 9000); return () => clearTimeout(t); }, [hint, entered]);
 
+  // go back to the page the visitor came from, or home
+  const leave = () => { location.hash = sessionStorage.getItem('gal-from') || '#/'; };
   const enter = () => { setEntered(true); world.current?.enter(); };
   const [done, total] = progress;
   const pct = ready ? Math.round((done / Math.max(1, total)) * 100) : 0;
@@ -69,8 +71,9 @@ export default function Gallery() {
     {rooms.map((r, i) => <div key={r.name} className="block">
       <div className="s-head"><h2>{roomLabel(i)}</h2></div>
       <ul className="gal-list-items">
-        {Object.values(r.walls).flat().map((it, k) => it && <li key={k} className={it.kind === 'img' ? 'is-img' : ''}>
+        {[...Object.values(r.walls).flat(), ...(r.plinths ?? [])].map((it, k) => it && <li key={k} className={it.kind !== 'text' ? 'is-img' : ''}>
           {it.kind === 'img' && <img src={it.src} alt={`${it.title}: ${it.sub}`} width={it.w} height={it.h} loading="lazy" />}
+          {it.kind === 'obj' && <img src={it.photo} alt={`${it.title}: ${it.sub}`} loading="lazy" />}
           <div>
             <p className="eyebrow-sm">{it.sub}</p>
             <h3>{it.title}</h3>
@@ -96,6 +99,7 @@ export default function Gallery() {
         <div className="gal-splash-actions">
           <button type="button" className="btn-pill solid gal-enter" onClick={enter} disabled={!ready}>{ready ? 'Enter the gallery' : 'Building the rooms…'}</button>
           <button type="button" className="btn-pill" onClick={() => setMode('list')}>List view</button>
+          <button type="button" className="btn-pill gal-leave" onClick={leave}>Back to the site</button>
         </div>
         <p className="gal-fine">Drag to look around, tap the floor to walk, tap a work to look closer. On a keyboard, use the arrow keys or WASD.</p>
       </div>
@@ -109,6 +113,7 @@ export default function Gallery() {
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d={touring ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M5 3.5v9l7-4.5z'} /></svg>{touring ? 'Pause tour' : 'Guided tour'}
           </button>
           <button type="button" className="gal-btn" onClick={() => setMode('list')}>List view</button>
+          <button type="button" className="gal-btn" onClick={leave} aria-label="Leave the gallery">Leave</button>
         </div>
       </div>
       {hint && <p className="gal-hint">Drag to look · Tap the floor to walk · Tap a work to look closer</p>}

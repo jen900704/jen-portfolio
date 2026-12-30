@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rooms, Z0, Z1, H, DOOR, DOOR_H, T, type Item, type Txt, type WallName } from './exhibits';
+import { rooms, Z0, Z1, H, DOOR, DOOR_H, T, type Item, type Obj, type Txt, type WallName } from './exhibits';
 
 /* A walk-in gallery drawn with unlit materials and baked-looking gradients, so it stays light on phones. */
 export type FocusInfo = { index: number; total: number; item: Item; room: number };
@@ -141,6 +141,18 @@ function wallFrame(ri: number, name: WallName) {
   }
 }
 const WALL_ORDER: WallName[] = ['westL', 'north', 'eastL', 'east', 'eastR', 'south', 'westR', 'west'];
+/* plinths stand in two rows, leaving the middle of the room free to walk */
+const plinthsAt = (ri: number) => {
+  const r = rooms[ri], n = r.plinths?.length ?? 0, out: { x: number; z: number; n: number }[] = [];
+  if (n === 1) return [{ x: (r.x0 + r.x1) / 2, z: -1.9, n: 1 }];
+  const north = Math.ceil(n / 2), a = r.x0 + 1.7, b = r.x1 - 1.7;
+  for (let k = 0; k < n; k++) {
+    const row = k < north ? 0 : 1, m = row ? n - north : north, j = row ? k - north : k;
+    out.push({ x: a + (b - a) * (m === 1 ? .5 : j / (m - 1)), z: row ? 1.9 : -1.9, n: row ? -1 : 1 });
+  }
+  return out;
+};
+const PLINTH = .56;
 const benchAt = (ri: number) => { const r = rooms[ri]; return { x: (r.x0 + r.x1) / 2, z: .4, w: 2.4, d: .6 }; };
 
 export class GalleryWorld {
@@ -169,6 +181,8 @@ export class GalleryWorld {
   private alive = true;
   private entered = false;
   private marker!: THREE.Mesh;
+  private turning: { g: THREE.Group; room: number; phase: number; base: number }[] = [];
+  private clock = 0;
   private shared = { wall: wallShade(), pool: radial('rgba(255,246,226,.55)', 'rgba(255,246,226,0)'), shadow: softRect() };
 
   constructor(c: HTMLCanvasElement, opts: Opts) {
@@ -283,10 +297,14 @@ export class GalleryWorld {
         const items = r.walls[name];
         if (items?.length) this.hang(i, name, items, lampMat, lensMat);
       }
+      if (r.plinths?.length) this.stand(i, r.plinths, lampMat, lensMat);
     });
     // outside the entrance: a closed door
     this.plane(1.8, 2.8, this.basic('#2f4a42'), v(rooms[0].x0 + T / 2 + .01, 1.4, 0), v(1, 0, 0));
     this.plane(.06, .5, this.basic('#c9b48a'), v(rooms[0].x0 + T / 2 + .02, 1.1, .7), v(1, 0, 0));
+    // soft light for the objects on plinths (everything else is unlit)
+    this.scene.add(new THREE.AmbientLight('#ffffff', 2.3));
+    const sun = new THREE.DirectionalLight('#fff3df', 1.9); sun.position.set(-.4, 1, .55); this.scene.add(sun);
     this.marker = new THREE.Mesh(new THREE.RingGeometry(.16, .21, 40), new THREE.MeshBasicMaterial({ color: '#356b5d', transparent: true, opacity: 0, depthWrite: false }));
     this.marker.rotation.x = -Math.PI / 2;
     this.scene.add(this.marker);
@@ -362,6 +380,69 @@ export class GalleryWorld {
       this.pick.push(mesh);
       this.placed.push({ item: p.item, room: ri, mesh, center, normal: f.n.clone(), w, h });
     }
+  }
+  private stand(ri: number, objs: Obj[], lampMat: THREE.Material, lensMat: THREE.Material) {
+    const r = rooms[ri], dark = r.ink === '#eef1ec';
+    const stone = this.basic(dark ? '#e7e3da' : '#f4f1ea'), stoneSide = this.basic(dark ? '#cfcabf' : '#e4e0d7');
+    plinthsAt(ri).forEach((spot, k) => {
+      const it = objs[k], h = it.size * 1.25, w = h * it.w / it.h;
+      const ph = Math.max(.78, 1.32 - h / 2);
+      // turned partly toward the doorway you come in from, so they read from the entrance too
+      const n = new THREE.Vector3(-.5, 0, .87 * spot.n).normalize(), front = new THREE.Vector3(0, 0, spot.n);
+      // plinth: lit top, slightly darker sides, a soft contact shadow
+      const box = new THREE.Mesh(new THREE.BoxGeometry(PLINTH, ph, PLINTH), [stoneSide, stoneSide, stone, stone, stone, stoneSide]);
+      box.position.set(spot.x, ph / 2, spot.z); this.scene.add(box);
+      this.plane(PLINTH + .9, PLINTH + .9, new THREE.MeshBasicMaterial({ map: this.shared.shadow, transparent: true, opacity: dark ? .55 : .4, depthWrite: false }), new THREE.Vector3(spot.x, .003, spot.z), new THREE.Vector3(0, 1, 0));
+      const pq = plaque(it.title, it.sub);
+      const s = .62, face = new THREE.Vector3(spot.x, ph - .12 - pq.h * s / 2, spot.z + spot.n * (PLINTH / 2 + .002));
+      this.plane(pq.w * s, pq.h * s, new THREE.MeshBasicMaterial({ map: pq.texture }), face, front);
+      // the object, on a turntable
+      const g = new THREE.Group();
+      const center = new THREE.Vector3(spot.x, ph + .03 + h / 2, spot.z);
+      g.position.copy(center); g.lookAt(center.clone().add(n));
+      this.scene.add(g);
+      const hit = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ visible: false }));
+      g.add(hit);
+      this.images++;
+      this.relief(it, w, h).then(parts => {
+        if (!this.alive) return;
+        parts.forEach(m => g.add(m));
+        this.progress();
+      }, () => this.progress());
+      this.turning.push({ g, room: ri, phase: k * 1.7, base: g.rotation.y });
+      // a track light on the object
+      const lamp = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, .22, 14), lampMat);
+      const lp = center.clone().addScaledVector(n, 1.4).setY(H - .22);
+      lamp.position.copy(lp); lamp.lookAt(center); lamp.rotateX(Math.PI / 2); this.scene.add(lamp);
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(.05, 14), lensMat);
+      lens.position.copy(lp).addScaledVector(center.clone().sub(lp).normalize(), .115); lens.lookAt(center); this.scene.add(lens);
+      hit.userData.placed = this.placed.length;
+      this.pick.push(hit);
+      this.placed.push({ item: it, room: ri, mesh: hit, center, normal: n, w, h });
+    });
+  }
+  /* front and back surfaces pushed out by a depth map made from the photograph */
+  private async relief(it: Obj, w: number, h: number) {
+    const load = (src: string) => new Promise<HTMLImageElement>((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+    const [map, dm] = await Promise.all([new THREE.TextureLoader().loadAsync(it.src), load(it.depth)]);
+    map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+    const [c, g] = canvas(dm.naturalWidth, dm.naturalHeight); g.drawImage(dm, 0, 0);
+    const px = g.getImageData(0, 0, c.width, c.height).data, cw = c.width, ch = c.height;
+    const sample = (u: number, v: number) => {
+      const x = Math.min(cw - 1.001, Math.max(0, u * (cw - 1))), y = Math.min(ch - 1.001, Math.max(0, (1 - v) * (ch - 1)));
+      const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, at = (xx: number, yy: number) => px[(yy * cw + xx) * 4] / 255;
+      return (at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy) + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy;
+    };
+    const sx = 110, sy = Math.max(24, Math.round(sx * h / w));
+    const geo = new THREE.PlaneGeometry(w, h, sx, sy);
+    const pos = geo.attributes.position, uv = geo.attributes.uv, depth = Math.min(w, h) * .3;
+    for (let i = 0; i < pos.count; i++) pos.setZ(i, sample(uv.getX(i), uv.getY(i)) * depth);
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshPhongMaterial({ map, alphaTest: .5, side: THREE.DoubleSide, shininess: it.shine ? 70 : 8, specular: it.shine ? '#6a645a' : '#161616' });
+    const front = new THREE.Mesh(geo, mat);
+    const back = new THREE.Mesh(geo, mat.clone()); back.scale.z = -1;
+    (back.material as THREE.MeshPhongMaterial).color.set('#b9b2a8');
+    return [front, back];
   }
   private progress() { this.loaded++; this.dirty = true; this.opts.onProgress(this.loaded, this.images); }
   get total() { return this.images; }
@@ -449,6 +530,7 @@ export class GalleryWorld {
     const inRoom = rooms.some(r => x > r.x0 + m && x < r.x1 - m && z > Z0 + m && z < Z1 - m);
     const inDoor = rooms.some((r, i) => i < rooms.length - 1 && Math.abs(x - r.x1) < T / 2 + m + .01 && Math.abs(z) < DOOR - .3);
     if (!inRoom && !inDoor) return false;
+    if (rooms.some((_, i) => plinthsAt(i).some(p => Math.abs(x - p.x) < PLINTH / 2 + .3 && Math.abs(z - p.z) < PLINTH / 2 + .3))) return false;
     return !rooms.some((r, i) => { if (!r.bench) return false; const b = benchAt(i); return Math.abs(x - b.x) < b.w / 2 + .3 && Math.abs(z - b.z) < b.d / 2 + .3; });
   }
   private step(fwd: number, side: number) {
@@ -531,6 +613,10 @@ export class GalleryWorld {
     const dt = this.last ? Math.min(now - this.last, 60) : 16;
     this.last = now;
     this.tick(dt);
+    if (!this.opts.reduced && this.turning.length) {
+      this.clock += dt / 1000;
+      for (const t of this.turning) if (Math.abs(t.room - this.room) <= 1) { t.g.rotation.y = t.base + Math.sin(this.clock * .38 + t.phase) * .42; this.dirty = true; }
+    }
     if (this.dirty) {
       const c = this.camera;
       c.rotation.set(this.pitch, this.yaw, 0);
@@ -567,8 +653,9 @@ export class GalleryWorld {
     const Wpx = el.clientWidth, Hpx = el.clientHeight;
     const freeW = Math.max(.35, (Wpx - right) / Wpx), freeH = Math.max(.4, (Hpx - bottom - 70) / Hpx);
     const vf = c.fov * Math.PI / 180, tv = Math.tan(vf / 2), th = tv * c.aspect;
-    const pad = pl.item.kind === 'text' ? 1.2 : 1.32;
-    const d = Math.max(1.2, Math.min(5.2, Math.max((pl.w * pad / 2) / (th * freeW), (pl.h * pad / 2 + (pl.item.kind === 'img' ? .22 : 0)) / (tv * freeH))));
+    const isObj = pl.item.kind === 'obj';
+    const pad = pl.item.kind === 'text' ? 1.2 : isObj ? 2.1 : 1.32;
+    const d = Math.max(isObj ? .95 : 1.2, Math.min(isObj ? 2.3 : 5.2, Math.max((pl.w * pad / 2) / (th * freeW), (pl.h * pad / 2 + (pl.item.kind === 'img' ? .22 : 0)) / (tv * freeH))));
     // look straight at the work (no tilt, so nothing leans), shifted so it sits where the card leaves room
     const right3 = new THREE.Vector3(pl.normal.z, 0, -pl.normal.x); // camera right when facing the work
     const sx = (right / Wpx) * th * d, sy = ((bottom + 70) / Hpx - .07) * tv * d;
@@ -612,8 +699,7 @@ export class GalleryWorld {
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
       m.geometry.dispose();
-      const mat = m.material as THREE.MeshBasicMaterial;
-      mat.map?.dispose(); mat.dispose();
+      for (const mat of ([] as THREE.Material[]).concat(m.material)) { (mat as THREE.MeshBasicMaterial).map?.dispose(); mat.dispose(); }
     });
     Object.values(this.shared).forEach(t => t.dispose());
     this.renderer.dispose();

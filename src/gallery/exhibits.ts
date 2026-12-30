@@ -3,9 +3,11 @@ export type Link = { label: string; href: string };
 type Card = { title: string; sub: string; text?: string; links?: Link[] };
 export type Img = Card & { kind: 'img'; src: string; w: number; h: number; size: number; frame: 'white' | 'wood' | 'none'; mat?: boolean };
 export type Txt = Card & { kind: 'text'; style: 'title' | 'panel'; width: number; kicker: string; head: string; big?: string; body: string };
-export type Item = Img | Txt;
+/* a photographed object lifted into relief and shown on a plinth */
+export type Obj = Card & { kind: 'obj'; src: string; depth: string; photo: string; w: number; h: number; size: number; shine?: boolean };
+export type Item = Img | Txt | Obj;
 export type WallName = 'north' | 'south' | 'eastL' | 'eastR' | 'westL' | 'westR' | 'east' | 'west';
-export type Room = { name: string; x0: number; x1: number; wall: string; ink: string; accent: string; bench?: boolean; walls: Partial<Record<WallName, Item[]>> };
+export type Room = { name: string; x0: number; x1: number; wall: string; ink: string; accent: string; bench?: boolean; plinths?: Obj[]; walls: Partial<Record<WallName, Item[]>> };
 
 export const Z0 = -5, Z1 = 5, H = 4.4, DOOR = 1.3, DOOR_H = 3.1, T = 0.26;
 
@@ -21,6 +23,9 @@ const roomTitle = (n: number, head: string, body: string, width = 1.9): Txt =>
   ({ kind: 'text', style: 'title', width, kicker: `Room ${n}`, head, body, title: head, sub: `Room ${n}`, text: body });
 const img = (src: string, w: number, h: number, title: string, sub: string, o: Partial<Img> = {}): Img =>
   ({ kind: 'img', src: at(src), w, h, size: 1, frame: 'wood', title, sub, ...o });
+
+const obj = (name: string, w: number, h: number, title: string, sub: string, o: Partial<Obj> = {}): Obj =>
+  ({ kind: 'obj', src: at(`obj/obj-${name}.webp`), depth: at(`obj/obj-${name}-depth.png`), photo: at(`art-${name}.webp`), w, h, size: .5, title, sub, ...o });
 
 const paper = {
   interspeech: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2604.14354' }, { label: 'DOI', href: 'https://doi.org/10.21437/Interspeech.2026-1394' }, { label: 'Code', href: 'https://github.com/jen900704/Speech-Depression-Speaker-Leakage' }],
@@ -43,17 +48,22 @@ export const rooms: Room[] = [
     walls: {
       north: [
         roomTitle(1, 'What models hear', 'Clinical training taught me that one label rarely captures a person. I ask what speech and language models are responding to, and whether their scores hold up.'),
-        img('research/interspeech-figure.png', 736, 552, 'Who is Speaking or Who is Depressed? A Controlled Study of Speaker Leakage in Speech-Based Depression Detection', 'Interspeech 2026 · first author', { size: 1.15, frame: 'white', text: 'Size-matched speaker-overlap control. Holding training size fixed shows how much of a depression detector’s accuracy comes from having heard the test speakers before.', links: paper.interspeech }),
+        img('research/fig-is-split.webp', 1066, 824, 'Who is Speaking or Who is Depressed? A Controlled Study of Speaker Leakage in Speech-Based Depression Detection', 'Interspeech 2026 · first author · Figure 1', { size: 1.2, frame: 'white', mat: true, text: 'Size-matched speaker-overlap control. Holding training size fixed shows how much of a depression detector’s accuracy comes from having heard the test speakers before.', links: paper.interspeech }),
         panel('Interspeech 2026', 'Who is speaking, or who is depressed?', 'Accuracy of a depression detector when the test speakers also appear in training, then when they are unseen. The training set stays the same size.', { big: '97.65% → 58.74%', links: paper.interspeech }),
-        img('research/emnlp-figure.png', 860, 984, 'Disentangling the Interpretive and Predictive Roles of LIWC: Controlled Substitution in Depression-Related Classification', 'EMNLP 2026 Main Conference · first author', { size: 1.3, frame: 'white', text: 'Four LIWC conditions: intact, PCA-rotated, participant-shuffled and random-marginal, with the properties each control preserves.', links: paper.emnlp }),
-        panel('EMNLP 2026 · Main Conference', 'Interpretive, not predictive', 'LIWC counts words in psychological categories, which makes a model easier to read. Replacing the real profiles with rotated, shuffled and random substitutes, across two English and three Chinese corpora, gave limited evidence that LIWC improves depression classification.', { links: paper.emnlp }),
+        img('research/paper-is.webp', 1406, 1988, 'Who is Speaking or Who is Depressed?', 'Interspeech 2026 · the paper, first page', { size: 1.45, frame: 'white', text: 'Hsiang-Chen Yeh, Luqi Sun, Aurosweta Mahapatra, Shreeram Suresh Chandra, Emily Mower Provost, Berrak Sisman.', links: paper.interspeech }),
+        img('research/fig-is-arch.webp', 1800, 1279, 'The three model groups', 'Interspeech 2026 · Figure 2', { size: 1.15, frame: 'white', mat: true, text: 'Wav2Vec-Linear probing, XLSR-eGeMAPS concatenation and XLSR fine-tuning, each tested in its original form and with an adversarial speaker branch (DANN).', links: paper.interspeech }),
       ],
       south: [
-        panel('ICASSP 2027 · under review', 'Prosody reflects the speaker more than the severity', 'Averaged over many words, each speaker settles on a very consistent prosody score. That score does not detectably follow depression or PTSD severity.', { big: '.997', links: paper.icassp }),
-        panel('CHI 2027 · co-second author', 'When memories become visible', 'A generative AI system turns music-evoked autobiographical memories into music videos. I led its psychometric evaluation: I selected the questionnaires, co-designed the study procedure, and analyzed the questionnaire data.'),
+        img('research/paper-em.webp', 1406, 1988, 'Disentangling the Interpretive and Predictive Roles of LIWC', 'EMNLP 2026 Main Conference · the paper, first page', { size: 1.45, frame: 'white', text: 'Hsiang-Chen Yeh, Xiutian Zhao, Aurosweta Mahapatra, Shreeram Suresh Chandra, Ryan L. Boyd, Berrak Sisman.', links: paper.emnlp }),
+        img('research/fig-em-sub.webp', 1246, 1423, 'Disentangling the Interpretive and Predictive Roles of LIWC: Controlled Substitution in Depression-Related Classification', 'EMNLP 2026 Main Conference · first author · Figure 2', { size: 1.3, frame: 'white', mat: true, text: 'Four LIWC conditions: intact, PCA-rotated, participant-shuffled and random-marginal, with the properties each control preserves.', links: paper.emnlp }),
+        panel('EMNLP 2026 · Main Conference', 'Interpretive, not predictive', 'LIWC counts words in psychological categories, which makes a model easier to read. Replacing the real profiles with rotated, shuffled and random substitutes, across two English and three Chinese corpora, gave limited evidence that LIWC improves depression classification.', { links: paper.emnlp }),
+        img('research/fig-em-env.webp', 1270, 1063, 'Results across five corpora', 'EMNLP 2026 · Figure 3', { size: 1.15, frame: 'white', mat: true, text: 'Best macro-F1 for each corpus and feature family. Which features work best depends on the corpus.', links: paper.emnlp }),
         panel('Trauma, Violence, & Abuse · 2026', 'Scam-based human trafficking', 'An integrative narrative review through a trauma-informed and intersectional lens, with Siqi Liu and Tamar Rodney.', { width: 1.6, links: [{ label: 'DOI', href: 'https://doi.org/10.1177/15248380261487139' }] }),
-        panel('In preparation', 'Next on the desk', 'Words or voice? Controlled audio manipulations in speech-based depression prediction.\nAn open speech model that uses each spoken segment with its transcript.\nAttributional styles in everyday writing.\nOnset timing, diagnostic delay, and narrative language in borderline personality disorder.', { width: 2, links: [{ label: 'All papers', href: '#/publications' }] }),
       ],
+      eastL: [panel('ICASSP 2027 · under review', 'Prosody reflects the speaker more than the severity', 'Averaged over many words, each speaker settles on a very consistent prosody score. That score does not detectably follow depression or PTSD severity.', { big: '.997', width: 1.7, links: paper.icassp })],
+      eastR: [img('research/fig-ic-agg.webp', 1385, 547, 'Word-Aligned Prosody Reflects Speaker Differences More Than Depression or PTSD Severity', 'ICASSP 2027, under review · Figure 2', { size: .95, frame: 'white', mat: true, text: 'The more words are averaged per speaker, the more consistent each speaker’s prosody score becomes.', links: paper.icassp })],
+      westL: [panel('CHI 2027 · co-second author', 'When memories become visible', 'A generative AI system turns music-evoked autobiographical memories into music videos. I led its psychometric evaluation: I selected the questionnaires, co-designed the study procedure, and analyzed the questionnaire data.', { width: 1.7 })],
+      westR: [panel('In preparation', 'Next on the desk', 'Words or voice? Controlled audio manipulations in speech-based depression prediction.\nAn open speech model that uses each spoken segment with its transcript.\nAttributional styles in everyday writing.\nOnset timing, diagnostic delay, and narrative language in borderline personality disorder.', { width: 1.9, links: [{ label: 'All papers', href: '#/publications' }] })],
     },
   },
   {
@@ -73,6 +83,7 @@ export const rooms: Room[] = [
   },
   {
     name: 'The counseling room', x0: 39, x1: 51, wall: '#ece2e2', ink: '#2e2528', accent: '#98586c',
+    plinths: [obj('3d-unicorn', 534, 608, 'The Unicorn in the Counseling Room', 'Brooch, modeled in Rhinoceros 3D', { size: .5, shine: true, text: 'A unicorn for the counselor who is kind without crowding.' })],
     walls: {
       north: [
         roomTitle(3, 'The counseling room', 'I am completing the M.S. in Clinical Mental Health Counseling at Johns Hopkins and pursuing licensure as a Maryland Licensed Clinical Professional Counselor (LCPC).', 1.8),
@@ -81,7 +92,6 @@ export const rooms: Room[] = [
       ],
       south: [
         panel('What clinical work brings to my research', 'Say what a judgment is based on', 'A clinician has to explain what an assessment rests on. I ask the same of a model: what in the recording drives its score.\nOne label rarely captures a person, so I test models beyond a single diagnosis and on people they have not seen.', { width: 1.9 }),
-        img('art-3d-unicorn.webp', 660, 615, 'The Unicorn in the Counseling Room', 'Brooch, modeled in Rhinoceros 3D', { size: 0.95, text: 'A unicorn for the counselor who is kind without crowding.' }),
         panel('Graduate coursework', 'Twelve courses at Johns Hopkins', 'Counseling Theory and Practice · Counseling Techniques · Cognitive Behavior Therapy · Couple and Family Therapy · Group Counseling · Psychopathology · Diagnosis in Counseling · Appraisal and Testing · Addictions Counseling · Ethical and Legal Issues · Diversity and Social Justice · Human Development', { width: 1.8 }),
       ],
     },
@@ -109,28 +119,32 @@ export const rooms: Room[] = [
     walls: {
       north: [
         roomTitle(5, 'Clay, metal and light', 'Clay keeps what I want to remember: my mother’s face, a hometown that holds people like a pair of hands, and the small grandeur of garlic and fallen leaves.', 1.7),
-        img('art-sc-relief.webp', 407, 497, 'Portrait Relief', 'Modeling clay', { size: 0.85 }),
-        img('art-sc-hand.webp', 464, 372, 'Hands of Pingtung', 'Modeling clay', { size: 0.7 }),
-        img('art-sc-garlic.webp', 531, 372, 'Garlic Bulb at 1.5 Times Scale', 'Modeling clay', { size: 0.7 }),
-        img('art-sc-leaves.webp', 460, 214, 'Campus Leaves', 'Modeling clay', { size: 0.55 }),
+        panel('How this room was made', 'Photographs, lifted into relief', 'Each piece on a plinth is built from my own photograph of the work: the object is cut out and given depth so you can see it turn. The shapes are approximate; the photographs on the Art page are the record.', { width: 1.7 }),
       ],
       south: [
-        panel('Metalwork', 'Wishes pressed into copper and silver', 'Water for a pure heart, a foot for courage, an eagle for freedom. Brass moves like water, and wax follows the shape of a hand.', { width: 1.5 }),
-        img('art-mw-tray.webp', 962, 597, 'Metalwork Display Tray', 'Red copper, silver', { size: 0.8 }),
-        img('art-mw-triangles.webp', 404, 451, 'Metalwork Display Tray, embossed pieces', 'Red copper, silver', { size: 0.75 }),
-        img('art-mw-flow.webp', 768, 628, 'Flow of Craft', 'Brass, silver, lapis lazuli', { size: 0.8 }),
-        img('art-mw-ring.webp', 414, 382, 'Flow of Craft, ring', 'Silver, lapis lazuli', { size: 0.65 }),
+        panel('Metalwork', 'Wishes pressed into copper and silver', 'Water for a pure heart, a foot for courage, an eagle for freedom. Brass moves like water, and wax follows the shape of a hand.', { width: 1.6 }),
+        panel('Jewelry, modeled in Rhinoceros 3D', 'Small things to wear', 'A character from my name that means flight without wings, made to rest at the throat. Its sister piece, a unicorn brooch, waits in the counseling room.', { width: 1.6 }),
+        img('art-3d-name.webp', 1100, 778, 'The Story Behind My Name', 'Necklace, modeled in Rhinoceros 3D', { size: 0.85, text: 'A character from my name that means flight without wings, made to rest at the throat.' }),
+        img('art-mw-couple.webp', 721, 431, 'Couple Ring', 'Wax carving, metalwork', { size: 0.7 }),
       ],
-      eastL: [img('art-3d-name.webp', 1100, 778, 'The Story Behind My Name', 'Necklace, modeled in Rhinoceros 3D', { size: 0.9, text: 'A character from my name that means flight without wings, made to rest at the throat.' })],
-      eastR: [img('art-mw-couple.webp', 721, 431, 'Couple Ring', 'Wax carving, metalwork', { size: 0.8 })],
     },
+    plinths: [
+      obj('sc-relief', 387, 479, 'Portrait Relief', 'Modeling clay', { size: .62 }),
+      obj('sc-hand', 374, 271, 'Hands of Pingtung', 'Modeling clay', { size: .42 }),
+      obj('sc-garlic', 472, 250, 'Garlic Bulb at 1.5 Times Scale', 'Modeling clay', { size: .34 }),
+      obj('sc-leaves', 370, 210, 'Campus Leaves', 'Modeling clay', { size: .34 }),
+      obj('mw-tray', 790, 550, 'Metalwork Display Tray', 'Red copper, silver', { size: .4, shine: true }),
+      obj('mw-triangles', 374, 399, 'Metalwork Display Tray, embossed pieces', 'Red copper, silver', { size: .48, shine: true }),
+      obj('mw-flow', 358, 257, 'Flow of Craft', 'Brass, silver, lapis lazuli', { size: .32, shine: true }),
+      obj('mw-ring', 248, 203, 'Flow of Craft, ring', 'Silver, lapis lazuli', { size: .3, shine: true }),
+    ],
   },
   {
     name: 'Selected works', x0: 78, x1: 91, wall: '#ede8e0', ink: '#2a2826', accent: '#98586c',
+    plinths: [obj('rage', 514, 350, 'Rage', 'Plastic mask, steel nails, paint', { size: .45, text: 'Anger with nails pointing both ways.' })],
     walls: {
       north: [
         roomTitle(6, 'Selected works', 'Anger with nails pointing both ways, a bird turning slowly into its nest, a race won against myself, and a sunflower seed that becomes a dreamer at night.', 1.7),
-        img('art-rage.webp', 550, 363, 'Rage', 'Plastic mask, steel nails, paint', { size: 0.8 }),
         img('art-wounds.webp', 653, 902, 'The Wounds', 'Foam board, colored paper', { size: 1.2 }),
         img('art-competition.webp', 793, 1100, 'The Competition I Truly Wanted to Win', 'Digital illustration (Procreate)', { size: 1.2, frame: 'white' }),
         img('art-sprite.webp', 638, 478, 'Self-Characterization Design', 'Watercolors, ballpoint pen', { size: 0.85, frame: 'white', mat: true }),

@@ -262,3 +262,27 @@
   .rq-top { flex-direction: column; align-items: stretch; gap: 0; }
   .cat-illo { width: min(180px, 55%); margin: 0 auto 8px; }
 }
+
+/* Walk-in gallery invitation */
+.gal-invite { margin-top: 56px; }
+.gal-invite-link { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; overflow: hidden; border-radius: 22px; background: #26352f; color: #f3f1ea; text-decoration: none; box-shadow: 0 18px 40px -22px rgba(30,40,35,.55); transition: transform .35s ease, box-shadow .35s ease; }
+.gal-invite-link:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -24px rgba(30,40,35,.6); }
+.gal-invite-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.gal-invite-link img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; display: block; transition: transform 1.2s ease; }
+.gal-invite-link:hover img { transform: scale(1.035); }
+.gal-invite-text { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 36px 40px; }
+.gal-invite-kicker { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #e2b4c1; }
+.gal-invite-title { font-family: "Newsreader Variable", Georgia, serif; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; }
+.gal-invite-body { color: rgba(243,241,234,.82); line-height: 1.55; max-width: 34ch; }
+.gal-invite-btn { margin-top: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; background: #f3f1ea; color: #26352f; font-weight: 600; font-size: 1.02rem; }
+.gal-invite-btn svg { width: 18px; height: 18px; transition: transform .3s ease; }
+.gal-invite-link:hover .gal-invite-btn svg { transform: translateX(4px); }
+.gal-invite.compact { margin: 8px 0 8px; }
+.gal-invite.compact .gal-invite-link img { min-height: 220px; }
+@media (max-width: 760px) {
+  .gal-invite-link { grid-template-columns: 1fr; }
+  .gal-invite-link img { min-height: 0; aspect-ratio: 16 / 9; height: auto; }
+  .gal-invite-text { padding: 24px 22px 26px; }
+  .gal-invite-btn { align-self: stretch; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .gal-invite-link, .gal-invite-link img, .gal-invite-btn svg { transition: none; } .gal-invite-link:hover, .gal-invite-link:hover img { transform: none; } }

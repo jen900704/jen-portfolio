@@ -22,7 +22,6 @@ const nav: { id: Page; label: string }[] = [
   { id: 'clinical', label: 'Clinical' },
   { id: 'cv', label: 'CV' },
   { id: 'art', label: 'Art' },
-  { id: 'gallery', label: 'Gallery' },
 ];
 const pageHref = (p: Page) => (p === 'about' ? '#/' : `#/${p}`);
 // Older links keep working.
@@ -38,7 +37,7 @@ function parseHash(h: string, current: Page = 'about'): [Page, string?] {
   if (!raw) return ['about'];
   if (raw.startsWith('/')) {
     const seg = raw.slice(1).split('/')[0];
-    const page = (nav.find(n => n.id === seg)?.id ?? routeAlias[seg] ?? 'about') as Page;
+    const page = (seg === 'gallery' ? 'gallery' : nav.find(n => n.id === seg)?.id ?? routeAlias[seg] ?? 'about') as Page;
     return [page];
   }
   return legacy[raw] ?? [current, raw];
@@ -184,7 +183,6 @@ function About() {
         </div>
         <div className="intro-links">
           <a className="btn-pill solid" href={CV_PDF}><Icon name="file" />CV</a>
-          <a className="btn-pill" href="#/gallery">Walk through the gallery</a>
           <a className="btn-pill" href={`mailto:${EMAIL}`}><Icon name="mail" />{EMAIL}</a>
           <a className="icon-link" href="https://scholar.google.com/citations?user=D2c37nAAAAAJ" aria-label="Google Scholar" title="Google Scholar"><Icon name="scholar" /></a>
           <a className="icon-link" href="https://github.com/jen900704" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
@@ -197,6 +195,8 @@ function About() {
         <figcaption className="nick-tier" aria-hidden="true">Jen</figcaption>
       </figure>
     </section>
+
+    <GalleryInvite />
 
     <section id="selected" className="block" aria-label="Selected publications">
       <Head title="Selected publications" tone="blue" />
@@ -432,11 +432,26 @@ const watercolors = [
   { src: 'art-wc2.webp', w: 1273, h: 900, alt: 'Watercolor of a woman in yellow running downhill in the rain with her canvas, her easel left behind in the wind', text: 'Wind tears the afternoon loose. She leaves the easel to the storm and runs downhill, the wet painting held close.' },
   { src: 'art-wc3.webp', w: 1273, h: 900, alt: 'Watercolor of a rainbow over a valley, with a small figure walking a path among orange flowers', text: 'At the foot of the mountain the rain lets go. A rainbow leans over the path, and every step comes out brighter.' },
 ];
+/* The 3D gallery is opt-in: one large invitation, never a replacement for the page */
+function GalleryInvite({ compact = false }: { compact?: boolean }) {
+  return <section className={`gal-invite${compact ? ' compact' : ''}`} aria-labelledby="gal-invite-h">
+    <a className="gal-invite-link" href="#/gallery">
+      <img src={`${base}gallery-cover.webp`} alt="" width="1400" height="793" loading="lazy" />
+      <span className="gal-invite-text">
+        <span className="gal-invite-kicker">Walk-in gallery · optional</span>
+        <span id="gal-invite-h" className="gal-invite-title">{compact ? 'See these works in 3D' : 'Step inside my work'}</span>
+        <span className="gal-invite-body">{compact ? 'Clay and metal pieces turn on plinths in a room you can walk through.' : 'Six rooms of papers, tools, clinical training, paintings, clay and metal. Drag to look around, tap to walk. Or keep scrolling: everything is also on this site.'}</span>
+        <span className="gal-invite-btn">Enter the gallery <Icon name="arrow" /></span>
+      </span>
+    </a>
+  </section>;
+}
 function Art() {
   return <section className="page">
-    <PageTitle kicker="Art and design" title="A closer look" tone="teal" actions={<a className="btn-pill" href="#/gallery">See these works in the walk-in gallery</a>}>
+    <PageTitle kicker="Art and design" title="A closer look" tone="teal" >
       Each piece begins in something I have lived and goes looking for the person who might feel it too.
     </PageTitle>
+    <GalleryInvite compact />
     <div className="block">
       <Head title="Watercolor sequence" tone="blue">One afternoon on the mountain, told in three sheets: sun, a sudden storm, and a road that keeps brightening after the rain.</Head>
       <ol className="triptych">
@@ -505,7 +520,8 @@ function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
   useEffect(() => {
-    const label = nav.find(n => n.id === page)?.label;
+    const label = page === 'gallery' ? 'Walk-in gallery' : nav.find(n => n.id === page)?.label;
+    if (page !== 'gallery') sessionStorage.setItem('gal-from', window.location.hash || '#/');
     document.title = page === 'about' ? 'Hsiang-Chen (Jen) Yeh | Speech, Language & Computational Mental Health' : `${label} | Hsiang-Chen (Jen) Yeh`;
     const el = anchor ? document.getElementById(anchor) : null;
     if (el) el.scrollIntoView({ block: 'start' });
