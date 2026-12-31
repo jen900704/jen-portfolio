@@ -16,7 +16,7 @@ export const researchRoles = [
     adviser: 'H. Andrew Schwartz',
     date: 'Jun 2026 – Present',
     href: 'https://computing.vanderbilt.edu/person/h-andrew-schwartz/',
-    description: 'Led the development of WavLex (first author), an open speech model trained only on public conversational speech that takes each speech segment with its transcript and needs no separate text model at inference. Evaluated WavLex on predicting daily PTSD symptom scores from spoken daily diaries. It performed on par with a model of the same size trained on private clinical interviews, but drew its predictions mainly from the words. Hashed every pre-specified primary comparison before computing results, registered a single held-out final test with time-stamped records, and ran it once on 67 participants (1,361 diary days).',
+    description: 'Led the development of WavText (first author), an open speech model trained only on public conversational speech that takes each speech segment with its transcript and needs no separate text model at inference. Evaluated WavText on predicting daily PTSD symptom scores from spoken daily diaries. It performed on par with a model of the same size trained on private clinical interviews, but drew its predictions mainly from the words. Hashed every pre-specified primary comparison before computing results, registered a single held-out final test with time-stamped records, and ran it once on 67 participants (1,361 diary days).',
     current: true,
   },
   {

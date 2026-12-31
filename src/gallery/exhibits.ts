@@ -13,7 +13,7 @@ export const Z0 = -5, Z1 = 5, H = 4.4, DOOR = 1.3, DOOR_H = 3.1, T = 0.26;
 
 const base = import.meta.env.BASE_URL;
 const at = (f: string) => `${base}${f}`;
-export const CV = `${base}Jen_CV_short.pdf?v=20261218`;
+export const CV = `${base}Jen_CV_short.pdf?v=20261231`;
 export const EMAIL = 'hyeh10@jh.edu';
 
 const panel = (kicker: string, head: string, body: string, o: Partial<Txt> = {}): Txt => ({
